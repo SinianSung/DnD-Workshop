@@ -10,7 +10,11 @@
     :root {
       color-scheme: dark;
       font-family: Georgia, "Times New Roman", serif;
-      background: #171914;
+      position: relative;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse at 50% -20%, #41402c 0, transparent 54%),
+        #171914;
       color: #eee8d8;
       font-synthesis: none;
       --panel: #22241e;
@@ -25,9 +29,21 @@
       max-width: 1040px;
       margin: 0 auto;
       padding: 48px 24px 72px;
+    }
+
+    /* Village scene anchored to the bottom of the page, fading upward into the page color */
+    body::before {
+      position: absolute;
+      z-index: -1;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: min(75vw, 860px);
       background:
-        radial-gradient(ellipse at 50% -20%, #41402c 0, transparent 54%),
-        #171914;
+        linear-gradient(to bottom, #171914 0%, rgb(23 25 20 / 60%) 40%, rgb(23 25 20 / 15%) 100%),
+        url("images/npc_background.png") center bottom / cover no-repeat;
+      content: "";
+      pointer-events: none;
     }
 
     header { margin-bottom: 30px; }
@@ -184,6 +200,7 @@
 
     const DATA = window.NPC_DATA;
     const attributeKeys = ["ST", "GE", "KO", "IN", "WE", "CH"];
+    const markdownAttributeLabels = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
     const $ = (selector) => document.querySelector(selector);
     const results = $("#results");
     const status = $("#status");
@@ -402,8 +419,19 @@
     }
 
     function toMarkdown(npc) {
-      const rows = attributeKeys.map((key) => `|${npc.attributes[key]} `).join("");
-      return `#### ${npc.name}\n\n${npc.description.join("\n\n")}\n\n|${attributeKeys.join(" |")} |\n|${attributeKeys.map(() => ":--").join("|")}|\n${rows}|\n`;
+      const scores = attributeKeys.map((key) => {
+        const score = npc.attributes[key];
+        const modifier = Math.floor((score - 10) / 2);
+        const signedModifier = modifier >= 0 ? `+${modifier}` : String(modifier);
+        return `${score} (${signedModifier})`;
+      });
+      const attributesTable = [
+        `|${markdownAttributeLabels.join("|")}|`,
+        `|${markdownAttributeLabels.map(() => ":------:").join("|")}|`,
+        `|${scores.join("|")}|`,
+        "___"
+      ].join("\n");
+      return `#### ${npc.name}\n\n${npc.description.join("\n\n")}\n\n${attributesTable}\n`;
     }
 
     function generate(event) {
