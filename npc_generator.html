@@ -30,6 +30,18 @@
     }
 
     header { margin-bottom: 30px; }
+    .home-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font: 600 0.9rem system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .home-link:hover { text-decoration: underline; }
+    .home-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
     .eyebrow {
       margin: 0 0 8px;
       color: var(--accent);
@@ -125,6 +137,7 @@
   </style>
 </head>
 <body>
+  <a class="home-link" href="index.html">← Maeve's Workshop</a>
   <header>
     <p class="eyebrow">A tool for your next campaign</p>
     <h1>Fantasy NPC Generator</h1>

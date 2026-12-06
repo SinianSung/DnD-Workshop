@@ -153,8 +153,7 @@
       font-weight: 650;
     }
 
-    select,
-    input[type="file"] {
+    select {
       width: 100%;
       min-height: 44px;
       border: 1px solid var(--control-edge);
@@ -165,17 +164,9 @@
       font: inherit;
     }
 
-    select:focus-visible,
-    input:focus-visible {
+    select:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-    }
-
-    .file-picker {
-      grid-column: 1 / -1;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 400;
     }
 
     .description-card {
@@ -265,7 +256,6 @@
   <main>
     <nav class="page-nav" aria-label="Seitennavigation">
       <a href="descriptions.html">← Beschreibung wählen</a>
-      <a href="csv-guide.html">CSV-Anleitung</a>
     </nav>
     <h1>Monsterangriffe</h1>
     <p class="intro">Wähle zuerst den Monstertyp, dann Monster, Angriff, Erzählton und Schweregrad.</p>
@@ -275,7 +265,7 @@
       <label for="type-select">
         Monstertyp
         <select id="type-select" disabled>
-          <option value="">CSV wird geladen …</option>
+          <option value="">JSON wird geladen …</option>
         </select>
       </label>
 
@@ -309,10 +299,6 @@
         </select>
       </label>
 
-      <label class="file-picker" for="csv-file">
-        CSV-Datei auswählen, falls sie nicht automatisch geladen wird
-        <input id="csv-file" type="file" accept=".csv,text/csv">
-      </label>
     </section>
 
     <section class="description-card" aria-live="polite" aria-atomic="true">
@@ -332,20 +318,14 @@
     const toneSelect = document.querySelector("#tone-select");
     const severitySelect = document.querySelector("#severity-select");
     const rerollButton = document.querySelector("#reroll-button");
-    const fileInput = document.querySelector("#csv-file");
     const status = document.querySelector("#status");
     const monstersByName = new Map();
-    const severityLabels = {
-      light: "Leicht",
-      medium: "Mittel",
-      severe: "Schwer",
-      gore: "Gore"
-    };
+    let severityLabels = {};
     const toneThemes = {
-      "Schlicht": "schlicht",
-      "Dramatisch": "dramatisch",
-      "Düster/Horror": "horror",
-      "Humorvoll": "humorvoll"
+      plain: "schlicht",
+      dramatic: "dramatisch",
+      horror: "horror",
+      humorous: "humorvoll"
     };
     const monsterTypes = [
       { id: "Aberrations", label: "Aberrationen (Aberrations)" },
@@ -363,192 +343,68 @@
       { id: "Plants", label: "Pflanzen (Plants)" },
       { id: "Undead", label: "Untote (Undead)" }
     ];
-    const typeAliases = {
-      aberration: "Aberrations",
-      aberrations: "Aberrations",
-      aberrationen: "Aberrations",
-      beast: "Beasts",
-      beasts: "Beasts",
-      bestie: "Beasts",
-      bestien: "Beasts",
-      celestial: "Celestials",
-      celestials: "Celestials",
-      himmlischer: "Celestials",
-      himmlische: "Celestials",
-      construct: "Constructs",
-      constructs: "Constructs",
-      konstrukt: "Constructs",
-      konstrukte: "Constructs",
-      dragon: "Dragons",
-      dragons: "Dragons",
-      drache: "Dragons",
-      drachen: "Dragons",
-      elemental: "Elementals",
-      elementals: "Elementals",
-      elementar: "Elementals",
-      elementare: "Elementals",
-      fey: "Fey",
-      feenwesen: "Fey",
-      fiend: "Fiends",
-      fiends: "Fiends",
-      unhold: "Fiends",
-      unholde: "Fiends",
-      giant: "Giants",
-      giants: "Giants",
-      riese: "Giants",
-      riesen: "Giants",
-      humanoid: "Humanoids",
-      humanoids: "Humanoids",
-      humanoide: "Humanoids",
-      monstrosity: "Monstrosities",
-      monstrosities: "Monstrosities",
-      monstrosität: "Monstrosities",
-      monstrositäten: "Monstrosities",
-      ooze: "Oozes",
-      oozes: "Oozes",
-      schlick: "Oozes",
-      schlicke: "Oozes",
-      plant: "Plants",
-      plants: "Plants",
-      pflanze: "Plants",
-      pflanzen: "Plants",
-      undead: "Undead",
-      untoter: "Undead",
-      untote: "Undead"
-    };
     let toneColumns = [];
+    let toneLabels = {};
     let availableSeverities = [];
     let availableTypes = new Set();
     let selectedDescriptionIndex = -1;
 
-    function parseCsv(text) {
-      const rows = [];
-      let row = [];
-      let field = "";
-      let insideQuotes = false;
-
-      for (let i = 0; i < text.length; i += 1) {
-        const character = text[i];
-        if (insideQuotes) {
-          if (character === '"' && text[i + 1] === '"') {
-            field += '"';
-            i += 1;
-          } else if (character === '"') {
-            insideQuotes = false;
-          } else {
-            field += character;
-          }
-        } else if (character === '"' && field.length === 0) {
-          insideQuotes = true;
-        } else if (character === ";") {
-          row.push(field);
-          field = "";
-        } else if (character === "\n" || character === "\r") {
-          row.push(field);
-          if (row.some((cell) => cell.trim() !== "")) {
-            rows.push(row);
-          }
-          row = [];
-          field = "";
-          if (character === "\r" && text[i + 1] === "\n") {
-            i += 1;
-          }
-        } else {
-          field += character;
-        }
+    function loadJson(data) {
+      if (data.schemaVersion !== 1 || !Array.isArray(data.tones) ||
+          !Array.isArray(data.severities) || !Array.isArray(data.monsters)) {
+        throw new Error("Die JSON-Datei hat nicht das erwartete Format für Monsterangriffe.");
       }
 
-      if (field.length > 0 || row.length > 0) {
-        row.push(field);
-        if (row.some((cell) => cell.trim() !== "")) {
-          rows.push(row);
-        }
-      }
-      return rows;
-    }
-
-    function loadCsv(text) {
-      const rows = parseCsv(text);
-      if (rows.length < 2) {
-        throw new Error("Die CSV-Datei enthält keine Monsterangriffe.");
-      }
-
-      const headers = rows[0].map((header, index) =>
-        (index === 0 ? header.replace(/^\uFEFF/, "") : header).trim()
-      );
-      const monsterIndex = headers.indexOf("Kreatur");
-      const typeIndex = headers.indexOf("Kategorie");
-      const attackIndex = headers.indexOf("Angriff");
-      const severityIndex = headers.indexOf("Effekt");
-      toneColumns = headers.filter((header) =>
-        ["Schlicht", "Dramatisch", "Düster/Horror", "Humorvoll"].includes(header)
-      );
-
-      if (monsterIndex < 0 || typeIndex < 0 || attackIndex < 0 || severityIndex < 0 || toneColumns.length === 0) {
-        throw new Error("Die CSV benötigt Kreatur, Kategorie, Angriff, Effekt und mindestens einen Erzählton.");
-      }
-
+      toneColumns = data.tones.map((tone) => tone.id);
+      toneLabels = Object.fromEntries(data.tones.map((tone) => [tone.id, tone.label]));
+      severityLabels = Object.fromEntries(data.severities.map(({ id, label }) => [id, label]));
       monstersByName.clear();
       const foundSeverities = new Set();
       availableTypes = new Set();
-      for (const cells of rows.slice(1)) {
-        const monster = (cells[monsterIndex] || "").trim();
-        const rawType = (cells[typeIndex] || "").trim();
-        const type = typeAliases[rawType.toLocaleLowerCase("de")];
-        const attackName = (cells[attackIndex] || "").trim();
-        const severity = (cells[severityIndex] || "").trim().toLowerCase();
-        if (!monster || !rawType || !attackName || !severity) {
-          continue;
+      for (const item of data.monsters) {
+        if (!item.id || !item.name || !item.type || !Array.isArray(item.attacks)) {
+          throw new Error("Jedes Monster benötigt einen Namen, Typ und Angriffe.");
         }
-        if (!type) {
-          throw new Error(`Unbekannter Monstertyp in der CSV: ${rawType}`);
+        const attacks = new Map();
+        for (const attack of item.attacks) {
+          if (!attack.id || !attack.name || !attack.descriptions ||
+              typeof attack.descriptions !== "object") {
+            throw new Error(`Jeder Angriff von ${item.name} benötigt einen Namen und Beschreibungen.`);
+          }
+          const descriptionsBySeverity = new Map();
+          for (const [severity, variants] of Object.entries(attack.descriptions)) {
+            if (!severityLabels[severity] || !Array.isArray(variants)) {
+              throw new Error(`Ungültiger Schweregrad oder Variantenliste bei ${item.name}: ${severity}`);
+            }
+            descriptionsBySeverity.set(severity, variants.map((variant) => variant.descriptions || variant));
+            foundSeverities.add(severity);
+          }
+          attacks.set(attack.id, { name: attack.name, descriptionsBySeverity });
         }
-        if (!severityLabels[severity]) {
-          throw new Error(`Unbekannter Schweregrad in der CSV: ${severity}`);
-        }
-
-        const descriptions = {};
-        for (const tone of toneColumns) {
-          descriptions[tone] = (cells[headers.indexOf(tone)] || "").trim();
-        }
-        if (!monstersByName.has(monster)) {
-          monstersByName.set(monster, { type, attacks: new Map() });
-        }
-        const monsterData = monstersByName.get(monster);
-        if (monsterData.type !== type) {
-          throw new Error(`Der Monstertyp für ${monster} ist in der CSV uneinheitlich.`);
-        }
-        if (!monsterData.attacks.has(attackName)) {
-          monsterData.attacks.set(attackName, new Map());
-        }
-        const attackDescriptions = monsterData.attacks.get(attackName);
-        if (!attackDescriptions.has(severity)) {
-          attackDescriptions.set(severity, []);
-        }
-        attackDescriptions.get(severity).push(descriptions);
-        foundSeverities.add(severity);
-        availableTypes.add(type);
+        monstersByName.set(item.id, { name: item.name, type: item.type, attacks });
+        availableTypes.add(item.type);
       }
 
       if (monstersByName.size === 0) {
-        throw new Error("In der CSV wurden keine Monster gefunden.");
+        throw new Error("In der JSON-Datei wurden keine Monster gefunden.");
       }
 
-      const severityOrder = ["light", "medium", "severe", "gore"];
-      availableSeverities = severityOrder.filter((severity) => foundSeverities.has(severity));
+      availableSeverities = data.severities
+        .map(({ id }) => id)
+        .filter((severity) => foundSeverities.has(severity));
 
       typeSelect.replaceChildren(new Option("Monstertyp auswählen", ""));
       for (const type of monsterTypes) {
         const option = new Option(type.label, type.id);
         if (!availableTypes.has(type.id)) {
-          option.textContent += " — noch keine Angriffe in CSV";
+          option.textContent += " — noch keine Angriffe in JSON";
         }
         typeSelect.add(option);
       }
 
       toneSelect.replaceChildren(new Option("Erzählton auswählen", ""));
       for (const tone of toneColumns) {
-        toneSelect.add(new Option(tone, tone));
+        toneSelect.add(new Option(toneLabels[tone], tone));
       }
       typeSelect.disabled = false;
       toneSelect.disabled = false;
@@ -564,8 +420,8 @@
       const selectedType = typeSelect.value;
       const creatures = [...monstersByName.entries()]
         .filter(([, monster]) => monster.type === selectedType)
-        .map(([name]) => name)
-        .sort((a, b) => a.localeCompare(b, "de"));
+        .map(([id, monster]) => ({ id, name: monster.name }))
+        .sort((a, b) => a.name.localeCompare(b.name, "de"));
 
       creatureSelectOptions(creatures, selectedType);
       attackSelect.replaceChildren(new Option("Zuerst Monster auswählen", ""));
@@ -581,14 +437,14 @@
         return;
       }
       if (creatures.length === 0) {
-        monsterSelect.add(new Option("Keine Monster dieses Typs in der CSV", ""));
+        monsterSelect.add(new Option("Keine Monster dieses Typs in JSON", ""));
         monsterSelect.disabled = true;
         return;
       }
 
       monsterSelect.add(new Option("Monster auswählen", ""));
       for (const creature of creatures) {
-        monsterSelect.add(new Option(creature, creature));
+        monsterSelect.add(new Option(creature.name, creature.id));
       }
       monsterSelect.disabled = false;
     }
@@ -602,8 +458,11 @@
         return;
       }
 
-      for (const attack of [...monster.attacks.keys()].sort((a, b) => a.localeCompare(b, "de"))) {
-        attackSelect.add(new Option(attack, attack));
+      const attacks = [...monster.attacks.entries()].sort(([, a], [, b]) =>
+        a.name.localeCompare(b.name, "de")
+      );
+      for (const [id, attack] of attacks) {
+        attackSelect.add(new Option(attack.name, id));
       }
       attackSelect.disabled = false;
       updateDescription();
@@ -611,7 +470,7 @@
 
     function updateSeverityOptions() {
       const selectedSeverity = severitySelect.value;
-      const showGore = toneSelect.value === "Düster/Horror";
+      const showGore = toneSelect.value === "horror";
       const allowedSeverities = availableSeverities.filter(
         (severity) => severity !== "gore" || showGore
       );
@@ -644,33 +503,33 @@
 
     function updateDescription(reroll = false) {
       const type = typeSelect.value;
-      const monsterName = monsterSelect.value;
-      const attackName = attackSelect.value;
+      const monsterId = monsterSelect.value;
+      const attackId = attackSelect.value;
       const tone = toneSelect.value;
       const severity = severitySelect.value;
-      const monster = monstersByName.get(monsterName);
-      const attack = monster && monster.attacks.get(attackName);
-      const variants = attack && attack.get(severity);
+      const monster = monstersByName.get(monsterId);
+      const attack = monster && monster.attacks.get(attackId);
+      const variants = attack && attack.descriptionsBySeverity.get(severity);
       const description = chooseDescription(
         variants,
         reroll,
-        Boolean(type && monsterName && attackName && tone && severity)
+        Boolean(type && monsterId && attackId && tone && severity)
       );
       const text = description && tone ? description[tone] : "";
       const typeLabel = monsterTypes.find((item) => item.id === type);
 
       document.body.dataset.tone = toneThemes[tone] || "";
-      document.querySelector("#monster-name").textContent = monsterName || "Monster auswählen";
+      document.querySelector("#monster-name").textContent = monster ? monster.name : "Monster auswählen";
       document.querySelector("#attack-detail").textContent =
-        [typeLabel && typeLabel.label, attackName, tone].filter(Boolean).join(" · ");
+        [typeLabel && typeLabel.label, attack && attack.name, toneLabels[tone]].filter(Boolean).join(" · ");
       document.querySelector("#severity-name").textContent =
         severity ? `Schweregrad: ${severityLabels[severity]}` : "Wähle einen Schweregrad aus.";
 
-      const hasSelections = type && monsterName && attackName && tone && severity;
+      const hasSelections = type && monsterId && attackId && tone && severity;
       const typeHasNoData = type && !availableTypes.has(type);
       document.querySelector("#description").textContent =
         text || (typeHasNoData
-          ? "Für diesen offiziellen Monstertyp sind noch keine Angriffe in monsters.csv hinterlegt."
+          ? "Für diesen offiziellen Monstertyp sind noch keine Angriffe in monsters.json hinterlegt."
           : hasSelections
             ? "Für diese Kombination ist keine Beschreibung hinterlegt."
             : "Wähle Monstertyp, Monster, Angriff, Erzählton und Schweregrad.");
@@ -682,33 +541,20 @@
     toneSelect.addEventListener("change", updateSeverityOptions);
     severitySelect.addEventListener("change", () => updateDescription());
     rerollButton.addEventListener("click", () => updateDescription(true));
-    fileInput.addEventListener("change", async () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) {
-        return;
-      }
-      try {
-        loadCsv(await file.text());
-      } catch (error) {
-        status.textContent = error.message;
-        status.classList.add("error");
-      }
-    });
-
-    fetch("./monsters.csv")
+    fetch("./monsters.json")
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`CSV konnte nicht geladen werden (HTTP ${response.status}).`);
+          throw new Error(`JSON konnte nicht geladen werden (HTTP ${response.status}).`);
         }
-        return response.text();
+        return response.json();
       })
-      .then(loadCsv)
-      .catch(() => {
-        typeSelect.replaceChildren(new Option("CSV-Datei auswählen", ""));
+      .then(loadJson)
+      .catch((error) => {
+        typeSelect.replaceChildren(new Option("Daten nicht verfügbar", ""));
         document.querySelector("#description").textContent =
-          "Die CSV konnte nicht automatisch geladen werden. Wähle die Datei oben aus.";
-        status.textContent = "Tipp: Lege monster.html und monsters.csv in denselben Ordner und öffne die Seite über einen lokalen Webserver.";
-        status.classList.remove("error");
+          "Die Monsterangriffe konnten nicht geladen werden.";
+        status.textContent = `Fehler beim Laden der Monsterangriffe: ${error.message}`;
+        status.classList.add("error");
       });
   </script>
 </body>

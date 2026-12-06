@@ -1,0 +1,1954 @@
+{
+  "schemaVersion": 1,
+  "tones": [
+    {
+      "id": "plain",
+      "label": "Schlicht"
+    },
+    {
+      "id": "dramatic",
+      "label": "Dramatisch"
+    },
+    {
+      "id": "horror",
+      "label": "Düster/Horror"
+    },
+    {
+      "id": "humorous",
+      "label": "Humorvoll"
+    }
+  ],
+  "classes": [
+    {
+      "id": "artificer",
+      "label": "Artificer",
+      "name": "Artificer"
+    },
+    {
+      "id": "bard",
+      "label": "Barde",
+      "name": "Barde"
+    },
+    {
+      "id": "druid",
+      "label": "Druide",
+      "name": "Druide"
+    },
+    {
+      "id": "warlock",
+      "label": "Hexenmeister",
+      "name": "Hexenmeister"
+    },
+    {
+      "id": "cleric",
+      "label": "Kleriker",
+      "name": "Kleriker"
+    },
+    {
+      "id": "wizard",
+      "label": "Magier",
+      "name": "Magier"
+    },
+    {
+      "id": "monk",
+      "label": "Mönch",
+      "name": "Mönch"
+    },
+    {
+      "id": "paladin",
+      "label": "Paladin",
+      "name": "Paladin"
+    },
+    {
+      "id": "rogue",
+      "label": "Schurke",
+      "name": "Schurke"
+    },
+    {
+      "id": "ranger",
+      "label": "Waldläufer",
+      "name": "Waldläufer"
+    },
+    {
+      "id": "sorcerer",
+      "label": "Zauberer",
+      "name": "Zauberer"
+    }
+  ],
+  "spells": [
+    {
+      "id": "feuerball",
+      "name": "Feuerball",
+      "level": "3. Grad",
+      "components": "V, G, M (Kügelchen Fledermausguano und Schwefel)",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier murmelt die arkanen Worte, vollführt eine zeichnende Geste und zerreibt dabei ein Kügelchen Fledermausguano und Schwefel zwischen den Fingern. Ein kleiner roter Funke schießt auf einen Punkt in der Ferne zu und explodiert dort mit einem lauten Knall zu einer gewaltigen Feuerkugel.",
+            "dramatic": "Die Stimme des Magiers erhebt sich zu einem singenden Singsang, während seine Hand ein glühendes Muster in die Luft zeichnet. Zwischen den Fingern zerreibt er eine Prise Schwefel und Guano, die als rötlicher Funke davonschießt. Am Zielpunkt entfaltet sich eine brüllende Feuerwalze, die die Gegner in einer alles verschlingenden Explosion aus Flammen und Hitze begräbt.",
+            "horror": "Der Magier flüstert ein Wort, das wie ein Fluch klingt, und seine Finger malen ein blutrotes Sigill in die Luft. Er zerdrückt das schwefelige Kügelchen, und ein Funke löst sich von seiner Hand. Wo er auftrifft, reißt die Luft auf und speit eine höllische Feuersbrunst, die Fleisch zum Schmelzen bringt und Schreie in der sengenden Hitze erstickt.",
+            "humorous": "Der Magier greift in seine Gürteltasche, zieht ein kleines Kügelchen hervor und schnuppert daran. Guano und Schwefel. Wer denkt sich sowas aus? Er zuckt mit den Schultern, murmelt die Formel und schleudert den Funken. Riecht wie ein Abenteuer! Oder wie ein sehr schlecht gelüftetes Badezimmer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "blitzstrahl",
+      "name": "Blitzstrahl",
+      "level": "3. Grad",
+      "components": "V, G, M (ein Stück Fell und ein Stab aus Bernstein, Kristall oder Glas)",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Zauberformel, streckt die Hand aus und hält dabei ein Stück Fell und einen Glasstab umklammert. Ein gleißender Blitz schießt in einer geraden Linie nach vorn und trifft alles auf seinem Pfad.",
+            "dramatic": "Funken sprühen, als der Magier die Worte der Macht ruft und mit dem Bernstein stab eine Linie in die Luft zieht. Das Fell in seiner anderen Hand knistert, dann entlädt sich ein ohrenbetäubender Donner – ein greller weißblauer Blitz zuckt durch die Reihen der Feinde.",
+            "horror": "Der Magier reißt den Arm hoch, den Glasstab fest umklammert, und die Luft beginnt zu knistern. Ein zuckender, violetter Blitz fährt durch die Gegner, deren Körper sich verkrampfen, während ihre Augen für einen Moment weiß aufleuchten. Die Haut platzt an den Einschlagstellen auf, und ein beißender Gestank nach verschmorter Kleidung bleibt zurück.",
+            "humorous": "Der Magier hält Fell und Glasstab hoch, schaut skeptisch drein und meint: Ich fühle mich ein bisschen wie ein Jahrmarktszauberer. Dann zuckt der Blitz los, und er grinst. Aber es funktioniert. Und das Fell riecht immerhin besser als der Guano von vorhin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fliegen",
+      "name": "Fliegen",
+      "level": "3. Grad",
+      "components": "V, G, M (eine Feder)",
+      "classes": [
+        "artificer",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, zeichnet eine sanfte Geste über das Ziel und berührt es mit einer Feder. Der Verbündete hebt sanft vom Boden ab und kann für kurze Zeit durch die Lüfte schweben.",
+            "dramatic": "Mit einem feierlichen Ruf und einer grandiosen Geste zieht der Magier die Feder durch die Luft, als würde er Flügel malen. Das leuchtende Muster geht auf den Gefährten über, dessen Füße sich vom Boden lösen und der emporsteigt, getragen von unsichtbaren Schwingen des Arkanen.",
+            "horror": "Der Magier murmelt ein uraltes Wort und streicht dem Ziel mit der Feder über die Schulter. Ein Schauer läuft diesem über den Rücken, dann beginnt sein Körper zu schweben – schwerelos, aber mit einem flauen Gefühl im Magen, als würde ihn etwas Unsichtbares emporreißen. Der Boden unter ihm wird zum fernen Schatten.",
+            "humorous": "Der Magier wedelt mit der Feder herum, kichert und sagt: Feder. Ernsthaft. Eine Feder. Er berührt den Gefährten, der prompt abhebt. Wenn du runterfällst, war das nicht meine Schuld. Ich habe nur eine Feder geschwungen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verlangsamen",
+      "name": "Verlangsamen",
+      "level": "3. Grad",
+      "components": "V, G, M (ein Tropfen Melasse)",
+      "classes": [
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, beschreibt einen Kreis in der Luft und lässt dabei einen Tropfen Melasse von den Fingern gleiten. Die Bewegungen der Feinde werden daraufhin träge und schleppend.",
+            "dramatic": "Der Magier breitet die Arme aus, die Melasse tropft zu Boden, und eine Welle zäher, grauer Energie rollt über das Schlachtfeld. Die Feinde erstarren mitten in der Bewegung, ihre Glieder werden schwer wie Blei, und jeder Schritt scheint eine Ewigkeit zu dauern.",
+            "horror": "Ein wisperndes Wort verlässt die Lippen des Magiers, der Melasse-Tropfen fällt wie ein dunkler Schatten. Die Luft um die Feinde wird dick und klebrig. Ihre Bewegungen werden zu einer qualvollen Zeitlupe – sie sehen ihre eigene Niederlage nahen, können aber nichts dagegen tun. Verzweiflung flackert in ihren Augen, während ihre Körper sich nur noch im Schneckentempo bewegen.",
+            "humorous": "Der Magier hält ein Fläschchen Melasse hoch, schüttelt es und sagt: Frühstück war heute wohl Pfannkuchen. Er tropft die Melasse auf den Boden, und die Feinde bewegen sich plötzlich wie in Zeitlupe. Langsamer als ein Montagmorgen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hast",
+      "name": "Hast",
+      "level": "3. Grad",
+      "components": "V, G, M (ein Span Süßholz)",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Formel, vollführt eine schnelle Geste und hält dabei einen Span Süßholz. Die Bewegungen des berührten Verbündeten werden plötzlich schneller und präziser.",
+            "dramatic": "Arkane Energie fließt in die Gliedmaßen des Berührten, während der Magier das Süßholz zwischen den Fingern dreht und die Worte der Beschleunigung ruft. Die Augen des Ziels leuchten auf, und seine Bewegungen werden zu einem verschwommenen Tanz der Geschwindigkeit.",
+            "horror": "Der Magier presst die Hand mit dem Süßholz auf die Brust des Ziels, und ein Ruck geht durch dessen Körper. Die Adern treten hervor, das Herz hämmert wie eine Trommel, und die Welt um ihn herum wird zu einem verschwommenen Rauschen. Er ist schneller – aber etwas an dieser Geschwindigkeit fühlt sich falsch an, als würde sein Körper jeden Moment zerreißen.",
+            "humorous": "Der Magier kaut kurz auf dem Süßholz herum, nickt anerkennend und meint: Schmeckt gar nicht so schlecht. Dann berührt er den Verbündeten, der sofort lossprintet. Hey! Nicht so schnell! Ich wollte noch reden!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nebelwolke",
+      "name": "Nebelwolke",
+      "level": "3. Grad",
+      "components": "V, G, M (ein faules Ei oder mehrere Stinkkohlblätter)",
+      "classes": [
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Formel, vollführt eine beschwörende Geste und zerdrückt dabei ein faules Ei. Eine gelblich-grüne Wolke senkt sich über die Feinde, die von Übelkeit erfasst werden.",
+            "dramatic": "Der Magier ruft die Worte der Beschwörung, während er das faulige Ei in der Hand zerdrückt. Eine stinkende, gelbgrüne Nebelbank wälzt sich auf die Gegner zu und hüllt sie ein. Hustend und würgend taumeln sie aus der Wolke, die Augen tränend, den Magen revoltierend.",
+            "horror": "Der Magier atmet aus, und mit ihm entweicht ein stinkender, gelber Dunst, während das faule Ei in seiner Hand zerfällt. Die Feinde krümmen sich, als der Gestank nach Verwesung in ihre Kehlen kriecht. Einige erbrechen sich, andere sinken auf die Knie, während der Nebel langsam ihre Sinne vernebelt.",
+            "humorous": "Der Magier hält das faulige Ei von sich gestreckt, die Nase zugekniffen, und murmelt: Wer hat das bitte in meine Komponententasche gelegt? Er zerdrückt es, und die Gegner werden von einer Stinkwolke eingehüllt. Tja. Jetzt stinken wir alle."
+          }
+        }
+      ]
+    },
+    {
+      "id": "furcht",
+      "name": "Furcht",
+      "level": "3. Grad",
+      "components": "V, G, M (eine Feder vom Huhn oder ein weißes Stück Stoff)",
+      "classes": [
+        "bard",
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, vollführt eine drohende Geste und hält dabei eine weiße Feder. Eine Welle der Furcht brandet über die Feinde, die in Panik geraten und zu fliehen versuchen.",
+            "dramatic": "Die Augen des Magiers verdunkeln sich, während er die Feder wie eine Klinge durch die Luft zieht. Eine eisige Welle des Schreckens brandet über die Gegner. Ihre Gesichter verzerren sich vor Entsetzen, Waffen fallen klirrend zu Boden, und sie wenden sich zur Flucht.",
+            "horror": "Der Magier öffnet den Mund, die weiße Feder zerfällt zwischen seinen Fingern zu Staub, und ein lautloser Schrei durchdringt die Reihen der Feinde. Für einen Moment sieht jeder von ihnen das, was er am meisten fürchtet. Dann bricht Panik aus: Sie rennen, stolpern, kratzen sich gegenseitig die Augen aus, um nur wegzukommen.",
+            "humorous": "Der Magier zieht eine Hühnerfeder hervor, wedelt damit und ruft: Buh! Die Feinde kreischen und rennen davon. Der Magier schaut verwirrt auf die Feder. Das hat ja sogar funktioniert. Vielleicht sollte ich Hühnerzüchter werden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hypnotisches-muster",
+      "name": "Hypnotisches Muster",
+      "level": "3. Grad",
+      "components": "V, G, M (ein glühendes Stück Weihrauch oder ein phosphoreszierendes Material)",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Formel, zeichnet ein wirbelndes Muster in die Luft und hält dabei ein glimmendes Stück Weihrauch. Feinde, die das Muster sehen, werden davon fasziniert und starren reglos darauf.",
+            "dramatic": "Ein schillerndes Muster aus wirbelnden Farben entfaltet sich, während der Magier den glühenden Weihrauch in weiten Kreisen schwenkt. Die Feinde bleiben wie angewurzelt stehen, die Augen weit aufgerissen, gefangen im hypnotischen Tanz der Lichter.",
+            "horror": "Der Magier beschwört ein Muster aus Farben herauf, die es nicht geben sollte – ein Kaleidoskop aus Tönen, die das Auge schmerzen und den Verstand umklammern. Der Weihrauch glimmt in seiner Hand, während die Feinde sich in den wirbelnden Tiefen verlieren, die Lippen zu einem sabbernden Lächeln verzogen. Sie sind nicht tot, aber ihr Geist ist fort.",
+            "humorous": "Der Magier schwenkt den Weihrauch wie ein Räucherstäbchen auf einem Esoterikmarkt und summt dazu. Die Feinde starren fasziniert auf das Farbmuster. Namaste, ihr Trottel. Er grinst. Das war einfacher als erwartet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gegenzauber",
+      "name": "Gegenzauber",
+      "level": "3. Grad",
+      "components": "G",
+      "classes": [
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier vollführt blitzschnell eine Geste und unterbricht damit den feindlichen Zauber. Der Zauber des Gegners verpufft wirkungslos.",
+            "dramatic": "Gerade als der feindliche Magier seinen Zauber entfesseln will, schleudert der Magier eine scharfe, präzise Geste entgegen. Die beiden Mächte kollidieren in der Luft, und der feindliche Zauber zerspringt wie Glas.",
+            "horror": "Der Magier reißt die Hand hoch, die Finger zu einem schneidenden Zeichen geformt, und ein unsichtbarer Riss geht durch die arkane Struktur des gegnerischen Zaubers. Der Feind schreit auf, als die Magie in seinen eigenen Händen implodiert – ein kurzer, gellender Schmerz, dann Stille. Was auch immer er wirken wollte, es existiert nicht mehr.",
+            "humorous": "Der Magier wedelt hektisch mit der Hand, als würde er eine lästige Fliege verscheuchen. Der feindliche Zauber verpufft. Nope. Er verschränkt die Arme. Nicht heute, mein Freund."
+          }
+        }
+      ]
+    },
+    {
+      "id": "magie-bannen",
+      "name": "Magie bannen",
+      "level": "3. Grad",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "warlock",
+        "cleric",
+        "wizard",
+        "paladin",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte der Auflösung und vollführt eine kreisende Geste. Alle magischen Effekte in einem Bereich verlieren ihre Kraft.",
+            "dramatic": "Der Magier vollführt eine weit ausholende, kreisende Bewegung und ruft die Worte der Leere. Eine Welle der Auslöschung fegt über das Schlachtfeld. Leuchtende Runen erlöschen, magische Schilde flackern und verschwinden, und die Luft wird für einen Moment schwerelos still.",
+            "horror": "Ein Wort der Auslöschung verlässt die Lippen des Magiers, seine Hand beschreibt ein umgekehrtes Sigill, und die Magie selbst scheint zu schreien. Arkane Fäden reißen, Schutzsiegel zersplittern, und die Feinde spüren, wie ihre Verzauberungen von ihnen abfallen wie eine abgestreifte Haut. Zurück bleiben sie – nackt, verletzlich, entzaubert.",
+            "humorous": "Der Magier macht eine wegwerfende Handbewegung und sagt: Zauber? Welcher Zauber? Die Magie der Gegner erlischt. Er zuckt mit den Schultern. Ich sehe hier nur ein paar sehr verwirrte Leute."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tote-beleben",
+      "name": "Tote beleben",
+      "level": "3. Grad",
+      "components": "V, G, M (ein Tropfen Blut, ein Stück Fleisch und eine Prise Knochenstaub)",
+      "classes": [
+        "cleric",
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht dunkle Worte, zeichnet ein Zeichen über den Leichnam und streut dabei eine Prise Knochenstaub darüber. Der Körper erhebt sich als untoter Diener.",
+            "dramatic": "Der Magier streut Knochenstaub über die Leiche, ein Tropfen seines eigenen Blutes fällt darauf, und mit bebender Stimme ruft er in die Stille. Die Finger des Toten zucken, dann richtet sich der Körper knarrend auf, die Augen leer und milchig, bereit zu dienen.",
+            "horror": "Der Magier kniet neben dem Leichnam nieder, presst die Lippen auf dessen kalte Stirn und flüstert die Worte. Knochenstaub und ein Stück rohes Fleisch gleiten aus seiner Hand. Ein Ruck geht durch den Körper, die Glieder verdrehen sich in unmöglichen Winkeln, dann steht er auf – die Haut grau, die Augen tot, aber gehorsam. Ein leises Stöhnen entweicht der Kehle, das nie ein Ende zu nehmen scheint.",
+            "humorous": "Der Magier schaut auf die Zutaten in seiner Hand – Blut, Fleisch, Knochenstaub – und seufzt. Das ist definitiv kein Rezept für ein Date. Er streut den Staub, und der Tote steht auf. Hey, du. Ja, du. Kannst du vielleicht ein bisschen weniger stöhnen? Wir sind hier nicht in einem Zombiefilm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vampirgriff",
+      "name": "Vampirgriff",
+      "level": "3. Grad",
+      "components": "V, G",
+      "classes": [
+        "warlock",
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und streckt die Hand aus, die von dunkler Energie umhüllt wird. Ein schattenhafter Griff packt einen Feind, und Lebenskraft fließt von ihm zum Magier.",
+            "dramatic": "Die Hand des Magiers wird von dunkler Energie umhüllt, während er die Worte der Entziehung ruft. Ein schattenhafter Arm schießt hervor und umklammert den Feind. Dieser krümmt sich, während ihm sichtbar die Kraft entzogen wird, die in den Magier fließt.",
+            "horror": "Der Magier öffnet die Hand, die Worte der Aneignung auf den Lippen, und etwas Unsichtbares greift nach dem Gegner. Dieser spürt, wie ihm die Wärme aus den Gliedern gezogen wird, wie seine Lebenskraft in Strömen durch die Luft zum Magier fließt. Der Magier seufzt leise, fast genüsslich, während der Feind zusehends verfällt – die Haut wird grau, die Augen sinken ein, und ein letzter Atemzug entweicht.",
+            "humorous": "Der Magier streckt die Hand aus und ruft: Gib mir deine Kraft! Der Gegner sackt zusammen, der Magier richtet sich auf und streckt sich genüsslich. Ah. Das fühlt sich an wie ein doppelter Espresso. Nur... gruseliger."
+          }
+        }
+      ]
+    },
+    {
+      "id": "feuerpfeil",
+      "name": "Feuerpfeil",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier deutet mit dem Finger auf einen Feind, und ein glühender Pfeil aus Feuer schießt hervor. Er trifft das Ziel mit einem kleinen Knall und versengt dessen Kleidung.",
+            "dramatic": "Der Magier ruft ein Wort der Macht, und an seiner Fingerspitze entzündet sich ein gleißender Feuerpfeil. Er schleudert ihn mit einer schnellen Bewegung fort, und der Pfeil zischt durch die Luft, um sein Ziel in Flammen zu hüllen.",
+            "horror": "Der Magier flüstert einen Namen, den niemand hören sollte, und ein rötlicher Pfeil löst sich aus seiner Hand. Wo er auftrifft, verkohlt die Haut, und ein leises Zischen bleibt zurück, als würde etwas Unsichtbares noch immer brennen.",
+            "humorous": "Der Magier zielt mit dem Finger wie mit einer Spielzeugpistole, macht Pew! und schleudert einen Feuerpfeil. Ich hab immer schon mal Cowboy spielen wollen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "magierhand",
+      "name": "Magierhand",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und eine schwebende, geisterhafte Hand erscheint.",
+            "dramatic": "Mit einer eleganten Geste beschwört der Magier eine schimmernde, schwebende Hand, die lautlos durch die Luft gleitet. Sie führt seine Befehle aus, als wäre sie ein Teil von ihm.",
+            "horror": "Der Magier bewegt die Finger, und eine blasse, geisterhafte Hand löst sich von seiner eigenen. Sie schwebt mit einer unheimlichen Ruhe durch den Raum, als hätte sie einen eigenen Willen, der nur zufällig dem des Magiers folgt.",
+            "humorous": "Der Magier schnippt mit den Fingern, und eine schwebende Hand erscheint. Endlich jemand, der mir meinen Kaffee holt. Er schickt sie los und lehnt sich zurück."
+          }
+        }
+      ]
+    },
+    {
+      "id": "taschenspielerei",
+      "name": "Taschenspielerei",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier vollführt eine kleine Geste, und ein harmloser magischer Effekt entsteht – ein Funke, ein Geruch, ein kleiner Gegenstand.",
+            "dramatic": "Der Magier bewegt die Finger in einem wirbelnden Muster, und die Luft um ihn herum flirrt vor kleinen, harmlosen Wundern – Farben, Töne, ein Hauch von Rauch.",
+            "horror": "Der Magier flüstert ein Wort, und für einen Moment riecht die Luft nach Verwesung, obwohl nichts zu sehen ist. Dann verschwindet der Geruch, als wäre er nie da gewesen.",
+            "humorous": "Der Magier schnipst, und seine Kleidung reinigt sich selbst. Prestidigitation: Der einzige Zauber, den jeder Magier wirklich braucht. Er lässt einen kleinen Funkenregen über sich regnen und grinst."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schockgriff",
+      "name": "Schockgriff",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt einen Feind, und ein elektrischer Schlag fährt durch dessen Körper. Der Gegner zuckt zusammen und wird für einen Moment zurückgestoßen.",
+            "dramatic": "Die Hand des Magiers knistert vor elektrischer Energie, dann greift er zu. Ein greller Blitz fährt durch den Feind, dessen Muskeln sich verkrampfen und der mit einem Schrei zurücktaumelt.",
+            "horror": "Der Magier legt die Hand auf die Schulter des Gegners, und ein violetter Blitz zuckt durch dessen Körper. Die Augen des Feindes rollen nach oben, der Mund öffnet sich zu einem stummen Schrei, und ein beißender Geruch nach verschmorter Haut steigt auf.",
+            "humorous": "Der Magier streckt die Hand aus und sagt: Gib mir fünf! Der Gegner schlägt ein, und ein Stromschlag fährt durch ihn. Ups. Statische Aufladung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "magisches-geschoss",
+      "name": "Magisches Geschoss",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und drei leuchtende Geschosse aus magischer Energie schießen hervor. Sie treffen ihre Ziele unfehlbar und richten Schaden an.",
+            "dramatic": "Mit einem knappen Wort entstehen drei gleißende Energiegeschosse um die Hand des Magiers. Sie zischen pfeifend durch die Luft und schlagen mit einem dumpfen Knall in die Feinde ein, unaufhaltsam und präzise.",
+            "horror": "Der Magier öffnet die Hand, und drei blasse, geisterhafte Geschosse lösen sich daraus. Sie gleiten lautlos durch die Luft, als würden sie ihr Ziel suchen, und schlagen mit einem kalten, dumpfen Geräusch ein, das an das Klopfen an eine Tür erinnert.",
+            "humorous": "Der Magier streckt die Hand aus und ruft: Ich hab drei davon, und ich weiß nicht, wohin damit! Drei leuchtende Geschosse schießen los und treffen zielsicher. Okay, das war befriedigend."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schild",
+      "name": "Schild",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier vollführt eine schnelle Geste, und eine unsichtbare Barriere aus magischer Energie umgibt ihn. Angriffe prallen von ihr ab.",
+            "dramatic": "Der Magier ruft ein Wort, und ein schimmernder, unsichtbarer Schild entfaltet sich vor ihm. Die Luft flirrt, und ein eintreffender Schlag wird von der Barriere abgefangen, als hätte er Glas getroffen.",
+            "horror": "Der Magier zeichnet ein Sigill in die Luft, und eine kalte, durchsichtige Barriere legt sich um seinen Körper. Sie ist unsichtbar, aber man spürt ihre Präsenz – ein leises Summen, als würde die Luft selbst ihn umarmen.",
+            "humorous": "Der Magier macht eine abwehrende Handbewegung und sagt: Nicht heute. Ein unsichtbarer Schild erscheint. Ich nenne ihn: 'Nein danke'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "brennende-hande",
+      "name": "Brennende Hände",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier hält die Hände ausgestreckt, und ein Kegel aus Flammen schießt aus seinen Handflächen. Alles im Bereich wird versengt.",
+            "dramatic": "Der Magier ruft die Worte, und seine Hände entzünden sich mit einem gleißenden Feuer. Ein Kegel aus Flammen bricht hervor und hüllt die Feinde in eine Wand aus Hitze und Licht.",
+            "horror": "Der Magier öffnet die Hände, und aus den Handflächen schießt ein greller, rötlicher Feuerkegel. Die Flammen züngeln gierig, und wer getroffen wird, schreit auf, während die Haut Blasen wirft und der Geruch von verbranntem Haar die Luft erfüllt.",
+            "humorous": "Der Magier hält die Hände wie ein Prediger auf der Kanzel und ruft: Feuer und Flamme! Ein Flammenkegel schießt hervor. Predigt beendet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schlaf",
+      "name": "Schlaf",
+      "level": "1. Grad",
+      "components": "V, G, M (eine Prise feinen Sandes, Rosenblütenblätter oder ein Glühwürmchen)",
+      "classes": [
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streut eine Prise Sand in die Luft und spricht die Worte. Die Feinde werden von Müdigkeit übermannt und sinken in einen magischen Schlaf.",
+            "dramatic": "Der Magier wirft eine Handvoll Sand und Rosenblüten in die Luft, und ein silberner Nebel senkt sich über das Schlachtfeld. Die Feinde gähnen, ihre Augenlider flattern, und einer nach dem anderen sinkt zu Boden.",
+            "horror": "Der Magier flüstert ein Wiegenlied, das niemand kennen sollte, und streut den Sand über die Feinde. Ihre Augen werden glasig, und sie sinken zu Boden – nicht tot, aber gefangen in einem Schlaf, aus dem sie vielleicht nicht mehr erwachen wollen.",
+            "humorous": "Der Magier streut Sand und Rosenblüten und summt ein Schlaflied. Die Feinde fallen um. Gute Nacht. Schlaft gut. Träumt von mir."
+          }
+        }
+      ]
+    },
+    {
+      "id": "federfall",
+      "name": "Federfall",
+      "level": "1. Grad",
+      "components": "V, G, M (eine kleine Feder oder ein Stück Daunen)",
+      "classes": [
+        "artificer",
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und berührt einen fallenden Verbündeten mit einer Feder. Dieser schwebt sanft zu Boden, als würde er auf einem Kissen landen.",
+            "dramatic": "Der Magier zieht eine Feder durch die Luft, und ein leuchtendes Muster umhüllt den Fallenden. Dieser verlangsamt seinen Sturz und gleitet sanft hinab, getragen von unsichtbaren Flügeln.",
+            "horror": "Der Magier flüstert ein Wort, und die Feder in seiner Hand zerfällt zu Staub. Der Fallende spürt, wie sein Sturz gebremst wird, als würde etwas Unsichtbares ihn auffangen – sanft, aber mit einem leisen Hauch von Unheimlichkeit.",
+            "humorous": "Der Magier wirft eine Feder in die Luft und sagt: Federfall. Für alle, die zu oft von Klippen springen. Der Verbündete landet sanft. Bitte. Keine Dankesreden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vertrauten-finden",
+      "name": "Vertrauten finden",
+      "level": "1. Grad",
+      "components": "V, G, M (Kohle, Weihrauch und Kräuter, die in einem Kupferbecken verbrannt werden)",
+      "classes": [
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier verbrennt Kohle, Weihrauch und Kräuter in einem Kupferbecken und spricht die Worte. Ein kleiner Geist erscheint und nimmt die Gestalt eines Tieres an, das ihm fortan dient.",
+            "dramatic": "Der Magier entzündet die Mischung im Kupferbecken, und duftender Rauch steigt auf. Ein schimmernder Geist löst sich aus dem Rauch und nimmt die Gestalt einer Eule, einer Katze oder eines Raben an – ein treuer Vertrauter.",
+            "horror": "Der Magier verbrennt die Kräuter, und der Rauch formt sich zu einem Wesen, das ihn mit Augen ansieht, die zu klug für ein Tier sind. Es neigt den Kopf, als würde es ihn prüfen, und bleibt dann an seiner Seite – ein stiller Begleiter mit eigenem Willen.",
+            "humorous": "Der Magier verbrennt Kohle und Weihrauch und wedelt den Rauch mit den Händen. Komm schon, komm schon. Ein kleiner Geist erscheint und wird zu einer Katze. Ah, endlich. Jemand, der mich versteht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saurepfeil",
+      "name": "Säurepfeil",
+      "level": "2. Grad",
+      "components": "V, G, M (pulverisiertes Rhabarberblatt und ein Spritzer Magensäure)",
+      "classes": [
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, und ein grüner Pfeil aus Säure schießt auf einen Feind. Er trifft und ätzt sich in Rüstung und Haut.",
+            "dramatic": "Der Magier zerreibt das Rhabarberblatt und schleudert einen zischenden, grünen Säurepfeil. Er trifft mit einem fauchenden Geräusch, und die Säure frisst sich gierig durch alles, was sie berührt.",
+            "horror": "Der Magier flüstert die Formel, und ein glühender grüner Pfeil löst sich von seiner Hand. Wo er einschlägt, zischt die Säure, und die Haut des Feindes beginnt zu rauchen und sich aufzulösen, während ein beißender Gestank nach chemischem Verfall aufsteigt.",
+            "humorous": "Der Magier hält das Rhabarberblatt hoch und sagt: Säurepfeil. Nicht zum Kochen geeignet. Er schleudert den Pfeil, und der Gegner zischt. Tja. Rhabarber. Wer hätte gedacht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nebelschritt",
+      "name": "Nebelschritt",
+      "level": "2. Grad",
+      "components": "V",
+      "classes": [
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht ein Wort, und sein Körper löst sich in silbernen Nebel auf. Er erscheint an einem anderen Ort wieder, den er sehen kann.",
+            "dramatic": "Der Magier verschwindet in einer Wolke aus silbernem Dunst und taucht mit einem leisen Zischen am Zielort wieder auf, als hätte er den Raum zwischen den beiden Punkten einfach übersprungen.",
+            "horror": "Der Magier flüstert, und sein Körper zerfällt zu Nebel, der durch die Luft gleitet. Am Zielort materialisiert er sich wieder – die Augen für einen Moment leer, als wäre ein Teil von ihm noch immer im Nebel gefangen.",
+            "humorous": "Der Magier sagt: Ich bin dann mal weg. Er löst sich in Nebel auf und erscheint zehn Meter weiter. Und wieder da. Effizienz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spiegelbild",
+      "name": "Spiegelbild",
+      "level": "2. Grad",
+      "components": "V, G",
+      "classes": [
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier vollführt eine Geste, und drei illusorische Abbilder seiner selbst erscheinen. Angriffe treffen oft nur die Trugbilder.",
+            "dramatic": "Der Magier bewegt die Hand, und der Raum um ihn herum flirrt. Drei perfekte Ebenbilder stehen plötzlich neben ihm, jedes mit denselben Bewegungen, sodass niemand mehr weiß, welcher der echte Magier ist.",
+            "horror": "Der Magier lächelt, und sein Lächeln vervielfacht sich. Drei blasse, fast durchscheinende Kopien lösen sich von ihm und stehen nun um ihn herum – ihre Augen sind leer, ihre Bewegungen einen Hauch zu synchron, als wären sie Puppen, die seine Gesten nachahmen.",
+            "humorous": "Der Magier schnippt, und plötzlich stehen vier von ihm da. Ich habe gehört, man soll sich selbst treu bleiben. Also habe ich mir Gesellschaft besorgt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "unsichtbarkeit",
+      "name": "Unsichtbarkeit",
+      "level": "2. Grad",
+      "components": "V, G, M (eine Wimper in Gummi arabicum)",
+      "classes": [
+        "artificer",
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und berührt das Ziel. Es wird unsichtbar, bis es angreift oder zaubert.",
+            "dramatic": "Der Magier zieht eine Wimper durch die Luft, und die Gestalt des Ziels verblasst, bis nur noch ein kaum sichtbares Flirren in der Luft zurückbleibt.",
+            "horror": "Der Magier flüstert ein Wort, und das Ziel verschwindet – nicht einfach nur unsichtbar, sondern als hätte es nie existiert. Nur ein leises, kaltes Flüstern bleibt an der Stelle zurück, wo es eben noch stand.",
+            "humorous": "Der Magier hält eine Wimper hoch und sagt: Damit siehst du aus wie Luft. Er berührt das Ziel, das verschwindet. Viel Spaß beim Spuken."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sengender-strahl",
+      "name": "Sengender Strahl",
+      "level": "2. Grad",
+      "components": "V, G",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und drei Feuerstrahlen schießen auf seine Feinde zu. Jeder Strahl trifft mit einem kleinen Knall und versengt das Ziel.",
+            "dramatic": "Der Magier ruft die Worte, und drei gleißende Feuerstrahlen brechen aus seiner Hand hervor. Sie zischen durch die Luft und schlagen mit einer Reihe von Explosionen in die Feinde ein.",
+            "horror": "Der Magier öffnet die Hand, und drei rötliche Strahlen schießen hervor – nicht hell, sondern glühend wie Kohlen. Wo sie treffen, verkohlt die Haut, und ein leises Zischen bleibt zurück, als würde das Fleisch noch immer brennen.",
+            "humorous": "Der Magier zielt mit der Hand wie mit einem Fingerrevolver. Drei Schüsse. Drei Treffer. Die Strahlen schießen los. Ich sollte in den Zirkus gehen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "netz",
+      "name": "Netz",
+      "level": "2. Grad",
+      "components": "V, G, M (ein Stück Spinnwebe)",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier wirft ein Stück Spinnwebe, und ein klebriges Netz entfaltet sich über den Feinden. Sie werden gefangen und können sich kaum bewegen.",
+            "dramatic": "Der Magier schleudert die Spinnwebe, und ein massives, klebriges Netz entfaltet sich in der Luft. Es senkt sich über die Feinde und hält sie fest, während sie verzweifelt versuchen, sich zu befreien.",
+            "horror": "Der Magier flüstert, und die Spinnwebe in seiner Hand beginnt zu wachsen. Ein riesiges, graues Netz schießt hervor, dessen Fäden feucht glänzen. Die Feinde werden umschlungen, und je mehr sie sich wehren, desto tiefer schneiden die Fäden in ihre Haut.",
+            "humorous": "Der Magier hält die Spinnwebe hoch und sagt: Ich habe das Gefühl, das ist nicht der richtige Zeitpunkt für eine Spinnenphobie. Er schleudert das Netz, und die Feinde hängen fest. Aber hey. Es funktioniert."
+          }
+        }
+      ]
+    },
+    {
+      "id": "saurespritzer",
+      "name": "Säurespritzer",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und ein kleiner Spritzer Säure fliegt auf einen Feind. Er trifft und ätzt leicht an Kleidung und Haut.",
+            "dramatic": "Der Magier schnippt mit den Fingern, und ein grüner Tropfen Säure schießt hervor. Er trifft das Ziel mit einem leisen Zischen und hinterlässt eine ätzende Spur.",
+            "horror": "Der Magier flüstert, und ein glühender grüner Tropfen löst sich von seiner Hand. Wo er auftrifft, zischt es leise, und die Haut beginnt zu rauchen, während ein beißender Geruch aufsteigt.",
+            "humorous": "Der Magier schnippt mit den Fingern und sagt: Ein bisschen Säure gefällig? Ein grüner Tropfen fliegt los. Nur ein Spritzer. Keine Sorge."
+          }
+        }
+      ]
+    },
+    {
+      "id": "klingenbann",
+      "name": "Klingenbann",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier vollführt eine schützende Geste, und seine Haut wird für einen Moment widerstandsfähiger gegen Waffengewalt.",
+            "dramatic": "Der Magier zieht eine unsichtbare Barriere um sich, und die Luft flirrt leicht. Für einen Moment scheinen Klingen an ihm abzugleiten.",
+            "horror": "Der Magier flüstert ein Wort, und seine Haut wird blass und kalt. Für einen Moment spürt er keine Furcht vor Klingen – als wäre sein Fleisch bereits tot.",
+            "humorous": "Der Magier macht eine abwehrende Geste und sagt: Ich bin heute schwer zu treffen. Keine Ahnung, warum. Er zuckt mit den Schultern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalte-hand",
+      "name": "Kalte Hand",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und eine geisterhafte, kalte Hand greift nach einem Feind. Sie entzieht ihm Lebenskraft.",
+            "dramatic": "Der Magier öffnet die Hand, und eine blasse, geisterhafte Hand löst sich von seiner eigenen. Sie gleitet lautlos auf den Feind zu und berührt ihn mit eisiger Kälte.",
+            "horror": "Der Magier flüstert einen Namen, und eine kalte, geisterhafte Hand schießt hervor. Sie umklammert den Gegner, und er spürt, wie ihm die Wärme aus den Gliedern gezogen wird, als würde er in einem frostigen Grab liegen.",
+            "humorous": "Der Magier streckt die Hand aus und sagt: Fühlst du das? Eine geisterhafte Hand greift nach dem Feind. Keine Sorge, es ist nur ein bisschen frostig."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verbannung",
+      "name": "Verbannung",
+      "level": "4. Grad",
+      "components": "V, G, M (ein Gegenstand, der dem Ziel verhasst ist)",
+      "classes": [
+        "warlock",
+        "cleric",
+        "wizard",
+        "paladin",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und schleudert einen verhassten Gegenstand auf den Feind. Dieser verschwindet in einem Blitz und wird für kurze Zeit auf eine harmlose Ebene verbannt.",
+            "dramatic": "Der Magier ruft die Formel, und der Gegenstand in seiner Hand zerspringt. Eine Welle arkaner Energie reißt den Feind aus der Realität, und er verschwindet mit einem ohrenbetäubenden Knall.",
+            "horror": "Der Magier flüstert den Namen des Feindes und hält ihm den verhassten Gegenstand entgegen. Die Luft um den Gegner reißt auf wie ein Schlund, und er wird schreiend in die Leere gezogen, während seine Augen vor Entsetzen weit aufgerissen sind.",
+            "humorous": "Der Magier hält dem Gegner eine alte Socke hin. Das ist deine Socke. Du hasst sie. Der Feind verschwindet. Tja. Verbannung. Manchmal reicht eine Socke."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verderben",
+      "name": "Verderben",
+      "level": "4. Grad",
+      "components": "V, G",
+      "classes": [
+        "druid",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und der Feind wird von einer Welle nekrotischer Energie erfasst. Seine Haut wird grau, und er krümmt sich vor Schmerz.",
+            "dramatic": "Der Magier spricht die Worte, und eine dunkle Energie fließt durch seine Hand in den Feind. Dessen Lebenskraft wird ausgesaugt, und er taumelt, die Haut straff über den Knochen.",
+            "horror": "Der Magier berührt den Feind kaum, und doch beginnt dessen Fleisch zu welken. Die Haut wird grau und rissig, die Augen sinken ein, und ein leises Stöhnen entweicht seiner Kehle, als würde er innerlich verfaulen.",
+            "humorous": "Der Magier streckt die Hand aus und sagt: Du siehst heute aber schlecht aus. Der Gegner verfällt sichtbar. Ja. Das war ich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dimensionstur",
+      "name": "Dimensionstür",
+      "level": "4. Grad",
+      "components": "V",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht ein Wort, und er verschwindet. Er erscheint an einem anderen Ort wieder, den er sehen kann.",
+            "dramatic": "Der Magier reißt die Luft auf, und ein Tor aus schimmernder Energie erscheint. Er tritt hindurch und verschwindet, um an einem anderen Ort wieder aufzutauchen.",
+            "horror": "Der Magier flüstert, und sein Körper wird durchsichtig, bevor er sich auflöst. Am Zielort materialisiert er sich wieder – die Augen für einen Moment leer, als wäre ein Teil von ihm im Nichts geblieben.",
+            "humorous": "Der Magier sagt: Ich bin dann mal weg. Er verschwindet und erscheint zwanzig Meter weiter. Und wieder da. Effizienz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "groe-unsichtbarkeit",
+      "name": "Große Unsichtbarkeit",
+      "level": "4. Grad",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und berührt das Ziel. Es wird unsichtbar, selbst wenn es angreift oder zaubert.",
+            "dramatic": "Der Magier zieht eine unsichtbare Barriere um das Ziel, und dessen Gestalt verblasst, bis nur noch ein kaum sichtbares Flirren in der Luft zurückbleibt.",
+            "horror": "Der Magier flüstert ein Wort, und das Ziel verschwindet – nicht einfach nur unsichtbar, sondern als hätte es nie existiert. Nur ein leises, kaltes Flüstern bleibt an der Stelle zurück, wo es eben noch stand.",
+            "humorous": "Der Magier hält eine Wimper hoch und sagt: Damit siehst du aus wie Luft. Er berührt das Ziel, das verschwindet. Viel Spaß beim Spuken."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eissturm",
+      "name": "Eissturm",
+      "level": "4. Grad",
+      "components": "V, G, M (eine Prise Staub und ein Tropfen Wasser)",
+      "classes": [
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, und ein Hagel aus Eis und Schnee geht auf die Feinde nieder. Der Boden wird glatt, und die Gegner werden von der Wucht getroffen.",
+            "dramatic": "Der Magier ruft die Formel, und über dem Schlachtfeld braut sich eine dunkle Wolke zusammen. Eissplitter und Hagelkörner prasseln herab, und die Feinde werden von der Wucht zu Boden gedrückt.",
+            "horror": "Der Magier öffnet die Hand, und ein eisiger Wind fegt über das Feld. Hagelkörner so groß wie Fäuste schlagen auf die Gegner ein, und wo sie treffen, platzt die Haut auf und gefriert das Blut in den Adern.",
+            "humorous": "Der Magier sagt: Ich habe gehört, ihr mögt kein kaltes Wetter. Ein Eissturm bricht los. Tja. Pech."
+          }
+        }
+      ]
+    },
+    {
+      "id": "polymorphie",
+      "name": "Polymorphie",
+      "level": "4. Grad",
+      "components": "V, G, M (ein Kokon)",
+      "classes": [
+        "bard",
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und berührt den Feind. Dieser verwandelt sich in ein kleines Tier, das hilflos am Boden liegt.",
+            "dramatic": "Der Magier wirft den Kokon in die Luft, und eine Welle der Verwandlung erfasst den Feind. Sein Körper verzerrt sich, und er schrumpft zu einer Maus oder einem Frosch.",
+            "horror": "Der Magier flüstert, und der Körper des Feindes beginnt sich zu winden. Knochen brechen und formen sich neu, die Haut verändert sich, und was zurückbleibt, ist ein zitterndes Tier mit den Augen eines Menschen, der um Hilfe fleht.",
+            "humorous": "Der Magier sagt: Du warst schon immer ein kleiner Wurm. Der Feind verwandelt sich in einen Wurm. Ich meinte das eigentlich metaphorisch. Aber okay."
+          }
+        }
+      ]
+    },
+    {
+      "id": "feuerwand",
+      "name": "Feuerwand",
+      "level": "4. Grad",
+      "components": "V, G, M (ein Stück Phosphor)",
+      "classes": [
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier zieht eine Linie in die Luft, und eine Wand aus Flammen erhebt sich. Alles, was sie berührt, wird versengt.",
+            "dramatic": "Der Magier ruft die Worte, und der Phosphor in seiner Hand entzündet sich. Eine gleißende Feuerwand schießt aus dem Boden und trennt die Feinde von ihm.",
+            "horror": "Der Magier zeichnet eine Linie, und die Luft beginnt zu brennen. Eine Wand aus grellem Feuer erhebt sich, deren Flammen gierig züngeln und alles verzehren, was ihnen zu nahe kommt.",
+            "humorous": "Der Magier sagt: Ich ziehe hier mal eine Grenze. Eine Feuerwand erscheint. Wörtlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vitriolischer-strahl",
+      "name": "Vitriolischer Strahl",
+      "level": "4. Grad",
+      "components": "V, G, M (ein Tropfen Riesenblut)",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier schleudert einen grünen Säurestrahl auf die Feinde. Die Säure spritzt und ätzt sich durch Rüstung und Haut.",
+            "dramatic": "Der Magier ruft die Formel, und der Tropfen Riesenblut in seiner Hand verwandelt sich in eine Welle aus grüner Säure. Sie schießt auf die Feinde zu und brennt sich gierig durch alles, was sie berührt.",
+            "horror": "Der Magier flüstert, und eine Kugel aus giftgrüner Säure löst sich von seiner Hand. Sie explodiert unter den Feinden, und die Säure frisst sich zischend durch Fleisch und Knochen, während ein beißender Gestank aufsteigt.",
+            "humorous": "Der Magier sagt: Ich habe hier was dabei, das euch gefallen wird. Ein Säurestrahl schießt los. Oder auch nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schwarze-tentakel",
+      "name": "Schwarze Tentakel",
+      "level": "4. Grad",
+      "components": "V, G, M (ein Stück Tentakel eines Riesenkraken oder Riesenkalmars)",
+      "classes": [
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier schleudert das Tentakelstück auf den Boden, und pechschwarze Ranken schießen aus der Erde. Sie packen die Feinde und halten sie fest.",
+            "dramatic": "Der Magier ruft die Worte, und der Boden bricht auf. Ein Wald aus pechschwarzen Tentakeln windet sich empor, zuckt gierig und umschlingt alles, was sich in ihrer Reichweite befindet.",
+            "horror": "Der Magier flüstert, und das Tentakelstück in seiner Hand zuckt, als wäre es noch lebendig. Der Boden reißt auf, und schwarze Ranken kriechen hervor – langsam, suchend, wie die Finger eines Ertrinkenden, die nach allem greifen, was sich bewegt.",
+            "humorous": "Der Magier wirft ein Stück Tentakel auf den Boden. Ich habe hier was aus dem Meer mitgebracht. Schwarze Ranken schießen empor. Tja. Frischfang."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verwirrung",
+      "name": "Verwirrung",
+      "level": "4. Grad",
+      "components": "V, G, M (drei Walnussschalen)",
+      "classes": [
+        "bard",
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier wirft die Walnussschalen in die Luft und spricht die Worte. Die Feinde werden von Verwirrung erfasst und handeln unkontrolliert.",
+            "dramatic": "Der Magier ruft die Formel, und die Schalen zerfallen in der Luft. Eine Welle der Verwirrung brandet über die Feinde, deren Augen glasig werden und die beginnen, sich gegenseitig anzustarren.",
+            "horror": "Der Magier flüstert, und die Walnussschalen drehen sich wirbelnd in der Luft. Die Feinde greifen sich an den Kopf, ihre Augen flackern, und einer beginnt zu lachen, während ein anderer weinend zu Boden sinkt.",
+            "humorous": "Der Magier sagt: Ich habe hier drei Walnussschalen. Die sind wichtig. Er wirft sie, und die Feinde drehen durch. Warum? Keine Ahnung. Aber es funktioniert."
+          }
+        }
+      ]
+    },
+    {
+      "id": "steinhaut",
+      "name": "Steinhaut",
+      "level": "4. Grad",
+      "components": "V, G, M (Diamantstaub im Wert von 100+ GM, den der Zauber verbraucht)",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt das Ziel, und dessen Haut wird hart wie Stein. Für kurze Zeit prallen Waffen von ihr ab.",
+            "dramatic": "Der Magier ruft die Worte, und der Diamantstaub in seiner Hand glitzert, bevor er sich auf die Haut des Ziels legt. Diese verhärtet sich, nimmt einen grauen Schimmer an und wird undurchdringlich.",
+            "horror": "Der Magier flüstert, und der Diamantstaub rieselt auf die Haut des Ziels. Diese wird grau und rissig wie verwitterter Fels, und für einen Moment sieht der Berührte aus wie eine Statue seiner selbst.",
+            "humorous": "Der Magier streut Diamantstaub über den Verbündeten. Das hat mich 100 Gold gekostet. Du bist jetzt Stein. Viel Spaß."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leomunds-geheime-truhe",
+      "name": "Leomunds Geheime Truhe",
+      "level": "4. Grad",
+      "components": "V, G, M (eine Truhe aus seltenen Materialien im Wert von 5.000+ GM und eine winzige Nachbildung aus denselben Materialien im Wert von 50+ GM)",
+      "classes": [
+        "artificer",
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt die Truhe und ihre Miniatur, und die große Truhe verschwindet. Sie ist nun auf der Ätherebene verborgen, sicher vor jedem Zugriff.",
+            "dramatic": "Der Magier ruft die Worte, und die Luft um die Truhe flirrt. Ein Riss in der Realität öffnet sich, und die Truhe gleitet lautlos hinein, während die Miniatur in seiner Hand warm wird.",
+            "horror": "Der Magier flüstert, und die Truhe verblasst, als würde sie von einem unsichtbaren Schlund verschluckt. Nur die kleine Nachbildung bleibt zurück – ein kalter, stummer Zeuge dessen, was nun jenseits der Welt verborgen liegt.",
+            "humorous": "Der Magier hält die Miniaturtruhe hoch. Ich habe hier eine Truhe. Und da drüben eine Truhe. Die eine ist echt. Die andere ist auch echt, aber woanders. Er öffnet die Miniatur. Naja. Fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tanzende-lichter",
+      "name": "Tanzende Lichter",
+      "level": "Zaubertrick",
+      "components": "V, G, M (ein Stück Phosphor oder eine Glühwürmchen)",
+      "classes": [
+        "artificer",
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, und vier schwebende Lichter erscheinen. Sie tanzen durch die Luft und erhellen den Bereich.",
+            "dramatic": "Der Magier bewegt die Finger, und vier gleißende Lichter entstehen aus dem Nichts. Sie wirbeln um ihn herum wie tanzende Sterne und werfen flackernde Schatten an die Wände.",
+            "horror": "Der Magier flüstert, und vier blasse Lichter erscheinen – nicht warm, sondern kalt und bläulich. Sie tanzen in der Luft wie Irrlichter über einem Sumpf und locken den Blick unwiderstehlich an.",
+            "humorous": "Der Magier schnippt, und vier Lichter erscheinen. Ich nenne sie: Die vier kleinen Freunde. Er wedelt mit der Hand, und sie tanzen im Kreis. Sie sind sehr gut darin, nichts zu tun."
+          }
+        }
+      ]
+    },
+    {
+      "id": "freunde",
+      "name": "Freunde",
+      "level": "Zaubertrick",
+      "components": "V, G, M (etwas Make-up, das auf das Gesicht aufgetragen wird)",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier trägt etwas Make-up auf und spricht die Worte. Für kurze Zeit wirkt er auf einen Feind freundlich und überzeugend.",
+            "dramatic": "Der Magier tupft Make-up auf seine Wangen, und ein sanftes Leuchten umgibt ihn. Seine Stimme klingt wärmer, seine Worte überzeugender, und der Feind zögert, ihm zu misstrauen.",
+            "horror": "Der Magier lächelt, und das Make-up auf seinem Gesicht glänzt feucht. Seine Augen wirken plötzlich größer, seine Stimme weicher – und der Feind spürt, wie sein Widerwille schmilzt, ohne zu wissen, warum.",
+            "humorous": "Der Magier schmiert sich Make-up ins Gesicht. Ich sehe großartig aus. Du stimmst mir zu. Der Feind nickt verwirrt. Perfekt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "licht",
+      "name": "Licht",
+      "level": "Zaubertrick",
+      "components": "V, G, M (eine Glühwürmchen oder ein Stück phosphoreszierenden Mooses)",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "cleric",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt einen Gegenstand, und dieser beginnt zu leuchten. Das Licht erhellt den Bereich für kurze Zeit.",
+            "dramatic": "Der Magier spricht die Worte, und der Gegenstand in seiner Hand entzündet sich mit einem gleißenden Licht. Strahlen brechen hervor und vertreiben die Dunkelheit.",
+            "horror": "Der Magier flüstert, und der Gegenstand beginnt zu glimmen – nicht hell, sondern kalt und bläulich. Das Licht wirft lange Schatten, und für einen Moment sieht es aus, als würden sich Dinge im Dunkeln bewegen.",
+            "humorous": "Der Magier berührt einen Stein, und er leuchtet. Ich habe das Licht gefunden. Er hält inne. Wortwörtlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ausbessern",
+      "name": "Ausbessern",
+      "level": "Zaubertrick",
+      "components": "V, G, M (zwei kleine Magnete)",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "cleric",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt einen Gegenstand, und ein Riss oder eine Bruchstelle schließt sich. Der Gegenstand ist wieder ganz.",
+            "dramatic": "Der Magier spricht die Worte, und die Magnete in seiner Hand summen leise. Der Riss im Gegenstand beginnt zu flirren, und die Bruchstücke fügen sich wieder zusammen, als wären sie nie getrennt gewesen.",
+            "horror": "Der Magier flüstert, und die Magnete in seiner Hand vibrieren. Der Riss im Gegenstand schließt sich langsam, die Bruchstücke kriechen zurück an ihren Platz, und für einen Moment sieht es aus, als würde der Gegenstand atmen.",
+            "humorous": "Der Magier hält zwei Magnete hoch. Ich bin ein Handwerker. Er berührt den Riss, und er schließt sich. Naja. Fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "botschaft",
+      "name": "Botschaft",
+      "level": "Zaubertrick",
+      "components": "V, G, M (ein Stück Kupferdraht)",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier flüstert eine Nachricht in den Kupferdraht, und sie wird einem Ziel in der Nähe übermittelt. Nur dieses Ziel kann sie hören.",
+            "dramatic": "Der Magier spricht die Worte, und der Kupferdraht in seiner Hand glüht kurz auf. Die Nachricht fließt durch die Luft und erreicht das Ziel, das sie flüsternd hört.",
+            "horror": "Der Magier flüstert in den Draht, und seine Stimme klingt fremd – kalt, als würde sie von weit her kommen. Das Ziel hört die Nachricht direkt in seinem Kopf, und ein Schauer läuft ihm über den Rücken.",
+            "humorous": "Der Magier hält den Kupferdraht wie ein Telefon. Hallo? Ja, ich bin's. Du bist tot. Er senkt den Draht. Das war ein Scherz. Oder auch nicht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kleine-illusion",
+      "name": "Kleine Illusion",
+      "level": "Zaubertrick",
+      "components": "V, G, M (ein Stück Schafwolle)",
+      "classes": [
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, und eine kleine Illusion erscheint – ein Geräusch, ein Bild oder ein Geruch. Sie ist harmlos, aber überzeugend.",
+            "dramatic": "Der Magier bewegt die Finger, und die Luft vor ihm flirrt. Eine kleine Illusion entsteht – ein Vogel, ein flackerndes Licht, ein Flüstern – und verschwindet wieder, als wäre sie nie da gewesen.",
+            "horror": "Der Magier flüstert, und die Schafwolle in seiner Hand zerfällt zu Staub. Eine Illusion erscheint – ein blasses Gesicht, ein kalter Hauch, ein Schatten – und für einen Moment weiß niemand, was echt ist und was nicht.",
+            "humorous": "Der Magier sagt: Ich zeige euch etwas Unglaubliches. Eine kleine Illusion erscheint. Naja. Es ist klein. Aber es ist unglaublich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "giftspray",
+      "name": "Giftspray",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "druid",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und ein Sprühnebel aus Gift schießt auf einen Feind. Er trifft und brennt auf der Haut.",
+            "dramatic": "Der Magier ruft die Worte, und ein grüner Nebel entweicht seinen Fingern. Er schießt auf den Feind zu und hüllt ihn in eine Wolke aus giftigem Sprühnebel.",
+            "horror": "Der Magier flüstert, und ein grüner Sprühnebel löst sich von seiner Hand. Wo er auftrifft, beginnt die Haut zu brennen und zu jucken, und der Feind kratzt sich, als würde etwas unter seiner Haut kriechen.",
+            "humorous": "Der Magier sagt: Ich habe hier etwas, das riecht wie... naja, wie Gift. Ein grüner Nebel schießt los. Überraschung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "froststrahl",
+      "name": "Froststrahl",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und ein Strahl aus Eis und Kälte schießt auf einen Feind. Er trifft und lässt die Haut gefrieren.",
+            "dramatic": "Der Magier ruft die Worte, und ein gleißender Strahl aus blauem Licht schießt aus seiner Hand. Wo er auftrifft, bildet sich eine Schicht aus Eis, und der Feind zittert vor Kälte.",
+            "horror": "Der Magier flüstert, und ein Strahl aus eisiger Kälte löst sich von seiner Hand. Wo er auftrifft, gefriert das Blut in den Adern, und die Haut des Feindes wird blau und rissig, als wäre sie aus Glas.",
+            "humorous": "Der Magier sagt: Ich habe hier einen Froststrahl. Er ist sehr kalt. Er schießt los. Ich nenne ihn: 'Der Kühlschrank'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wahrer-schlag",
+      "name": "Wahrer Schlag",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "bard",
+        "warlock",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und konzentriert sich auf einen Feind. Sein nächster Angriff wird präziser und trifft mit größerer Wahrscheinlichkeit.",
+            "dramatic": "Der Magier ruft die Formel, und seine Augen leuchten kurz auf. Die Luft um ihn herum flirrt, und sein nächster Angriff wird von arkaner Präzision gelenkt.",
+            "horror": "Der Magier flüstert, und seine Augen werden für einen Moment leer und weiß. Die Luft um ihn herum wird kalt, und sein nächster Angriff wird von einer unsichtbaren Hand gelenkt, die nicht seine eigene ist.",
+            "humorous": "Der Magier sagt: Ich habe einen wahren Schlag. Er holt aus. Das bedeutet, ich treffe. Er schlägt daneben. Naja. Fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "donnerwelle",
+      "name": "Donnerwelle",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "druid",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hände aus, und eine Welle aus Donner und Kraft schießt hervor. Die Feinde werden zurückgestoßen und taumeln.",
+            "dramatic": "Der Magier ruft die Worte, und eine gleißende Welle aus Schall bricht aus seinen Händen. Sie fegt über das Schlachtfeld, reißt die Feinde von den Füßen und lässt die Luft erzittern.",
+            "horror": "Der Magier öffnet den Mund, und ein lautloser Schrei entweicht. Die Luft um ihn herum zerreißt, und die Feinde werden von einer unsichtbaren Kraft zurückgeschleudert, während ihre Ohren bluten und ihre Augen vor Entsetzen weit aufgerissen sind.",
+            "humorous": "Der Magier sagt: Ich habe hier eine Welle. Er streckt die Hände aus. Sie ist sehr laut. Die Feinde fliegen zurück. Ich habe es versucht."
+          }
+        }
+      ]
+    },
+    {
+      "id": "falsches-leben",
+      "name": "Falsches Leben",
+      "level": "1. Grad",
+      "components": "V, G, M (ein Tropfen Blut)",
+      "classes": [
+        "artificer",
+        "warlock",
+        "wizard"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte und berührt einen Tropfen Blut. Sein Körper wird widerstandsfähiger, und er fühlt sich kräftiger.",
+            "dramatic": "Der Magier flüstert, und der Blutstropfen in seiner Hand beginnt zu glühen. Eine dunkle Energie fließt durch seinen Körper, und seine Augen leuchten kurz auf, während seine Haut fester wird.",
+            "horror": "Der Magier ritzt sich mit dem Fingernagel und presst einen Tropfen Blut auf seine Handfläche. Ein kalter Schauer läuft ihm über den Rücken, und für einen Moment sieht er blasser aus – aber seine Bewegungen werden sicherer, als hätte er etwas gestohlen, das ihm nicht gehört.",
+            "humorous": "Der Magier sagt: Ich fühle mich großartig. Er blutet ein bisschen. Naja. Fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verkleiden",
+      "name": "Verkleiden",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht die Worte, und sein Aussehen verändert sich. Er sieht aus wie jemand anderes – größer, kleiner, anders gekleidet.",
+            "dramatic": "Der Magier bewegt die Finger vor seinem Gesicht, und ein Flirren legt sich über seine Züge. Seine Kleidung ändert sich, sein Gesicht wird zu dem eines Fremden, und selbst seine Stimme klingt anders.",
+            "horror": "Der Magier flüstert, und sein Gesicht beginnt zu fließen wie Wachs. Für einen Moment sieht er aus wie jemand, den man kennt – dann wie jemand, den man fürchtet – dann wie niemand, den man je gesehen hat.",
+            "humorous": "Der Magier sagt: Ich bin jemand anderes. Er verändert sein Gesicht. Nein, warte. Ich bin immer noch ich. Aber ich sehe anders aus. Das ist der Sinn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "magierrustung",
+      "name": "Magierrüstung",
+      "level": "1. Grad",
+      "components": "V, G, M (ein Stück gehärtetes Leder)",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier berührt das Leder und spricht die Worte. Eine unsichtbare Rüstung legt sich um seinen Körper und schützt ihn.",
+            "dramatic": "Der Magier ruft die Formel, und das Leder in seiner Hand zerfällt zu Staub. Eine schimmernde Barriere aus arkaner Energie legt sich um ihn, kaum sichtbar, aber spürbar wie eine zweite Haut.",
+            "horror": "Der Magier flüstert, und der Staub des Leders rieselt über seine Haut. Für einen Moment sieht er aus wie eine Statue, dann verblasst das Leuchten – aber das Gefühl bleibt, als würde etwas Unsichtbares ihn umarmen.",
+            "humorous": "Der Magier sagt: Ich habe eine Rüstung. Er klopft auf seine Brust. Man sieht sie nicht. Aber sie ist da. Vertraut mir."
+          }
+        }
+      ]
+    },
+    {
+      "id": "verderben-ray-of-sickness",
+      "name": "Verderben (Ray of Sickness)",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier streckt die Hand aus, und ein grüner Strahl schießt auf einen Feind. Er trifft, und der Feind krümmt sich vor Übelkeit.",
+            "dramatic": "Der Magier ruft die Worte, und ein Strahl aus giftgrüner Energie schießt aus seiner Hand. Wo er auftrifft, wird die Haut des Feindes blass, und er ringt nach Luft, als hätte er etwas Verdorbenes eingeatmet.",
+            "horror": "Der Magier flüstert, und ein Strahl aus kranker, grüner Energie löst sich von seiner Hand. Wo er auftrifft, beginnen die Adern des Feindes dunkel hervorzutreten, und er erbricht sich, während sein Körper von innen heraus zu verfaulen scheint.",
+            "humorous": "Der Magier sagt: Du siehst heute aber blass aus. Ein grüner Strahl schießt los. Ja. Das war ich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sanfter-fall-feather-fall",
+      "name": "Sanfter Fall (Feather Fall)",
+      "level": "1. Grad",
+      "components": "V, M (eine kleine Feder oder ein Stück Daunen)",
+      "classes": [
+        "artificer",
+        "bard",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier spricht ein Wort, und ein fallender Verbündeter wird langsamer. Er schwebt sanft zu Boden, als würde er auf einem Kissen landen.",
+            "dramatic": "Der Magier zieht eine Feder durch die Luft, und ein leuchtendes Muster umhüllt den Fallenden. Dieser verlangsamt seinen Sturz und gleitet sanft hinab, getragen von unsichtbaren Flügeln.",
+            "horror": "Der Magier flüstert, und die Feder in seiner Hand zerfällt zu Staub. Der Fallende spürt, wie sein Sturz gebremst wird, als würde etwas Unsichtbares ihn auffangen – sanft, aber mit einem leisen Hauch von Unheimlichkeit.",
+            "humorous": "Der Magier wirft eine Feder in die Luft und sagt: Federfall. Für alle, die zu oft von Klippen springen. Der Verbündete landet sanft. Bitte. Keine Dankesreden."
+          }
+        }
+      ]
+    },
+    {
+      "id": "farbspritzer-color-spray",
+      "name": "Farbspritzer (Color Spray)",
+      "level": "1. Grad",
+      "components": "V, G, M (eine Prise buntes Pulver oder Sand)",
+      "classes": [
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Magier wirft buntes Pulver in die Luft und spricht die Worte. Ein greller Blitz aus Farben schießt hervor und blendet die Feinde.",
+            "dramatic": "Der Magier ruft die Formel, und das Pulver in seiner Hand explodiert in einem Regenbogen aus gleißenden Farben. Die Feinde werden geblendet und taumeln, die Augen tränend und desorientiert.",
+            "horror": "Der Magier flüstert, und das bunte Pulver zerfällt in der Luft. Ein Kaleidoskop aus Farben entfaltet sich – grell, wirbelnd, unwiderstehlich – und die Feinde starren hinein, ihre Augen weit aufgerissen, während ihr Verstand in den Farben ertrinkt.",
+            "humorous": "Der Magier sagt: Ich habe hier etwas Buntes. Er wirft das Pulver. Viel Spaß beim Gucken. Die Feinde sind geblendet. Tja. Farben."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bann",
+      "name": "Bann",
+      "level": "1. Grad",
+      "components": "V, G, M (ein Tropfen Blut)",
+      "classes": [
+        "bard",
+        "warlock",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein leises Wort und streckt die Hand aus. Ein dunkler Schatten legt sich über die Feinde, und ihre Bewegungen werden unsicher und zögerlich.",
+            "dramatic": "Der Kleriker ruft die Formel, und eine Welle der Verunsicherung brandet über das Schlachtfeld. Die Feinde stolpern, ihre Waffen zittern, und ihre Stimmen versagen, als hätten sie etwas Verdorbenes geschluckt.",
+            "horror": "Der Kleriker flüstert einen Namen, den niemand hören sollte, und die Luft um die Feinde wird kalt und schwer. Ein Gefühl der Hoffnungslosigkeit kriecht in ihre Knochen, und für einen Moment glaubt jeder von ihnen, dass er diesen Kampf nicht gewinnen kann.",
+            "humorous": "Der Kleriker verflucht die Feinde mit einem Nicken, als wäre es eine beiläufige Bemerkung. Ihre Bewegungen werden unsicher, und er nennt es scherzhaft eine Motivationssenkung."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker vollführt eine knappe Geste, und ein Schatten des Zweifels legt sich auf die Feinde. Ihre Hände beginnen zu zittern, und jeder Schritt wirkt plötzlich unsicher.",
+            "dramatic": "Der Kleriker ruft die Worte der Verunsicherung, und eine graue Welle rollt über das Schlachtfeld. Die Feinde straucheln, ihre Waffen entgleiten ihnen fast, und ihre Stimmen brechen mitten im Satz.",
+            "horror": "Der Kleriker flüstert einen Namen, den niemand aussprechen sollte, und die Luft um die Feinde wird schwer wie Blei. Hoffnungslosigkeit kriecht in ihre Knochen, und für einen Moment glaubt jeder von ihnen, dass dieser Kampf bereits verloren ist.",
+            "humorous": "Der Kleriker verflucht die Feinde mit einem beiläufigen Nicken. Ihre Bewegungen werden unsicher, und er nennt es trocken eine Motivationssenkung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "segen",
+      "name": "Segen",
+      "level": "1. Grad",
+      "components": "V, G, M (ein paar Tropfen Weihwasser)",
+      "classes": [
+        "cleric",
+        "paladin"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und streut Weihwasser über seine Verbündeten. Ein sanftes Leuchten umgibt sie, und ihre Angriffe werden präziser.",
+            "dramatic": "Der Kleriker ruft den Segen seines Gottes herab, und goldenes Licht fließt über die Verbündeten. Ihre Augen leuchten auf, ihre Hände werden sicherer, und ein Gefühl der Zuversicht erfüllt sie.",
+            "horror": "Der Kleriker flüstert ein Gebet, und das Weihwasser auf seinen Fingern verdampft. Ein kalter, weißer Glanz legt sich auf die Verbündeten – nicht warm, sondern gnadenlos, als würde etwas sie führen, das keine Fehler verzeiht.",
+            "humorous": "Der Kleriker segnet die Verbündeten und tut so, als wüsste er genau, was das bedeutet. Es fühlt sich gut an, und niemand fragt nach."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein kurzes Gebet und versprengt Weihwasser über seine Verbündeten. Ein warmes Leuchten umgibt sie, und ihre Angriffe sitzen besser.",
+            "dramatic": "Der Kleriker ruft den Segen seines Gottes herab, und goldenes Licht ergießt sich über die Verbündeten. Ihre Augen leuchten auf, ihre Hände werden ruhiger, und Zuversicht erfüllt sie.",
+            "horror": "Der Kleriker flüstert ein Gebet, und das Weihwasser auf seinen Fingern verdampft. Ein kalter, weißer Glanz legt sich auf die Verbündeten – nicht warm, sondern gnadenlos, als würde etwas sie führen, das keine Fehler verzeiht.",
+            "humorous": "Der Kleriker segnet die Verbündeten und tut so, als wüsste er genau, was das bedeutet. Es fühlt sich gut an, und niemand fragt nach."
+          }
+        }
+      ]
+    },
+    {
+      "id": "befehl",
+      "name": "Befehl",
+      "level": "1. Grad",
+      "components": "V",
+      "classes": [
+        "bard",
+        "cleric",
+        "paladin"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein einziges Wort mit göttlicher Autorität. Der Feind gehorcht, ob er will oder nicht.",
+            "dramatic": "Der Kleriker ruft das Wort, und die Luft um ihn herum erzittert. Der Feind erstarrt, seine Augen weit aufgerissen, und sein Körper gehorcht dem Befehl, bevor sein Verstand reagieren kann.",
+            "horror": "Der Kleriker flüstert, und das Wort dringt in den Verstand des Feindes wie ein Nagel. Für einen Moment ist sein Wille nicht sein eigener, und sein Körper führt aus, was ihm befohlen wurde, während seine Augen vor Entsetzen schreien.",
+            "humorous": "Der Kleriker spricht ein einziges Wort, und der Feind hält inne. Es war einfacher, als erwartet."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein einziges Wort mit göttlicher Autorität. Der Feind gehorcht, ob er will oder nicht.",
+            "dramatic": "Der Kleriker ruft das Wort, und die Luft um ihn herum erzittert. Der Feind erstarrt, die Augen weit aufgerissen, und sein Körper gehorcht dem Befehl, bevor sein Verstand reagieren kann.",
+            "horror": "Der Kleriker flüstert, und das Wort dringt in den Verstand des Feindes wie ein Nagel. Für einen Moment ist sein Wille nicht sein eigener, und sein Körper führt aus, was ihm befohlen wurde, während seine Augen vor Entsetzen schreien.",
+            "humorous": "Der Kleriker spricht ein einziges Wort, und der Feind hält inne. Es war einfacher, als erwartet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wasser-erschaffen-oder-zerstoren",
+      "name": "Wasser erschaffen oder zerstören",
+      "level": "1. Grad",
+      "components": "V, G, M (ein Tropfen Wasser oder ein Körnchen Sand)",
+      "classes": [
+        "druid",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und Wasser erscheint aus dem Nichts oder verschwindet. Er kann es trinken oder damit etwas überschwemmen.",
+            "dramatic": "Der Kleriker ruft die Worte, und die Luft beginnt zu flirren. Wasser materialisiert sich in einem sprudelnden Strom oder verdampft zischend, je nach dem Willen des Klerikers.",
+            "horror": "Der Kleriker flüstert, und das Wasser in seiner Hand beginnt zu kochen oder zu gefrieren. Für einen Moment sieht er aus wie jemand, der über die Natur selbst gebietet – und das tut er auch.",
+            "humorous": "Der Kleriker erschafft Wasser oder lässt es verschwinden, ganz wie es ihm gefällt. Er ist flexibel."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und Wasser erscheint aus dem Nichts oder verschwindet. Er kann es trinken oder damit etwas überschwemmen.",
+            "dramatic": "Der Kleriker ruft die Worte, und die Luft beginnt zu flirren. Wasser materialisiert sich in einem sprudelnden Strom oder verdampft zischend, je nach dem Willen des Klerikers.",
+            "horror": "Der Kleriker flüstert, und das Wasser in seiner Hand beginnt zu kochen oder zu gefrieren. Für einen Moment sieht er aus wie jemand, der über die Natur selbst gebietet – und das tut er auch.",
+            "humorous": "Der Kleriker erschafft Wasser oder lässt es verschwinden, ganz wie es ihm gefällt. Er ist flexibel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wunden-heilen",
+      "name": "Wunden heilen",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "druid",
+        "cleric",
+        "paladin",
+        "ranger"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt die Wunde, und sie schließt sich. Das Fleisch fügt sich zusammen, und der Schmerz verschwindet.",
+            "dramatic": "Der Kleriker ruft die Worte, und goldenes Licht fließt aus seinen Händen in die Wunde. Das Fleisch beginnt zu flirren, die Ränder ziehen sich zusammen, und für einen Moment sieht man die Haut atmen, bevor sie sich schließt.",
+            "horror": "Der Kleriker flüstert ein Gebet, und seine Hände werden warm. Die Wunde beginnt zu brennen – nicht vor Schmerz, sondern vor Hitze, als würde etwas von innen heraus heilen, und für einen Moment sieht der Verletzte das Gesicht seines Gottes.",
+            "humorous": "Der Kleriker heilt die Wunde und warnt vor, dass es kurz wehtun wird. Es tut ein bisschen mehr weh als angekündigt, aber der Verletzte lebt noch."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker legt die Hand auf die Wunde, und sie schließt sich. Das Fleisch fügt sich zusammen, und der Schmerz verebbt.",
+            "dramatic": "Der Kleriker ruft die Worte, und goldenes Licht fließt aus seinen Händen in die Wunde. Das Fleisch beginnt zu flirren, die Ränder ziehen sich zusammen, und für einen Moment sieht man die Haut atmen, bevor sie sich schließt.",
+            "horror": "Der Kleriker flüstert ein Gebet, und seine Hände werden warm. Die Wunde beginnt zu brennen – nicht vor Schmerz, sondern vor Hitze, als würde etwas von innen heraus heilen, und für einen Moment sieht der Verletzte das Gesicht seines Gottes.",
+            "humorous": "Der Kleriker heilt die Wunde und warnt vor, dass es kurz wehtun wird. Es tut ein bisschen mehr weh als angekündigt, aber der Verletzte lebt noch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gutes-und-boses-entdecken",
+      "name": "Gutes und Böses entdecken",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "cleric",
+        "paladin"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet, und seine Sinne werden schärfer. Er spürt die Präsenz von Gut und Böse in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Worte, und seine Augen leuchten kurz auf. Die Welt um ihn herum wird klarer, und er spürt die Auren von Wesen, die nicht von dieser Welt sind.",
+            "horror": "Der Kleriker flüstert, und seine Augen werden für einen Moment leer und weiß. Er sieht Dinge, die andere nicht sehen – Schatten, die sich bewegen, Präsenzen, die lauern – und ein kalter Schauer läuft ihm über den Rücken.",
+            "humorous": "Der Kleriker spürt etwas in der Nähe und stellt fest, dass es böse ist. Er gratuliert innerlich."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet, und seine Sinne werden schärfer. Er spürt die Präsenz von Gut und Böse in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Worte, und seine Augen leuchten kurz auf. Die Welt um ihn herum wird klarer, und er spürt die Auren von Wesen, die nicht von dieser Welt sind.",
+            "horror": "Der Kleriker flüstert, und seine Augen werden für einen Moment leer und weiß. Er sieht Dinge, die andere nicht sehen – Schatten, die sich bewegen, Präsenzen, die lauern – und ein kalter Schauer läuft ihm über den Rücken.",
+            "humorous": "Der Kleriker spürt etwas in der Nähe und stellt fest, dass es böse ist. Er gratuliert innerlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "magie-entdecken",
+      "name": "Magie entdecken",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "bard",
+        "druid",
+        "warlock",
+        "cleric",
+        "wizard",
+        "paladin",
+        "ranger",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht die Worte, und seine Sinne werden für Magie empfänglich. Er spürt magische Effekte in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Formel, und die Luft um ihn herum flirrt. Magische Auren werden sichtbar – ein schwaches Leuchten, ein Flüstern, ein Pulsieren – und der Kleriker weiß, wo sie sind.",
+            "horror": "Der Kleriker flüstert, und seine Augen werden für einen Moment leer. Die Magie um ihn herum wird zu einem Geflecht aus Fäden, die sich winden und zucken – und einige von ihnen sind alt, dunkel und hungrig.",
+            "humorous": "Der Kleriker spürt Magie, und zwar überall. Das ist ein bisschen viel auf einmal."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht die Worte, und seine Sinne werden für Magie empfänglich. Er spürt magische Effekte in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Formel, und die Luft um ihn herum flirrt. Magische Auren werden sichtbar – ein schwaches Leuchten, ein Flüstern, ein Pulsieren – und der Kleriker weiß, wo sie sind.",
+            "horror": "Der Kleriker flüstert, und seine Augen werden für einen Moment leer. Die Magie um ihn herum wird zu einem Geflecht aus Fäden, die sich winden und zucken – und einige von ihnen sind alt, dunkel und hungrig.",
+            "humorous": "Der Kleriker spürt Magie, und zwar überall. Das ist ein bisschen viel auf einmal."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gift-und-krankheit-entdecken",
+      "name": "Gift und Krankheit entdecken",
+      "level": "1. Grad",
+      "components": "V, G, M (eine Eibe)",
+      "classes": [
+        "druid",
+        "cleric",
+        "paladin",
+        "ranger"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und hält die Eibe in seiner Hand. Er spürt Gift und Krankheit in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Worte, und die Eibe in seiner Hand beginnt zu zittern. Die Luft um ihn herum wird schwer, und er spürt die Präsenz von etwas, das krank macht.",
+            "horror": "Der Kleriker flüstert, und die Eibe in seiner Hand zerfällt zu Staub. Ein kalter Wind fegt über seine Haut, und er spürt, wie das Gift in der Luft liegt – unsichtbar, aber allgegenwärtig.",
+            "humorous": "Der Kleriker spürt Gift in der Nähe und schnuppert. Es riecht nach Rhabarber, aber dann fällt ihm ein, dass es etwas anderes ist."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und hält die Eibe in seiner Hand. Er spürt Gift und Krankheit in seiner Nähe.",
+            "dramatic": "Der Kleriker ruft die Worte, und die Eibe in seiner Hand beginnt zu zittern. Die Luft um ihn herum wird schwer, und er spürt die Präsenz von etwas, das krank macht.",
+            "horror": "Der Kleriker flüstert, und die Eibe in seiner Hand zerfällt zu Staub. Ein kalter Wind fegt über seine Haut, und er spürt, wie das Gift in der Luft liegt – unsichtbar, aber allgegenwärtig.",
+            "humorous": "Der Kleriker spürt Gift in der Nähe und schnuppert. Es riecht nach Rhabarber, aber dann fällt ihm ein, dass es etwas anderes ist."
+          }
+        }
+      ]
+    },
+    {
+      "id": "leitender-blitz",
+      "name": "Leitender Blitz",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und ein gleißender Blitz schießt auf einen Feind. Er trifft, und der Feind wird für einen Moment markiert.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein Strahl aus göttlichem Licht schießt aus seiner Hand. Er trifft den Feind mit einem grellen Blitz, und für einen Moment ist der Gegner von einem schwachen Leuchten umgeben.",
+            "horror": "Der Kleriker flüstert, und ein Strahl aus weißem Licht löst sich von seiner Hand. Wo er auftrifft, brennt die Haut, und der Feind wird von einem kalten Glanz umhüllt, als hätte ihn etwas markiert – etwas, das nicht vergisst.",
+            "humorous": "Der Kleriker markiert den Feind mit einem Blitz und nennt ihn innerlich besonders."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und ein gleißender Blitz schießt auf einen Feind. Er trifft, und der Feind wird für einen Moment markiert.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein Strahl aus göttlichem Licht schießt aus seiner Hand. Er trifft den Feind mit einem grellen Blitz, und für einen Moment ist der Gegner von einem schwachen Leuchten umgeben.",
+            "horror": "Der Kleriker flüstert, und ein Strahl aus weißem Licht löst sich von seiner Hand. Wo er auftrifft, brennt die Haut, und der Feind wird von einem kalten Glanz umhüllt, als hätte ihn etwas markiert – etwas, das nicht vergisst.",
+            "humorous": "Der Kleriker markiert den Feind mit einem Blitz und nennt ihn innerlich besonders."
+          }
+        }
+      ]
+    },
+    {
+      "id": "heilendes-wort",
+      "name": "Heilendes Wort",
+      "level": "1. Grad",
+      "components": "V",
+      "classes": [
+        "bard",
+        "druid",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Wort, und die Wunden eines Verbündeten schließen sich. Er muss ihn nicht berühren – das Wort allein genügt.",
+            "dramatic": "Der Kleriker ruft das Wort, und goldenes Licht fließt durch die Luft zu seinem Verbündeten. Die Wunden schließen sich, und für einen Moment leuchtet der Verletzte auf, als hätte ihn etwas von innen heraus berührt.",
+            "horror": "Der Kleriker flüstert, und das Wort dringt durch die Luft wie ein Befehl. Der Verbündete spürt, wie seine Wunden brennen und sich schließen, und für einen Moment hört er eine Stimme, die nicht die des Klerikers ist.",
+            "humorous": "Der Kleriker versucht zu heilen, und es passiert nichts. Er versucht es erneut, und wieder nichts. Am Ende gibt er zu, dass er es zumindest versucht hat."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Wort, und die Wunden eines Verbündeten schließen sich. Er muss ihn nicht berühren – das Wort allein genügt.",
+            "dramatic": "Der Kleriker ruft das Wort, und goldenes Licht fließt durch die Luft zu seinem Verbündeten. Die Wunden schließen sich, und für einen Moment leuchtet der Verletzte auf, als hätte ihn etwas von innen heraus berührt.",
+            "horror": "Der Kleriker flüstert, und das Wort dringt durch die Luft wie ein Befehl. Der Verbündete spürt, wie seine Wunden brennen und sich schließen, und für einen Moment hört er eine Stimme, die nicht die des Klerikers ist.",
+            "humorous": "Der Kleriker versucht zu heilen, und es passiert nichts. Er versucht es erneut, und wieder nichts. Am Ende gibt er zu, dass er es zumindest versucht hat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wunden-verursachen",
+      "name": "Wunden verursachen",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt den Feind, und nekrotische Energie fließt in ihn. Die Haut wird grau, und der Feind krümmt sich vor Schmerz.",
+            "dramatic": "Der Kleriker ruft die Worte, und seine Hand beginnt zu glühen – nicht warm, sondern kalt und dunkel. Er berührt den Feind, und die Lebenskraft wird aus ihm herausgerissen, während die Haut verdorrt.",
+            "horror": "Der Kleriker flüstert, und seine Hand wird schwarz. Er berührt den Feind, und das Fleisch beginnt zu faulen, die Haut reißt auf, und der Feind schreit auf, als würde er von innen heraus verrotten.",
+            "humorous": "Der Kleriker entschuldigt sich halbherzig, während er den Feind berührt. Es tut ihm fast leid, aber nur fast."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt den Feind, und nekrotische Energie fließt in ihn. Die Haut wird grau, und der Feind krümmt sich vor Schmerz.",
+            "dramatic": "Der Kleriker ruft die Worte, und seine Hand beginnt zu glühen – nicht warm, sondern kalt und dunkel. Er berührt den Feind, und die Lebenskraft wird aus ihm herausgerissen, während die Haut verdorrt.",
+            "horror": "Der Kleriker flüstert, und seine Hand wird schwarz. Er berührt den Feind, und das Fleisch beginnt zu faulen, die Haut reißt auf, und der Feind schreit auf, als würde er von innen heraus verrotten.",
+            "humorous": "Der Kleriker entschuldigt sich halbherzig, während er den Feind berührt. Es tut ihm fast leid, aber nur fast."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schutz-vor-gut-und-bose",
+      "name": "Schutz vor Gut und Böse",
+      "level": "1. Grad",
+      "components": "V, G, M (Weihwasser)",
+      "classes": [
+        "druid",
+        "warlock",
+        "cleric",
+        "wizard",
+        "paladin"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und salbt das Ziel mit Weihwasser. Eine unsichtbare Barriere schützt es vor bestimmten Kreaturen.",
+            "dramatic": "Der Kleriker ruft die Worte, und das Weihwasser auf seiner Hand verdampft. Ein silbernes Leuchten legt sich um das Ziel, und für einen Moment sieht es aus, als wäre es von einer Rüstung aus Licht umgeben.",
+            "horror": "Der Kleriker flüstert, und das Weihwasser auf seiner Hand wird kalt. Eine Barriere legt sich um das Ziel – nicht sichtbar, aber spürbar, als würde etwas Unsichtbares ihn abschirmen, und die Luft um ihn herum wird still.",
+            "humorous": "Der Kleriker schützt das Ziel vor dem Bösen und dem Guten, also vor allem. Er ist gründlich."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und salbt das Ziel mit Weihwasser. Eine unsichtbare Barriere schützt es vor bestimmten Kreaturen.",
+            "dramatic": "Der Kleriker ruft die Worte, und das Weihwasser auf seiner Hand verdampft. Ein silbernes Leuchten legt sich um das Ziel, und für einen Moment sieht es aus, als wäre es von einer Rüstung aus Licht umgeben.",
+            "horror": "Der Kleriker flüstert, und das Weihwasser auf seiner Hand wird kalt. Eine Barriere legt sich um das Ziel – nicht sichtbar, aber spürbar, als würde etwas Unsichtbares ihn abschirmen, und die Luft um ihn herum wird still.",
+            "humorous": "Der Kleriker schützt das Ziel vor dem Bösen und dem Guten, also vor allem. Er ist gründlich."
+          }
+        }
+      ]
+    },
+    {
+      "id": "essen-und-trinken-reinigen",
+      "name": "Essen und Trinken reinigen",
+      "level": "1. Grad",
+      "components": "V, G",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet, und das Essen und Trinken in seiner Nähe wird gereinigt. Gift und Verderbnis verschwinden.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein sanftes Leuchten legt sich über die Speisen. Das Gift verdampft, die Verderbnis verschwindet, und was zurückbleibt, ist rein und sicher.",
+            "horror": "Der Kleriker flüstert, und das Essen auf dem Tisch beginnt zu zittern. Ein kalter Wind fegt darüber, und für einen Moment sieht es aus, als würden sich die Speisen winden, bevor sie still liegen – gereinigt, aber irgendwie anders.",
+            "humorous": "Der Kleriker reinigt das Essen und stellt fest, dass es jetzt sicher ist. Sicherer zumindest."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet, und das Essen und Trinken in seiner Nähe wird gereinigt. Gift und Verderbnis verschwinden.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein sanftes Leuchten legt sich über die Speisen. Das Gift verdampft, die Verderbnis verschwindet, und was zurückbleibt, ist rein und sicher.",
+            "horror": "Der Kleriker flüstert, und das Essen auf dem Tisch beginnt zu zittern. Ein kalter Wind fegt darüber, und für einen Moment sieht es aus, als würden sich die Speisen winden, bevor sie still liegen – gereinigt, aber irgendwie anders.",
+            "humorous": "Der Kleriker reinigt das Essen und stellt fest, dass es jetzt sicher ist. Sicherer zumindest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zuflucht",
+      "name": "Zuflucht",
+      "level": "1. Grad",
+      "components": "V, G, M (ein kleiner Silberspiegel)",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht die Worte und hält den Spiegel hoch. Eine unsichtbare Barriere schützt das Ziel, und Angreifer zögern.",
+            "dramatic": "Der Kleriker ruft die Formel, und der Spiegel in seiner Hand beginnt zu glühen. Eine Barriere aus Licht legt sich um das Ziel, und Angreifer spüren, wie ihr Wille zu schlagen nachlässt.",
+            "horror": "Der Kleriker flüstert, und der Spiegel zeigt für einen Moment etwas, das nicht da ist. Eine Barriere legt sich um das Ziel, und Angreifer spüren, wie ihre Entschlossenheit zerbricht, als hätten sie etwas gesehen, das sie nicht sehen sollten.",
+            "humorous": "Der Kleriker gewährt Zuflucht, und niemand will das Ziel mehr angreifen. Niemand kann es zumindest."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht die Worte und hält den Spiegel hoch. Eine unsichtbare Barriere schützt das Ziel, und Angreifer zögern.",
+            "dramatic": "Der Kleriker ruft die Formel, und der Spiegel in seiner Hand beginnt zu glühen. Eine Barriere aus Licht legt sich um das Ziel, und Angreifer spüren, wie ihr Wille zu schlagen nachlässt.",
+            "horror": "Der Kleriker flüstert, und der Spiegel zeigt für einen Moment etwas, das nicht da ist. Eine Barriere legt sich um das Ziel, und Angreifer spüren, wie ihre Entschlossenheit zerbricht, als hätten sie etwas gesehen, das sie nicht sehen sollten.",
+            "humorous": "Der Kleriker gewährt Zuflucht, und niemand will das Ziel mehr angreifen. Niemand kann es zumindest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schild-des-glaubens",
+      "name": "Schild des Glaubens",
+      "level": "1. Grad",
+      "components": "V, G, M (ein kleines Stück Pergament mit heiligem Text)",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und hält das Pergament hoch. Ein schimmernder Schild legt sich um das Ziel und schützt es.",
+            "dramatic": "Der Kleriker ruft die Worte, und das Pergament in seiner Hand zerfällt zu Staub. Ein Schild aus goldenem Licht entfaltet sich vor dem Ziel, und für einen Moment sieht es aus, als würde es von einer unsichtbaren Hand gehalten.",
+            "horror": "Der Kleriker flüstert, und der Staub des Pergaments rieselt über das Ziel. Ein Schild legt sich um es – nicht warm, sondern gnadenlos, als würde etwas es abschirmen, das keine Fehler verzeiht.",
+            "humorous": "Der Kleriker gibt dem Ziel einen unsichtbaren Schild und versichert, dass er da ist. Man muss ihm nur vertrauen."
+          }
+        },
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Gebet und hält das Pergament hoch. Ein schimmernder Schild legt sich um das Ziel und schützt es.",
+            "dramatic": "Der Kleriker ruft die Worte, und das Pergament in seiner Hand zerfällt zu Staub. Ein Schild aus goldenem Licht entfaltet sich vor dem Ziel, und für einen Moment sieht es aus, als würde es von einer unsichtbaren Hand gehalten.",
+            "horror": "Der Kleriker flüstert, und der Staub des Pergaments rieselt über das Ziel. Ein Schild legt sich um es – nicht warm, sondern gnadenlos, als würde etwas es abschirmen, das keine Fehler verzeiht.",
+            "humorous": "Der Kleriker gibt dem Ziel einen unsichtbaren Schild und versichert, dass er da ist. Man muss ihm nur vertrauen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "guidance",
+      "name": "Guidance",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "druid",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt einen Verbündeten, und ein sanftes Leuchten geht auf ihn über. Für einen Moment wirken seine Bewegungen sicherer, als hätte ihn etwas geführt.",
+            "dramatic": "Der Kleriker flüstert ein Gebet und legt die Hand auf die Schulter des Gefährten. Ein warmer Schimmer fließt durch dessen Glieder, und seine Augen werden klarer, als hätte er plötzlich einen Schritt vorausgedacht.",
+            "horror": "Der Kleriker berührt die Stirn des Verbündeten, und für einen Moment sieht dieser etwas, das nicht da ist – einen Weg, eine Möglichkeit, eine Entscheidung. Dann verschwindet es, aber die Sicherheit bleibt.",
+            "humorous": "Der Kleriker klopft dem Verbündeten auf die Schulter und verspricht göttliche Unterstützung. Es fühlt sich an wie ein guter Ratschlag, nur ohne Worte."
+          }
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "level": "Zaubertrick",
+      "components": "V, M (ein Glühwürmchen oder phosphoreszierendes Moos)",
+      "classes": [
+        "artificer",
+        "bard",
+        "cleric",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt einen Gegenstand, und dieser beginnt zu leuchten. Das Licht erhellt den Bereich und vertreibt die Dunkelheit.",
+            "dramatic": "Der Kleriker spricht ein Wort, und der Gegenstand in seiner Hand entzündet sich mit einem gleißenden Schein. Strahlen brechen hervor und werfen lange Schatten an die Wände.",
+            "horror": "Der Kleriker flüstert, und das Licht, das aus dem Gegenstand bricht, ist nicht warm, sondern kalt und bläulich. Es beleuchtet die Dinge, aber es macht sie nicht freundlicher – nur sichtbarer.",
+            "humorous": "Der Kleriker lässt einen Stein leuchten und stellt fest, dass er das Licht gefunden hat. Er hält inne und genießt den Moment."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mending",
+      "name": "Mending",
+      "level": "Zaubertrick",
+      "components": "V, G, M (zwei kleine Magnete)",
+      "classes": [
+        "artificer",
+        "bard",
+        "druid",
+        "cleric",
+        "wizard",
+        "sorcerer"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt einen Gegenstand, und ein Riss oder eine Bruchstelle schließt sich. Der Gegenstand ist wieder ganz.",
+            "dramatic": "Der Kleriker spricht die Worte, und die Magnete in seiner Hand summen leise. Der Riss beginnt zu flirren, und die Bruchstücke fügen sich wieder zusammen, als wären sie nie getrennt gewesen.",
+            "horror": "Der Kleriker flüstert, und die Magnete vibrieren. Die Bruchstücke kriechen zurück an ihren Platz, und für einen Moment sieht es aus, als würde der Gegenstand atmen, bevor er still liegt.",
+            "humorous": "Der Kleriker repariert den Gegenstand und tut so, als wäre es keine große Sache. Es ist keine große Sache, aber er genießt es trotzdem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "resistance",
+      "name": "Resistance",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "druid",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt einen Verbündeten, und eine schützende Aura legt sich um ihn. Für einen Moment ist er widerstandsfähiger gegen Gefahren.",
+            "dramatic": "Der Kleriker flüstert ein Gebet und zeichnet ein Zeichen über den Gefährten. Ein silbernes Leuchten umgibt ihn, und seine Haltung wird fester, als hätte er etwas, worauf er sich verlassen kann.",
+            "horror": "Der Kleriker legt die Hand auf die Brust des Verbündeten, und für einen Moment wird dessen Haut blass und kalt. Es ist kein angenehmes Gefühl, aber es ist ein Gefühl von Schutz – als würde etwas ihn abschirmen, das keine Fehler verzeiht.",
+            "humorous": "Der Kleriker gibt dem Verbündeten einen göttlichen Schutz und versichert, dass es helfen wird. Es hilft ein bisschen, aber ein bisschen ist besser als nichts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sacred-flame",
+      "name": "Sacred Flame",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und eine Flamme aus göttlichem Licht fährt auf einen Feind nieder. Sie trifft, und der Feind zuckt zurück.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein gleißender Strahl aus weißem Feuer bricht aus dem Himmel herab. Er trifft den Feind mit einem grellen Blitz, und für einen Moment ist der Gegner von einem heiligen Leuchten umgeben.",
+            "horror": "Der Kleriker flüstert, und eine Flamme, die nicht brennt, sondern richtet, senkt sich auf den Feind herab. Wo sie auftrifft, brennt die Haut, und der Feind schreit auf, als würde ihn etwas aus einer anderen Welt berühren.",
+            "humorous": "Der Kleriker ruft eine heilige Flamme herab und stellt fest, dass sie funktioniert. Er hatte nichts anderes erwartet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spare-the-dying",
+      "name": "Spare the Dying",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "artificer",
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker berührt einen sterbenden Verbündeten, und dessen Atem wird ruhiger. Er ist stabilisiert und dem Tod entrissen.",
+            "dramatic": "Der Kleriker flüstert ein Gebet und legt die Hand auf die Brust des Gefallenen. Ein sanftes Leuchten fließt in dessen Körper, und für einen Moment sieht es aus, als würde etwas ihn festhalten, bevor er zu weit geht.",
+            "horror": "Der Kleriker kniet neben dem Sterbenden nieder und flüstert ein Wort, das niemand hören sollte. Der Atem des Gefallenen wird ruhiger, aber seine Augen bleiben geschlossen, als wäre er zwischen den Welten gefangen.",
+            "humorous": "Der Kleriker rettet dem Sterbenden das Leben und tut so, als wäre es Routine. Es ist Routine, aber es ist trotzdem gut."
+          }
+        }
+      ]
+    },
+    {
+      "id": "thaumaturgy",
+      "name": "Thaumaturgy",
+      "level": "Zaubertrick",
+      "components": "V",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Wort, und ein kleines Wunder geschieht. Flammen flackern, Stimmen werden lauter, oder die Erde bebt für einen Moment.",
+            "dramatic": "Der Kleriker ruft die Worte, und die Luft um ihn herum erzittert. Seine Stimme wird lauter, seine Augen leuchten auf, und für einen Moment sieht er aus wie jemand, der mehr ist als nur ein Sterblicher.",
+            "horror": "Der Kleriker flüstert, und die Welt um ihn herum gehorcht. Flammen erlöschen, Schatten vertiefen sich, und für einen Moment sieht es aus, als hätte etwas die Regeln der Realität ein wenig zurechtgerückt.",
+            "humorous": "Der Kleriker lässt seine Stimme donnern und stellt fest, dass es beeindruckend ist. Es ist beeindruckend, aber auch ein bisschen albern."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toll-the-dead",
+      "name": "Toll the Dead",
+      "level": "Zaubertrick",
+      "components": "V, G",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker streckt die Hand aus, und eine Glocke läutet für einen Feind. Der Klang dringt in seine Knochen, und er krümmt sich vor Schmerz.",
+            "dramatic": "Der Kleriker ruft die Worte, und der Klang einer unsichtbaren Glocke erfüllt die Luft. Der Feind erstarrt, seine Augen weit aufgerissen, und für einen Moment sieht es aus, als würde er sein eigenes Ende läuten hören.",
+            "horror": "Der Kleriker flüstert, und das Läuten wird zu einem Klang, der nicht in den Ohren, sondern im Verstand widerhallt. Der Feind greift sich an den Kopf, und für einen Moment sieht er etwas, das ihn erbleichen lässt.",
+            "humorous": "Der Kleriker läutet die Glocke für den Feind und stellt fest, dass es funktioniert. Es funktioniert immer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "word-of-radiance",
+      "name": "Word of Radiance",
+      "level": "Zaubertrick",
+      "components": "V, M (ein heiliges Symbol)",
+      "classes": [
+        "cleric"
+      ],
+      "variants": [
+        {
+          "descriptions": {
+            "plain": "Der Kleriker spricht ein Wort, und ein gleißendes Licht bricht aus ihm hervor. Feinde in der Nähe werden von der heiligen Energie getroffen.",
+            "dramatic": "Der Kleriker ruft die Worte, und ein Strahl aus reinem Licht schießt aus seiner Brust. Er trifft die Feinde mit einer Welle aus Wärme und Helligkeit, und für einen Moment ist alles um ihn herum heller.",
+            "horror": "Der Kleriker flüstert, und das Licht, das aus ihm bricht, ist nicht warm, sondern richtet. Die Feinde spüren, wie es sie durchdringt, und für einen Moment sehen sie ihre eigenen Schatten an die Wand geworfen, als würden sie gerichtet.",
+            "humorous": "Der Kleriker ruft ein Wort der Strahlung und stellt fest, dass es hell ist. Es ist sehr hell."
+          }
+        }
+      ]
+    }
+  ]
+}

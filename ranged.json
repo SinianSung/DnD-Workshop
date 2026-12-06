@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "tones": [
+    {
+      "id": "plain",
+      "label": "Schlicht"
+    },
+    {
+      "id": "dramatic",
+      "label": "Dramatisch"
+    },
+    {
+      "id": "horror",
+      "label": "Düster/Horror"
+    },
+    {
+      "id": "humorous",
+      "label": "Humorvoll"
+    }
+  ],
+  "severities": [
+    {
+      "id": "light",
+      "label": "Leicht"
+    },
+    {
+      "id": "medium",
+      "label": "Mittel"
+    },
+    {
+      "id": "severe",
+      "label": "Schwer"
+    },
+    {
+      "id": "gore",
+      "label": "Gore"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "pfeil",
+      "name": "Pfeil",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der Pfeil streift den Gegner am Arm und hinterlässt einen flachen Schnitt. Er zuckt zurück, aber die Wunde blutet kaum.",
+            "dramatic": "Der Pfeil pfeift durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "Der Pfeil schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas berühren könnte.",
+            "humorous": "Der Pfeil streift den Gegner, und er ruft: Hey! Das war meine Lieblingsjacke! Der Schütze zuckt mit den Schultern. Jetzt ist sie belüftet."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der Pfeil trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Der Pfeil fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Der Pfeil schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+            "humorous": "Der Pfeil trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Schütze grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der Pfeil trifft den Gegner mitten in die Brust, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Der Pfeil fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "Der Pfeil schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Der Pfeil trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Schütze nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der Pfeil durchbohrt den Gegner, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Der Pfeil fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "Der Pfeil schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Der Pfeil trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Schütze nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bolzen",
+      "name": "Bolzen",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der Bolzen streift den Gegner am Arm und hinterlässt einen flachen Schnitt. Er zuckt zurück, aber die Wunde blutet kaum.",
+            "dramatic": "Der Bolzen pfeift durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "Der Bolzen schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas berühren könnte.",
+            "humorous": "Der Bolzen streift den Gegner, und er ruft: Hey! Das war meine Lieblingsjacke! Der Schütze zuckt mit den Schultern. Jetzt ist sie belüftet."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der Bolzen trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Der Bolzen fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Der Bolzen schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+            "humorous": "Der Bolzen trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Schütze grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der Bolzen trifft den Gegner mitten in die Brust, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Der Bolzen fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "Der Bolzen schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Der Bolzen trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Schütze nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der Bolzen durchbohrt den Gegner, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Der Bolzen fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "Der Bolzen schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Der Bolzen trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Schütze nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "schleuder",
+      "name": "Schleuder",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der Schleuderstein trifft den Gegner an der Schulter und hinterlässt einen blauen Fleck. Er zuckt zurück, aber die Wunde ist oberflächlich.",
+            "dramatic": "Der Stein saust durch die Luft und streift die Schläfe des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "",
+            "humorous": "Der Schleuderstein trifft, und der Gegner ruft: Hey! Das war mein Kopf! Der Schütze zuckt mit den Schultern. Jetzt ist er ein Kopf mit Beule."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der Schleuderstein trifft den Gegner an der Schläfe, und er taumelt benommen. Blut läuft über sein Gesicht.",
+            "dramatic": "Der Stein kracht gegen den Kopf des Feindes, und er krümmt sich. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "",
+            "humorous": "Der Schleuderstein trifft, und der Gegner sagt: Das war mein Lieblingshut. Der Schütze grinst. Jetzt ist er ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der Schleuderstein trifft den Gegner mitten ins Gesicht, und er geht zu Boden. Er bleibt benommen liegen, die Augen verdreht.",
+            "dramatic": "Der Stein kracht gegen den Schädel des Feindes, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht aus einer Platzwunde, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "",
+            "humorous": "Der Schleuderstein trifft, und der Gegner sagt: Ich sehe Sterne. Der Schütze nickt. Ja. Und ich sehe einen Typen, der gleich umfällt."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der Schleuderstein zertrümmert den Schädel des Gegners, und er bricht leblos zusammen. Blut und Knochensplitter spritzen über den Boden.",
+            "dramatic": "Der Stein fährt mit einer solchen Wucht in den Kopf, dass er förmlich zerspringt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "",
+            "humorous": "Der Schleuderstein trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Schütze nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der Wurfpfeil streift den Gegner am Arm und hinterlässt einen flachen Stich. Er zuckt zurück, aber die Wunde blutet kaum.",
+            "dramatic": "Der Wurfpfeil pfeift durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "Der Wurfpfeil schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas berühren könnte.",
+            "humorous": "Der Wurfpfeil streift den Gegner, und er ruft: Hey! Das war meine Lieblingsjacke! Der Werfer zuckt mit den Schultern. Jetzt ist sie belüftet."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der Wurfpfeil trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Der Wurfpfeil fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Der Wurfpfeil schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+            "humorous": "Der Wurfpfeil trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Werfer grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der Wurfpfeil trifft den Gegner mitten in die Brust, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Der Wurfpfeil fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "Der Wurfpfeil schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Der Wurfpfeil trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Werfer nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der Wurfpfeil durchbohrt den Gegner, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Der Wurfpfeil fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "Der Wurfpfeil schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Der Wurfpfeil trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Werfer nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wurfbeil",
+      "name": "Wurfbeil",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Das Wurfbeil streift den Gegner an der Schulter und hinterlässt einen flachen Schnitt. Er zuckt zurück, aber die Wunde blutet kaum.",
+            "dramatic": "Das Wurfbeil wirbelt durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "Das Wurfbeil schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas berühren könnte.",
+            "humorous": "Das Wurfbeil streift den Gegner, und er ruft: Hey! Das war meine Lieblingsjacke! Der Werfer zuckt mit den Schultern. Jetzt ist sie belüftet."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Das Wurfbeil trifft den Gegner in die Seite und schneidet durch seine Rüstung. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Das Wurfbeil kracht in die Flanke des Feindes, und die Wucht des Treffers reißt ihn zur Seite. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Das Wurfbeil beißt sich in den Körper, und ein dumpfes Knacken ist zu hören. Der Feind schreit auf, Blut spritzt auf den Boden, und er krümmt sich um die Wunde.",
+            "humorous": "Das Wurfbeil trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Werfer grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Das Wurfbeil schlägt tief in die Schulter des Gegners und reißt ihn zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Das Wurfbeil fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "Das Wurfbeil hackt sich durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Das Wurfbeil trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Werfer nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Das Wurfbeil spaltet den Gegner fast in zwei Hälften, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Das Wurfbeil fährt mit einer solchen Wucht herab, dass es den Feind förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "Das Wurfbeil hackt sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Das Wurfbeil trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Werfer nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wurfspeer",
+      "name": "Wurfspeer",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der Wurfspeer streift den Gegner am Arm und hinterlässt einen flachen Stich. Er zuckt zurück, aber die Wunde blutet kaum.",
+            "dramatic": "Der Wurfspeer pfeift durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+            "horror": "Der Wurfspeer schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas berühren könnte.",
+            "humorous": "Der Wurfspeer streift den Gegner, und er ruft: Hey! Das war meine Lieblingsjacke! Der Werfer zuckt mit den Schultern. Jetzt ist sie belüftet."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der Wurfspeer trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Der Wurfspeer fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Der Wurfspeer schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+            "humorous": "Der Wurfspeer trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Werfer grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der Wurfspeer durchbohrt die Schulter des Gegners und reißt ihn zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Der Wurfspeer fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+            "horror": "Der Wurfspeer schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Der Wurfspeer trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Werfer nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der Wurfspeer durchbohrt den Gegner und spaltet ihn fast in zwei Hälften, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Der Wurfspeer fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+            "horror": "Der Wurfspeer schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Der Wurfspeer trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Werfer nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    },
+    {
+      "id": "blasrohr",
+      "name": "Blasrohr",
+      "descriptions": {
+        "light": [
+          {
+            "plain": "Der kleine Pfeil streift den Gegner am Hals und hinterlässt einen flachen Stich. Er zuckt zusammen, aber die Wunde blutet kaum.",
+            "dramatic": "Der kleine Pfeil zischt leise durch die Luft und ritzt die Haut des Feindes. Ein dünner roter Faden zieht sich über seinen Hals, während er sich erschrocken umsieht.",
+            "horror": "Der kleine Pfeil schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas so Leises berühren könnte.",
+            "humorous": "Der kleine Pfeil streift den Gegner, und er ruft: Hey! Das war mein Hals! Der Schütze zuckt mit den Schultern. Jetzt ist er ein Hals mit Kratzer."
+          }
+        ],
+        "medium": [
+          {
+            "plain": "Der kleine Pfeil trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+            "dramatic": "Der kleine Pfeil fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+            "horror": "Der kleine Pfeil dringt tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+            "humorous": "Der kleine Pfeil trifft, und der Gegner sagt: Das war mein Lieblingshemd. Der Schütze grinst. Jetzt ist es ein Kunstwerk mit persönlicher Note."
+          }
+        ],
+        "severe": [
+          {
+            "plain": "Der kleine Pfeil trifft den Gegner mitten in den Hals, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+            "dramatic": "Der kleine Pfeil fährt mit voller Wucht in den Feind, und ein dumpfer Aufprall erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem erstickten Schrei zu Boden.",
+            "horror": "Der kleine Pfeil schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+            "humorous": "Der kleine Pfeil trifft, und der Gegner sagt: Ich glaube, ich brauche einen Arzt. Der Schütze nickt. Ja. Und einen Schneider."
+          }
+        ],
+        "gore": [
+          {
+            "plain": "Der kleine Pfeil durchbohrt den Gegner, und er bricht leblos zusammen. Ein Schwall Blut ergießt sich über den Boden.",
+            "dramatic": "Der kleine Pfeil fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt lautlos in sich zusammen.",
+            "horror": "Der kleine Pfeil schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und die Eingeweide quellen aus der klaffenden Wunde.",
+            "humorous": "Der kleine Pfeil trifft, und der Gegner schaut an sich hinunter. Das ist... das ist nicht gut. Der Schütze nickt. Nein. Das ist sehr, sehr schlecht."
+          }
+        ]
+      }
+    }
+  ]
+}

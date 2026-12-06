@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "tones": [
+    {
+      "id": "plain",
+      "label": "Schlicht"
+    },
+    {
+      "id": "dramatic",
+      "label": "Dramatisch"
+    },
+    {
+      "id": "horror",
+      "label": "Düster/Horror"
+    },
+    {
+      "id": "humorous",
+      "label": "Humorvoll"
+    }
+  ],
+  "severities": [
+    {
+      "id": "light",
+      "label": "Leicht"
+    },
+    {
+      "id": "medium",
+      "label": "Mittel"
+    },
+    {
+      "id": "severe",
+      "label": "Schwer"
+    },
+    {
+      "id": "gore",
+      "label": "Gore"
+    }
+  ],
+  "monsters": [
+    {
+      "id": "wolf",
+      "name": "Wolf",
+      "type": "Beasts",
+      "attacks": [
+        {
+          "id": "wolf-biss",
+          "name": "Biss",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Der Wolf schnappt zu und erwischt den Gegner am Unterarm. Die Zähne ritzen die Haut, aber die Wunde blutet kaum.",
+                "dramatic": "Der Wolf springt vor, die Lefzen zurückgezogen, und seine Zähne schließen sich um den Arm des Feindes. Ein Knurren entweicht seiner Kehle, während er wieder zurückweicht.",
+                "horror": "Die Zähne des Wolfes graben sich in die Haut, und für einen Moment hält er den Arm fest, als würde er prüfen, ob er zubeißen soll. Der Feind spürt den heißen Atem und den Speichel auf seiner Haut.",
+                "humorous": "Der Wolf schnappt zu und erwischt den Gegner am Ärmel. \"Braver Hund!\", ruft der Feind – dann sieht er die Zähne. \"Nicht braver Hund!\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Wolf beißt zu und reißt ein Stück Fleisch aus dem Arm des Gegners. Blut tropft auf den Boden, während er zurückweicht.",
+                "dramatic": "Der Wolf springt und schlägt seine Zähne tief in die Schulter des Feindes. Ein Ruck geht durch dessen Körper, und er stolpert zurück, während der Wolf knurrend den Kopf schüttelt.",
+                "horror": "Die Zähne des Wolfes schließen sich um den Arm, und ein feuchtes Knirschen ist zu hören. Der Feind schreit auf, Blut läuft in Strömen, und der Wolf leckt sich die Lefzen, als hätte er Appetit bekommen.",
+                "humorous": "Der Wolf beißt zu, und der Gegner ruft: \"Autsch! Das war mein Wurfarm!\" Der Wolf wedelt mit dem Schwanz. \"Ich glaube, er mag dich.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Wolf beißt tief in den Hals des Gegners und reißt ihn zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Der Wolf springt und schlägt seine Zähne in den Hals des Feindes. Ein Ruck geht durch dessen Körper, Blut sprüht in einem Bogen, und er stürzt mit einem gurgelnden Schrei zu Boden.",
+                "horror": "Die Zähne des Wolfes schließen sich um den Hals, und ein feuchtes Reißen ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und er bricht mit einem dumpfen Aufprall zusammen, während der Wolf über ihm steht.",
+                "humorous": "Der Wolf beißt zu, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Der Wolf leckt sich die Lefzen. \"Ich glaube, ich brauche einen Zahnarzt.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Wolf reißt dem Gegner die Kehle heraus, und er bricht leblos zusammen. Blut ergießt sich über den Boden.",
+                "dramatic": "Der Wolf schlägt seine Zähne in den Hals und reißt den Kopf herum. Ein Schwall Blut spritzt in alle Richtungen, und der Körper sackt in sich zusammen, während der Wolf knurrend über der Beute steht.",
+                "horror": "Die Zähne des Wolfes schließen sich um den Hals und reißen ein Stück heraus. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und der Wolf beginnt zu fressen.",
+                "humorous": "Der Wolf beißt zu, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Der Wolf wedelt mit dem Schwanz. \"Nein. Das ist sehr, sehr lecker.\""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "riesenspinne",
+      "name": "Riesenspinne",
+      "type": "Beasts",
+      "attacks": [
+        {
+          "id": "riesenspinne-biss",
+          "name": "Biss",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Die Spinne beißt zu und hinterlässt zwei kleine Einstichwunden am Arm des Gegners. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Die Spinne stößt vor, ihre Kiefer klappen zu, und ein Tropfen Gift läuft über die Haut des Feindes. Er schüttelt den Arm, als hätte ihn etwas gebrannt.",
+                "horror": "Die Kiefer der Spinne schließen sich um den Arm, und für einen Moment spürt der Feind ein kaltes Brennen, das langsam in seine Adern kriecht. Er starrt auf die kleinen Wunden, als würde er etwas erwarten.",
+                "humorous": "Die Spinne beißt zu, und der Gegner ruft: \"Hey! Das war mein Arm!\" Die Spinne schüttelt die Beine. \"Jetzt ist er ein Arm mit zwei Löchern.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Die Spinne beißt zu und pumpt Gift in die Wunde. Der Gegner taumelt, sein Arm beginnt zu zittern, und Blut läuft über seine Kleidung.",
+                "dramatic": "Die Spinne schlägt ihre Kiefer in die Schulter des Feindes, und ein Ruck geht durch dessen Körper. Gift tropft aus den Wunden, während er zurückstolpert und nach Luft ringt.",
+                "horror": "Die Kiefer der Spinne schließen sich um den Arm, und ein feuchtes Knirschen ist zu hören. Der Feind schreit auf, seine Adern treten hervor, und das Gift breitet sich wie ein dunkler Fleck unter seiner Haut aus.",
+                "humorous": "Die Spinne beißt zu, und der Gegner sagt: \"Das war mein Lieblingshemd.\" Die Spinne grinst. \"Jetzt ist es ein Kunstwerk mit persönlicher Note. Und mit Gift.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Die Spinne beißt tief in den Hals des Gegners und pumpt Gift in die Wunde. Er geht zu Boden, die Wunde klafft weit offen.",
+                "dramatic": "Die Spinne schlägt ihre Kiefer in den Hals des Feindes, und ein Ruck geht durch dessen Körper. Gift sprüht in einem Bogen, und er stürzt mit einem gurgelnden Schrei zu Boden.",
+                "horror": "Die Kiefer der Spinne schließen sich um den Hals, und ein feuchtes Reißen ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und das Gift lässt seine Adern dunkel hervortreten, bevor er zusammenbricht.",
+                "humorous": "Die Spinne beißt zu, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Die Spinne nickt. \"Ja. Und ein Gegengift.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Die Spinne reißt dem Gegner die Kehle heraus, und er bricht leblos zusammen. Gift und Blut ergießen sich über den Boden.",
+                "dramatic": "Die Spinne schlägt ihre Kiefer in den Hals und reißt den Kopf herum. Ein Schwall Gift und Blut spritzt in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Die Kiefer der Spinne schließen sich um den Hals und reißen ein Stück heraus. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes und Gifts ergießt sich über den Boden.",
+                "humorous": "Die Spinne beißt zu, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Die Spinne nickt. \"Nein. Das ist sehr, sehr schlecht.\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "riesenspinne-netz",
+          "name": "Netz",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Die Spinne schießt einen Faden Netz auf den Gegner, der an seinem Arm kleben bleibt. Er kann sich befreien, aber der Arm ist für einen Moment gefesselt.",
+                "dramatic": "Die Spinne schleudert einen klebrigen Netzfaden, der sich um den Arm des Feindes legt. Er zieht daran, und der Faden dehnt sich, bevor er mit einem Ruck reißt.",
+                "horror": "Die Spinne schießt einen Netzfaden, der sich um den Arm legt und langsam enger wird. Der Feind spürt, wie die Fäden in seine Haut schneiden, je mehr er sich wehrt.",
+                "humorous": "Die Spinne schießt ein Netz, und der Gegner ruft: \"Hey! Das war meine Lieblingshand!\" Die Spinne zuckt mit den Beinen. \"Jetzt ist sie eine Lieblingshand mit Fesseln.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Die Spinne schießt ein Netz, das den Gegner an der Schulter packt und ihn festhält. Er kann sich kaum bewegen.",
+                "dramatic": "Die Spinne schleudert ein Netz, das sich um den Oberkörper des Feindes legt. Er versucht, sich zu befreien, aber die Fäden halten ihn fest, während die Spinne näher kommt.",
+                "horror": "Die Spinne schießt ein Netz, das den Feind umschlingt. Die Fäden schneiden in seine Haut, und je mehr er sich wehrt, desto tiefer dringen sie ein. Ein leises Zischen entweicht der Spinne, als sie näher kriecht.",
+                "humorous": "Die Spinne schießt ein Netz, und der Gegner sagt: \"Das war mein Lieblingsumhang.\" Die Spinne grinst. \"Jetzt ist er ein Kunstwerk mit persönlicher Note.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Die Spinne schießt ein Netz, das den Gegner vollständig einhüllt und zu Boden reißt. Er liegt hilflos da, während die Spinne näher kommt.",
+                "dramatic": "Die Spinne schleudert ein Netz, das den Feind umschlingt und ihn zu Boden reißt. Er strampelt, aber die Fäden halten ihn fest, während die Spinne langsam über ihn kriecht.",
+                "horror": "Die Spinne schießt ein Netz, das den Feind vollständig einhüllt. Die Fäden schneiden in seine Haut, und er spürt, wie die Spinne über ihn kriecht, ihre Kiefer ganz nah an seinem Gesicht.",
+                "humorous": "Die Spinne schießt ein Netz, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Die Spinne nickt. \"Ja. Und einen Schneider. Und vielleicht einen Therapeuten.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Die Spinne schießt ein Netz, das den Gegner vollständig einhüllt, und beginnt, ihn zu fressen. Er bricht leblos zusammen.",
+                "dramatic": "Die Spinne schleudert ein Netz, das den Feind umschlingt und ihn zu Boden reißt. Sie kriecht über ihn, und ein Schwall Blut spritzt, als ihre Kiefer zuschnappen.",
+                "horror": "Die Spinne schießt ein Netz, das den Feind vollständig einhüllt. Sie kriecht über ihn, und ein feuchtes Reißen ist zu hören, während der Körper in sich zusammenfällt und das Blut durch die Netzfäden sickert.",
+                "humorous": "Die Spinne schießt ein Netz, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Die Spinne nickt. \"Nein. Das ist sehr, sehr schlecht. Aber lecker.\""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "skelett",
+      "name": "Skelett",
+      "type": "Undead",
+      "attacks": [
+        {
+          "id": "skelett-knochenschwert",
+          "name": "Knochenschwert",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Das Skelett schwingt sein Knochenschwert und streift den Gegner am Arm. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Das Skelett holt mit seinem Knochenschwert aus, und die Klinge ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+                "horror": "Das Knochenschwert schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas Totes berühren könnte.",
+                "humorous": "Das Skelett schwingt sein Knochenschwert und streift den Gegner. \"Hey! Das war meine Lieblingsjacke!\" Das Skelett klappert mit den Zähnen. \"Jetzt ist sie belüftet.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Das Skelett trifft den Gegner in die Seite, und ein Stück seiner Rüstung splittert. Er taumelt, Blut läuft über seine Kleidung.",
+                "dramatic": "Das Skelett schwingt sein Knochenschwert mit voller Wucht, und die Klinge fährt in die Flanke des Feindes. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+                "horror": "Das Knochenschwert schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während das Skelett lautlos näher kommt.",
+                "humorous": "Das Skelett trifft, und der Gegner sagt: \"Das war mein Lieblingshemd.\" Das Skelett klappert. \"Jetzt ist es ein Kunstwerk mit persönlicher Note.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Das Skelett schlägt tief in die Schulter des Gegners, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Das Skelett schwingt sein Knochenschwert mit voller Wucht, und die Klinge fährt durch Fleisch und Knochen. Der Feind wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+                "horror": "Das Knochenschwert schneidet durch die Schulter, und der Feind heult auf. Ein Stück seines Arms hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt und das Skelett lautlos zusieht.",
+                "humorous": "Das Skelett trifft, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Das Skelett klappert. \"Ja. Und einen Schneider. Und vielleicht einen Knochenspezialisten.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Das Skelett spaltet den Gegner fast in zwei Hälften, und er bricht leblos zusammen. Blut ergießt sich über den Boden.",
+                "dramatic": "Das Skelett schwingt sein Knochenschwert mit einer solchen Wucht, dass es den Feind förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Das Knochenschwert schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und das Skelett beginnt, die Überreste zu untersuchen.",
+                "humorous": "Das Skelett trifft, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Das Skelett klappert. \"Nein. Das ist sehr, sehr schlecht. Aber interessant.\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "skelett-knochenpfeil",
+          "name": "Knochenpfeil",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Das Skelett schießt einen Knochenpfeil, der den Gegner am Arm streift. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Der Knochenpfeil pfeift durch die Luft und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+                "horror": "Der Knochenpfeil schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas Totes berühren könnte.",
+                "humorous": "Der Knochenpfeil streift den Gegner, und er ruft: \"Hey! Das war meine Lieblingsjacke!\" Das Skelett klappert. \"Jetzt ist sie belüftet.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Knochenpfeil trifft den Gegner in die Seite und dringt tief ein. Er taumelt, Blut läuft über seine Kleidung.",
+                "dramatic": "Der Knochenpfeil fährt in den Feind, und er krümmt sich um die Wunde. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+                "horror": "Der Knochenpfeil schneidet tief in den Körper, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während das Skelett lautlos nachlädt.",
+                "humorous": "Der Knochenpfeil trifft, und der Gegner sagt: \"Das war mein Lieblingshemd.\" Das Skelett klappert. \"Jetzt ist es ein Kunstwerk mit persönlicher Note.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Knochenpfeil trifft den Gegner mitten in die Brust, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Der Knochenpfeil fährt mit voller Wucht in den Feind, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+                "horror": "Der Knochenpfeil schneidet durch Fleisch und Knochen, und der Feind heult auf. Ein Stück seiner Schulter hängt in unmöglichem Winkel herab, während das Blut in Strömen fließt.",
+                "humorous": "Der Knochenpfeil trifft, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Das Skelett klappert. \"Ja. Und einen Schneider.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Knochenpfeil durchbohrt den Gegner, und er bricht leblos zusammen. Blut ergießt sich über den Boden.",
+                "dramatic": "Der Knochenpfeil fährt mit einer solchen Wucht in den Feind, dass er ihn förmlich auseinanderreißt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Der Knochenpfeil schneidet sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und das Skelett beginnt, die Überreste zu untersuchen.",
+                "humorous": "Der Knochenpfeil trifft, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Das Skelett klappert. \"Nein. Das ist sehr, sehr schlecht. Aber interessant.\""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "zombie",
+      "name": "Zombie",
+      "type": "Undead",
+      "attacks": [
+        {
+          "id": "zombie-faustschlag",
+          "name": "Faustschlag",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Der Zombie schlägt mit der Faust zu und streift den Gegner an der Schulter. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Der Zombie holt mit seiner fauligen Faust aus und trifft die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+                "horror": "Die Faust des Zombies trifft mit einem dumpfen Knall, und der Feind starrt auf die Stelle, wo der Schlag gelandet ist. Ein leises Zittern läuft durch seinen Arm, als hätte etwas in ihm nachgegeben.",
+                "humorous": "Der Zombie schlägt zu, und der Gegner ruft: \"Hey! Das war mein Wurfarm!\" Der Zombie stöhnt. \"Jetzt ist er ein Wurfarm mit Erinnerung.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Zombie trifft den Gegner in die Seite, und er krümmt sich mit einem Schmerzenslaut. Er taumelt, aber bleibt auf den Beinen.",
+                "dramatic": "Der Zombie kracht in die Flanke des Feindes, und die Wucht des Treffers reißt ihn zur Seite. Er ringt nach Luft und hält sich die getroffene Stelle.",
+                "horror": "Der Zombie trifft mit einem dumpfen Knacken, und der Feind schreit auf. Ein Rippenknochen gibt nach, und er krümmt sich um die Wunde, während ihm der Schweiß auf die Stirn tritt.",
+                "humorous": "Der Zombie trifft, und der Gegner sagt: \"Das war... das war mein Mittagessen.\" Der Zombie stöhnt. \"Jetzt ist es ein Andenken.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Zombie schlägt mit voller Wucht gegen den Kopf des Gegners, und er geht zu Boden. Er bleibt benommen liegen, die Augen verdreht.",
+                "dramatic": "Der Zombie kracht gegen den Schädel des Feindes, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht aus einer Platzwunde, und er stürzt mit einem Schrei zu Boden.",
+                "horror": "Der Zombie trifft den Kopf, und ein feuchtes Knacken ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und er bricht mit einem dumpfen Aufprall zusammen.",
+                "humorous": "Der Zombie trifft, und der Gegner sagt: \"Ich sehe Sterne.\" Der Zombie stöhnt. \"Ja. Und ich sehe einen Typen, der gleich umfällt.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Zombie zertrümmert den Schädel des Gegners, und er bricht leblos zusammen. Blut und Knochensplitter spritzen über den Boden.",
+                "dramatic": "Der Zombie fährt mit einer solchen Wucht herab, dass der Kopf des Feindes förmlich zerspringt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Der Zombie trifft, und der Schädel des Feindes gibt mit einem feuchten Knall nach. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden.",
+                "humorous": "Der Zombie trifft, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Der Zombie stöhnt. \"Nein. Das ist sehr, sehr schlecht.\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "zombie-biss",
+          "name": "Biss",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Der Zombie beißt zu und erwischt den Gegner am Arm. Die Zähne ritzen die Haut, aber die Wunde blutet kaum.",
+                "dramatic": "Der Zombie schnappt zu, seine fauligen Zähne schließen sich um den Arm des Feindes. Ein Knurren entweicht seiner Kehle, während er wieder zurückweicht.",
+                "horror": "Die Zähne des Zombies graben sich in die Haut, und für einen Moment hält er den Arm fest, als würde er prüfen, ob er zubeißen soll. Der Feind spürt den kalten Atem und den Verwesungsgeruch auf seiner Haut.",
+                "humorous": "Der Zombie beißt zu, und der Gegner ruft: \"Hey! Das war mein Arm!\" Der Zombie stöhnt. \"Jetzt ist er ein Arm mit zwei Löchern.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Zombie beißt zu und reißt ein Stück Fleisch aus dem Arm des Gegners. Blut tropft auf den Boden, während er zurückweicht.",
+                "dramatic": "Der Zombie schlägt seine Zähne tief in die Schulter des Feindes. Ein Ruck geht durch dessen Körper, und er stolpert zurück, während der Zombie knurrend den Kopf schüttelt.",
+                "horror": "Die Zähne des Zombies schließen sich um den Arm, und ein feuchtes Knirschen ist zu hören. Der Feind schreit auf, Blut läuft in Strömen, und der Zombie leckt sich die Lefzen, als hätte er Appetit bekommen.",
+                "humorous": "Der Zombie beißt zu, und der Gegner ruft: \"Autsch! Das war mein Wurfarm!\" Der Zombie wedelt mit dem Arm. \"Ich glaube, er mag dich.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Zombie beißt tief in den Hals des Gegners und reißt ihn zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Der Zombie schlägt seine Zähne in den Hals des Feindes. Ein Ruck geht durch dessen Körper, Blut sprüht in einem Bogen, und er stürzt mit einem gurgelnden Schrei zu Boden.",
+                "horror": "Die Zähne des Zombies schließen sich um den Hals, und ein feuchtes Reißen ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und er bricht mit einem dumpfen Aufprall zusammen, während der Zombie über ihm steht.",
+                "humorous": "Der Zombie beißt zu, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Der Zombie stöhnt. \"Ich glaube, ich brauche ein Gehirn.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Zombie reißt dem Gegner die Kehle heraus, und er bricht leblos zusammen. Blut ergießt sich über den Boden.",
+                "dramatic": "Der Zombie schlägt seine Zähne in den Hals und reißt den Kopf herum. Ein Schwall Blut spritzt in alle Richtungen, und der Körper sackt in sich zusammen, während der Zombie knurrend über der Beute steht.",
+                "horror": "Die Zähne des Zombies schließen sich um den Hals und reißen ein Stück heraus. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und der Zombie beginnt zu fressen.",
+                "humorous": "Der Zombie beißt zu, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Der Zombie stöhnt. \"Nein. Das ist sehr, sehr lecker.\""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imp",
+      "name": "Imp",
+      "type": "Fiends",
+      "attacks": [
+        {
+          "id": "imp-stachel",
+          "name": "Stachel",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Der Imp sticht mit seinem Stachel zu und streift den Gegner am Arm. Die Wunde brennt, aber sie blutet kaum.",
+                "dramatic": "Der Imp stößt mit seinem Stachel vor und ritzt die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er kichernd zurückweicht.",
+                "horror": "Der Stachel des Imps schneidet eine flache Furche in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas so Kleines berühren könnte.",
+                "humorous": "Der Imp sticht zu, und der Gegner ruft: \"Hey! Das war meine Lieblingsjacke!\" Der Imp kichert. \"Jetzt ist sie belüftet. Und vergiftet.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Imp sticht zu und pumpt Gift in die Wunde. Der Gegner taumelt, sein Arm beginnt zu zittern, und Blut läuft über seine Kleidung.",
+                "dramatic": "Der Imp schlägt seinen Stachel in die Schulter des Feindes, und ein Ruck geht durch dessen Körper. Gift tropft aus der Wunde, während er zurückstolpert und nach Luft ringt.",
+                "horror": "Der Stachel des Imps dringt tief in den Arm, und ein feuchtes Knirschen ist zu hören. Der Feind schreit auf, seine Adern treten hervor, und das Gift breitet sich wie ein dunkler Fleck unter seiner Haut aus.",
+                "humorous": "Der Imp sticht zu, und der Gegner sagt: \"Das war mein Lieblingshemd.\" Der Imp kichert. \"Jetzt ist es ein Kunstwerk mit persönlicher Note. Und mit Gift.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Imp sticht tief in den Hals des Gegners und pumpt Gift in die Wunde. Er geht zu Boden, die Wunde klafft weit offen.",
+                "dramatic": "Der Imp schlägt seinen Stachel in den Hals des Feindes, und ein Ruck geht durch dessen Körper. Gift sprüht in einem Bogen, und er stürzt mit einem gurgelnden Schrei zu Boden.",
+                "horror": "Der Stachel des Imps dringt tief in den Hals, und ein feuchtes Reißen ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und das Gift lässt seine Adern dunkel hervortreten, bevor er zusammenbricht.",
+                "humorous": "Der Imp sticht zu, und der Gegner sagt: \"Ich glaube, ich brauche einen Arzt.\" Der Imp kichert. \"Ja. Und ein Gegengift. Und vielleicht einen Exorzisten.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Imp reißt dem Gegner die Kehle heraus, und er bricht leblos zusammen. Gift und Blut ergießen sich über den Boden.",
+                "dramatic": "Der Imp schlägt seinen Stachel in den Hals und reißt den Kopf herum. Ein Schwall Gift und Blut spritzt in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Der Stachel des Imps dringt tief in den Hals und reißt ein Stück heraus. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes und Gifts ergießt sich über den Boden.",
+                "humorous": "Der Imp sticht zu, und der Gegner schaut an sich hinunter. \"Das ist... das ist nicht gut.\" Der Imp kichert. \"Nein. Das ist sehr, sehr schlecht. Aber lustig.\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "imp-krallen",
+          "name": "Krallen",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Die Krallen des Imps streifen den Gegner an der Schulter und hinterlassen flache Kratzer. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Der Imp schlägt mit seinen Krallen zu, und sie ritzen die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er kichernd zurückweicht.",
+                "horror": "Die Krallen schneiden flache Furchen in die Haut, und für einen Moment sieht man das rote Fleisch darunter. Der Feind starrt darauf, als hätte er nicht geglaubt, dass ihn etwas so Kleines berühren könnte.",
+                "humorous": "Der Imp kratzt den Gegner, und der ruft: \"Hey! Das war meine Lieblingsjacke!\" Der Imp kichert. \"Jetzt ist sie belüftet.\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Die Krallen des Imps reißen durch die Kleidung des Gegners und hinterlassen blutige Striemen. Er taumelt, Blut läuft über seine Kleidung.",
+                "dramatic": "Der Imp schlägt mit beiden Krallen zu, und sie fahren durch die Rüstung des Feindes. Ein dunkler Fleck breitet sich auf seinem Wams aus, während er nach Luft ringt.",
+                "horror": "Die Krallen schneiden tief in die Haut, und der Feind schreit auf. Blut spritzt auf den Boden, und er hält sich die Wunde, während seine Augen vor Schmerz weit aufgerissen sind.",
+                "humorous": "Der Imp kratzt den Gegner, und der sagt: \"Das war mein Lieblingshemd.\" Der Imp grinst. \"Jetzt ist es ein Kunstwerk mit persönlicher Note.\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Die Krallen des Imps schlitzen die Brust des Gegners auf, und er geht zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Der Imp schlägt mit voller Wucht zu, und seine Krallen fahren durch Fleisch und Knochen. Der Feind wird herumgewirbelt, Blut sprüht in einem Bogen, und er stürzt mit einem Schrei zu Boden.",
+                "horror": "Die Krallen schneiden durch die Brust, und der Feind heult auf. Ein Stück seiner Haut hängt in Fetzen herab, während das Blut in Strömen fließt und der Imp gierig schnuppert.",
+                "humorous": "Der Imp kratzt den Gegner, und der sagt: \"Ich glaube, ich brauche einen Arzt.\" Der Imp kichert. \"Ja. Und einen Schneider. Und vielleicht einen Priester.\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Die Krallen des Imps reißen die Brust des Gegners auf, und er bricht leblos zusammen. Blut und Fleischfetzen ergießen sich über den Boden.",
+                "dramatic": "Der Imp schlägt mit einer solchen Wucht zu, dass seine Krallen den Feind förmlich aufreißen. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Die Krallen schneiden sich durch den Feind, und für einen Moment hält der Körper noch zusammen, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und der Imp beginnt zu kichern.",
+                "humorous": "Der Imp kratzt den Gegner, und der schaut an sich hinunter. \"Das ist..."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bar",
+      "name": "Bär",
+      "type": "Beasts",
+      "attacks": [
+        {
+          "id": "bar-biss",
+          "name": "Biss",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Der Bär schnappt zu und erwischt den Gegner am Arm. Die Zähne ritzen die Haut, aber die Wunde blutet kaum.",
+                "dramatic": "Der Bär reißt sein Maul auf und fährt herum, seine Zähne schließen sich um den Arm des Feindes. Ein tiefes Grollen entweicht seiner Kehle, während er wieder zurückweicht.",
+                "horror": "Die Zähne des Bären graben sich in die Haut, und für einen Moment hält er den Arm fest, als würde er prüfen,\" ob er zubeißen soll. Der Feind spürt den heißen Atem und den Speichel auf seiner Haut.",
+                "humorous": "Der Bär schnappt zu und erwischt den Gegner am Ärmel. \"\"Braver Bär!\"\"\",\" ruft der Feind – dann sieht er die Zähne. \"\"Nicht braver Bär!\"\"\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Der Bär beißt zu und reißt ein Stück Fleisch aus dem Arm des Gegners. Blut tropft auf den Boden, während er zurückweicht.",
+                "dramatic": "Der Bär stürzt vor und schlägt seine Zähne tief in die Schulter des Feindes. Ein Ruck geht durch dessen Körper, und er stolpert zurück, während der Bär grollend den Kopf schüttelt.",
+                "horror": "Die Zähne des Bären schließen sich um den Arm, und ein feuchtes Knirschen ist zu hören. Der Feind schreit auf, Blut läuft in Strömen, und der Bär leckt sich die Lefzen, als hätte er Appetit bekommen.",
+                "humorous": "Der Bär beißt zu,\" und der Gegner ruft: \"\"Autsch! Das war mein Wurfarm!\"\" Der Bär brummt. \"\"Ich glaube\",\" er mag dich.\"\"\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Der Bär beißt tief in den Hals des Gegners und reißt ihn zu Boden. Er bleibt liegen, die Wunde klafft weit offen.",
+                "dramatic": "Der Bär stürzt sich auf den Feind und schlägt seine Zähne in den Hals. Ein Ruck geht durch dessen Körper, Blut sprüht in einem Bogen, und er stürzt mit einem gurgelnden Schrei zu Boden.",
+                "horror": "Die Zähne des Bären schließen sich um den Hals, und ein feuchtes Reißen ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und er bricht mit einem dumpfen Aufprall zusammen, während der Bär über ihm steht.",
+                "humorous": "Der Bär beißt zu,\" und der Gegner sagt: \"\"Ich glaube\",\" ich brauche einen Arzt.\"\" Der Bär leckt sich die Lefzen. \"\"Ich glaube\",\" ich brauche einen Zahnarzt.\"\"\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Der Bär reißt dem Gegner die Kehle heraus, und er bricht leblos zusammen. Blut ergießt sich über den Boden.",
+                "dramatic": "Der Bär schlägt seine Zähne in den Hals und reißt den Kopf herum. Ein Schwall Blut spritzt in alle Richtungen, und der Körper sackt in sich zusammen, während der Bär grollend über der Beute steht.",
+                "horror": "Die Zähne des Bären schließen sich um den Hals und reißen ein Stück heraus. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden, und der Bär beginnt zu fressen.",
+                "humorous": "Der Bär beißt zu,\" und der Gegner schaut an sich hinunter. \"\"Das ist... das ist nicht gut.\"\" Der Bär brummt. \"\"Nein. Das ist sehr\",\" sehr lecker.\"\"\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "bar-tatzenhieb",
+          "name": "Tatzenhieb",
+          "descriptions": {
+            "light": [
+              {
+                "plain": "Die Tatze des Bären streift den Gegner an der Schulter und hinterlässt flache Kratzer. Er zuckt zurück, aber die Wunde blutet kaum.",
+                "dramatic": "Der Bär holt mit seiner Pranke aus und trifft die Schulter des Feindes. Ein dünner roter Faden zieht sich über seine Haut, während er einen Schritt zurückweicht.",
+                "horror": "Die Tatze des Bären trifft mit einem dumpfen Knall, und der Feind starrt auf die Stelle, wo der Schlag gelandet ist. Ein leises Zittern läuft durch seinen Arm, als hätte etwas in ihm nachgegeben.",
+                "humorous": "Der Bär patscht den Gegner,\" und der ruft: \"\"Hey! Das war mein Wurfarm!\"\" Der Bär brummt. \"\"Jetzt ist er ein Wurfarm mit Erinnerung.\"\"\""
+              }
+            ],
+            "medium": [
+              {
+                "plain": "Die Tatze des Bären trifft den Gegner in die Seite und reißt ihn von den Beinen. Er taumelt, Blut läuft über seine Kleidung.",
+                "dramatic": "Der Bär schlägt mit seiner Pranke zu, und die Wucht des Treffers reißt den Feind zur Seite. Er ringt nach Luft und hält sich die getroffene Stelle, während der Bär nachsetzt.",
+                "horror": "Die Pranke des Bären trifft mit einem dumpfen Knacken, und der Feind schreit auf. Ein Rippenknochen gibt nach, und er krümmt sich um die Wunde, während ihm der Schweiß auf die Stirn tritt.",
+                "humorous": "Der Bär trifft,\" und der Gegner sagt: \"\"Das war... das war mein Mittagessen.\"\" Der Bär brummt. \"\"Jetzt ist es ein Andenken.\"\"\""
+              }
+            ],
+            "severe": [
+              {
+                "plain": "Die Tatze des Bären schlägt mit voller Wucht gegen den Kopf des Gegners, und er geht zu Boden. Er bleibt benommen liegen, die Augen verdreht.",
+                "dramatic": "Der Bär kracht mit seiner Pranke gegen den Schädel des Feindes, und ein lautes Krachen erfüllt die Luft. Er wird herumgewirbelt, Blut sprüht aus einer Platzwunde, und er stürzt mit einem Schrei zu Boden.",
+                "horror": "Die Pranke des Bären trifft den Kopf, und ein feuchtes Knacken ist zu hören. Der Feind heult auf, seine Augen rollen nach oben, und er bricht mit einem dumpfen Aufprall zusammen.",
+                "humorous": "Der Bär trifft,\" und der Gegner sagt: \"\"Ich sehe Sterne.\"\" Der Bär brummt. \"\"Ja. Und ich sehe einen Typen\",\" der gleich umfällt.\"\"\""
+              }
+            ],
+            "gore": [
+              {
+                "plain": "Die Tatze des Bären zertrümmert den Schädel des Gegners, und er bricht leblos zusammen. Blut und Knochensplitter spritzen über den Boden.",
+                "dramatic": "Der Bär fährt mit einer solchen Wucht herab, dass der Kopf des Feindes förmlich zerspringt. Knochensplitter und Blut spritzen in alle Richtungen, und der Körper sackt in sich zusammen.",
+                "horror": "Die Pranke des Bären trifft, und der Schädel des Feindes gibt mit einem feuchten Knall nach. Für einen Moment steht der Körper noch, bevor er in sich zusammenfällt. Ein Schwall dunklen Blutes ergießt sich über den Boden.",
+                "humorous": "Der Bär trifft,\" und der Gegner schaut an sich hinunter. \"\"Das ist... das ist nicht gut.\"\" Der Bär brummt. \"\"Nein. Das ist sehr\",\" sehr schlecht.\"\"\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

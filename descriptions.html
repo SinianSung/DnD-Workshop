@@ -63,53 +63,53 @@
 
     .choice {
       display: flex;
-      min-height: 230px;
+      min-height: 150px;
       flex-direction: column;
       align-items: flex-start;
-      border: 1px solid #444052;
+      border: 1px solid #f7dfaa;
       border-radius: 16px;
-      padding: 1.5rem;
-      background: rgb(25 26 36 / 92%);
-      color: inherit;
+      padding: 1.25rem;
+      background: #e8c77a;
+      color: #252b27;
       text-decoration: none;
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .choice-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .choice:hover,
     .choice:focus-visible {
       transform: translateY(-4px);
-      border-color: #e8c77a;
-      background: #232331;
+      border-color: #fff5dc;
+      background: #f6dfaa;
     }
 
     .choice:focus-visible {
-      outline: 2px solid #e8c77a;
+      outline: 2px solid #fff5dc;
       outline-offset: 3px;
     }
 
     .choice-icon {
-      margin-bottom: 1rem;
-      font-size: 2.25rem;
+      flex: 0 0 auto;
+      color: #252b27;
+      font-size: 1.8rem;
     }
 
     .choice h2 {
-      margin: 0 0 0.5rem;
-      color: #e8c77a;
+      margin: 0;
+      color: #252b27;
       font-family: Georgia, serif;
-      font-size: 1.6rem;
+      font-size: 1.3rem;
     }
 
     .choice p {
       margin: 0;
-      color: #c4c0ce;
+      color: #4a4336;
       line-height: 1.6;
-    }
-
-    .choice-action {
-      margin-top: auto;
-      padding-top: 1.25rem;
-      color: #e8c77a;
-      font-weight: 700;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -131,40 +131,39 @@
     <p class="intro">Was möchtest du für dein nächstes Abenteuer beschreiben?</p>
     <nav class="choices" aria-label="Art der Beschreibung auswählen">
       <a class="choice" href="spells.html">
-        <span class="choice-icon" aria-hidden="true">✦</span>
-        <h2>Zauber</h2>
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">✦</span>
+          <h2>Zauber</h2>
+        </div>
         <p>Wähle einen Zauber, seinen Grad und den passenden Erzählton.</p>
-        <span class="choice-action">Zu den Zaubern →</span>
       </a>
       <a class="choice" href="melee.html">
-        <span class="choice-icon" aria-hidden="true">⚔</span>
-        <h2>Nahkampfangriffe</h2>
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">⚔</span>
+          <h2>Nahkampfangriffe</h2>
+        </div>
         <p>Wähle eine Waffe, den Erzählton und die Schwere des Treffers.</p>
-        <span class="choice-action">Zu den Nahkampfangriffen →</span>
       </a>
       <a class="choice" href="ranged.html">
-        <span class="choice-icon" aria-hidden="true">➶</span>
-        <h2>Fernkampfangriffe</h2>
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">➶</span>
+          <h2>Fernkampfangriffe</h2>
+        </div>
         <p>Wähle eine Fernkampfwaffe, den Erzählton und die Schwere des Treffers.</p>
-        <span class="choice-action">Zu den Fernkampfangriffen →</span>
       </a>
       <a class="choice" href="monster.html">
-        <span class="choice-icon" aria-hidden="true">♞</span>
-        <h2>Monsterangriffe</h2>
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">♞</span>
+          <h2>Monsterangriffe</h2>
+        </div>
         <p>Wähle zuerst einen offiziellen Monstertyp und danach Monster, Angriff und Schweregrad.</p>
-        <span class="choice-action">Zu den Monsterangriffen →</span>
       </a>
       <a class="choice" href="conditions.html">
-        <span class="choice-icon" aria-hidden="true">◆</span>
-        <h2>Zustände</h2>
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">◆</span>
+          <h2>Zustände</h2>
+        </div>
         <p>Wähle einen D&amp;D-Zustand und eine passende Beschreibung für deinen Erzählton.</p>
-        <span class="choice-action">Zu den Zuständen →</span>
-      </a>
-      <a class="choice" href="csv-guide.html">
-        <span class="choice-icon" aria-hidden="true">▤</span>
-        <h2>CSV-Anleitung</h2>
-        <p>Erfahre, welche Spalten und Werte die Beschreibungsdateien benötigen.</p>
-        <span class="choice-action">Zur CSV-Anleitung →</span>
       </a>
     </nav>
   </main>
