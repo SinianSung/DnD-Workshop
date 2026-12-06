@@ -2533,7 +2533,7 @@ window.NPC_DATA = {
       "lisps",
       "deaf",
       "swears a lot",
-      "smells their fingers",
+      "smells their own fingers",
       "has a gap tooth",
       "has a strong odor",
       "multilingual",
@@ -2587,7 +2587,7 @@ window.NPC_DATA = {
   "attributeDescriptions": {
     "ST": {
       "verylow": [
-        "They struggles to lift a loaf of bread without trembling.",
+        "They struggle to lift a loaf of bread without trembling.",
         "Their arms look as thin as twigs, barely able to carry their own cloak.",
         "Even a light breeze seems to push them off balance.",
         "Opening a jar is a monumental task for them.",
@@ -2631,7 +2631,7 @@ window.NPC_DATA = {
         "They bump into doorframes they've walked through for years."
       ],
       "low": [
-        "They is the last person you'd trust to catch a tossed key.",
+        "They are the last person you'd trust to catch a tossed key.",
         "Their handwriting looks like a spider fell in ink and crawled across the page.",
         "They knock over drinks at least once per meal.",
         "They need three attempts to thread a needle.",
@@ -2689,11 +2689,11 @@ window.NPC_DATA = {
         "They can eat spoiled food without consequences."
       ],
       "unnatural": [
-        "They  survived wounds that should have been fatal.",
+        "They survived wounds that should have been fatal.",
         "Their flesh knits back together before your eyes.",
         "They willingly walk through fire without flinching.",
         "Toxins that kill instantly just make them belch.",
-        "They haven't slept in weeks and shows no signs of fatigue."
+        "They haven't slept in weeks and they show no signs of fatigue."
       ]
     },
     "IN": {
@@ -2705,7 +2705,7 @@ window.NPC_DATA = {
         "They think 'library' is a type of sandwich."
       ],
       "low": [
-        "They is easily confused by metaphors or abstract ideas.",
+        "They are easily confused by metaphors or abstract ideas.",
         "Reading aloud is slow and full of mispronounced words.",
         "They believe obvious lies without question.",
         "Basic arithmetic requires counting on fingers.",
@@ -2721,7 +2721,7 @@ window.NPC_DATA = {
       "veryhigh": [
         "They speak multiple languages fluently.",
         "Their strategic thinking borders on precognition.",
-        "They  invented new concepts in their field of study.",
+        "They invented new concepts in their field of study.",
         "They solve advanced mathematical equations mentally.",
         "Their memory is near-perfect for facts and details."
       ],

@@ -203,6 +203,60 @@
       return gender === "m" ? ["He", "his", "him"] : ["She", "her", "her"];
     }
 
+    function inflectThirdPerson(verb) {
+      const lower = verb.toLowerCase();
+      const irregular = {
+        are: "is",
+        were: "was",
+        have: "has",
+        do: "does",
+        "aren't": "isn't",
+        "weren't": "wasn't",
+        "haven't": "hasn't",
+        "don't": "doesn't"
+      };
+      if (irregular[lower]) return irregular[lower];
+
+      const unchanged = new Set([
+        "is", "was", "has", "does", "had", "did",
+        "isn't", "wasn't", "hasn't", "doesn't", "hadn't", "didn't",
+        "can", "could", "will", "would", "shall", "should", "may", "might", "must",
+        "can't", "couldn't", "won't", "wouldn't", "shouldn't", "mustn't"
+      ]);
+      if (unchanged.has(lower) || /(?:ed|ing)$/i.test(verb)) return verb;
+      if (/[^aeiou]y$/i.test(verb)) return `${verb.slice(0, -1)}ies`;
+      if (/(?:s|x|z|ch|sh|o)$/i.test(verb)) return `${verb}es`;
+      return `${verb}s`;
+    }
+
+    function personalizePronouns(text, pronoun) {
+      const subject = pronoun[0].toLowerCase();
+      const adverbs = new Set(["casually", "once", "often", "willingly"]);
+      return text
+        .replace(/\bthey(['’](?:re|ve|ll|d))\b/gi, (match) => {
+          const subjectPronoun = match[0] === "T" ? pronoun[0] : subject;
+          const suffix = match.slice(match.search(/['’]/) + 1).toLowerCase();
+          if (suffix === "re") return `${subjectPronoun} is`;
+          if (suffix === "ve") return `${subjectPronoun} has`;
+          return `${subjectPronoun}'${suffix}`;
+        })
+        .replace(/\btheir\b/gi, (match) =>
+          match[0] === "T" ? `${pronoun[1][0].toUpperCase()}${pronoun[1].slice(1)}` : pronoun[1]
+        )
+        .replace(/\bthem\b/gi, (match) =>
+          match[0] === "T" ? `${pronoun[2][0].toUpperCase()}${pronoun[2].slice(1)}` : pronoun[2]
+        )
+        .replace(/\bthey\b/gi, (match) => match[0] === "T" ? pronoun[0] : subject)
+        .replace(/\b(He|She)(\s+)([a-z]+(?:['’][a-z]+)?)(\s+([a-z]+(?:['’][a-z]+)?))?/gi,
+          (match, subjectPronoun, spacing, firstWord, trailing, secondWord) => {
+            if (secondWord && adverbs.has(firstWord.toLowerCase())) {
+              const wordSpacing = trailing.slice(0, -secondWord.length);
+              return `${subjectPronoun}${spacing}${firstWord}${wordSpacing}${inflectThirdPerson(secondWord)}`;
+            }
+            return `${subjectPronoun}${spacing}${inflectThirdPerson(firstWord)}${trailing || ""}`;
+          });
+    }
+
     function article(word) {
       return /^[aeiou]/i.test(word) ? "an" : "a";
     }
@@ -231,7 +285,7 @@
       return [feet, inches];
     }
 
-    function getAttributeDescription(attributes) {
+    function getAttributeDescription(attributes, pronoun) {
       const descriptions = [];
       for (const key of attributeKeys) {
         const value = attributes[key];
@@ -241,7 +295,12 @@
         else if (value > 13 && value < 16) band = "high";
         else if (value >= 16 && value < 18) band = "veryhigh";
         else if (value >= 18) band = "unnatural";
-        if (band) descriptions.push(pick(DATA.attributeDescriptions[key][band]));
+        if (band) {
+          descriptions.push(personalizePronouns(
+            pick(DATA.attributeDescriptions[key][band]),
+            pronoun
+          ));
+        }
       }
       return descriptions;
     }
@@ -278,11 +337,11 @@
         ? ""
         : pick(speciesData.beard.styles);
       const pupil = Math.random() < speciesData.pupils.chance ? pick(speciesData.pupils.shapes) : "";
-      const special = getSpecialFeatures();
+      const special = personalizePronouns(getSpecialFeatures(), pronoun);
       const face = pick(DATA.appearance.faceShapes);
       const expression = pick(DATA.appearance.expressions);
       const profession = pick(speciesData.professions);
-      const traits = getAttributeDescription(attributes);
+      const traits = getAttributeDescription(attributes, pronoun);
       const [feet, inches] = feetAndInches(height);
       const firstName = name[0];
 
