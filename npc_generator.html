@@ -184,8 +184,8 @@
     <div class="toolbar">
       <h2 id="results-heading">Your NPCs</h2>
       <div class="toolbar-actions">
-        <button id="copy-button" type="button" disabled>Copy Markdown</button>
-        <button id="download-button" type="button" disabled>Download .md</button>
+        <button id="copy-button" type="button" disabled>Copy Homebrewery</button>
+        <button id="download-button" type="button" disabled>Download .brew.md</button>
       </div>
     </div>
     <p id="status" role="status" aria-live="polite"></p>
@@ -418,20 +418,36 @@
       return card;
     }
 
-    function toMarkdown(npc) {
+    function toHomebrewery(npc) {
       const scores = attributeKeys.map((key) => {
         const score = npc.attributes[key];
         const modifier = Math.floor((score - 10) / 2);
         const signedModifier = modifier >= 0 ? `+${modifier}` : String(modifier);
         return `${score} (${signedModifier})`;
       });
+      const species = DATA.species[npc.species].displayName;
       const attributesTable = [
-        `|${markdownAttributeLabels.join("|")}|`,
-        `|${markdownAttributeLabels.map(() => ":------:").join("|")}|`,
-        `|${scores.join("|")}|`,
+        `> | ${markdownAttributeLabels.join(" | ")} |`,
+        `> |${markdownAttributeLabels.map(() => ":---:").join("|")}|`,
+        `> | ${scores.join(" | ")} |`
+      ].join("\n");
+      const description = npc.description
+        .map((line) => `> ${line}`)
+        .join("\n>\n");
+      return [
+        "___",
+        `> ## ${npc.name}`,
+        `> *${species} · ${npc.nation}*`,
+        ">",
+        "> ___",
+        ">",
+        attributesTable,
+        ">",
+        "> ___",
+        ">",
+        description,
         "___"
       ].join("\n");
-      return `#### ${npc.name}\n\n${npc.description.join("\n\n")}\n\n${attributesTable}\n`;
     }
 
     function generate(event) {
@@ -450,8 +466,8 @@
       status.textContent = `Generated ${count} ${count === 1 ? "NPC" : "NPCs"}.`;
     }
 
-    async function copyMarkdown() {
-      const markdown = generated.map(toMarkdown).join("\n");
+    async function copyHomebrewery() {
+      const markdown = generated.map(toHomebrewery).join("\n\n\\page\n\n");
       try {
         await navigator.clipboard.writeText(markdown);
       } catch {
@@ -464,22 +480,23 @@
         const copied = document.execCommand("copy");
         field.remove();
         if (!copied) {
-          status.textContent = "Could not copy automatically. Use Download .md instead.";
+          status.textContent = "Could not copy automatically. Use Download .brew.md instead.";
           return;
         }
       }
-      status.textContent = "NPCs copied as Markdown.";
+      status.textContent = "NPCs copied in Homebrewery format.";
     }
 
-    function downloadMarkdown() {
-      const blob = new Blob([generated.map(toMarkdown).join("\n")], { type: "text/markdown;charset=utf-8" });
+    function downloadHomebrewery() {
+      const markdown = generated.map(toHomebrewery).join("\n\n\\page\n\n");
+      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "npcs.md";
+      link.download = "npcs.brew.md";
       link.click();
       URL.revokeObjectURL(url);
-      status.textContent = "Downloaded npcs.md.";
+      status.textContent = "Downloaded npcs.brew.md.";
     }
 
     function validateDatabase() {
@@ -519,8 +536,8 @@
         $("#species").append(option);
       }
       $("#generator-form").addEventListener("submit", generate);
-      $("#copy-button").addEventListener("click", copyMarkdown);
-      $("#download-button").addEventListener("click", downloadMarkdown);
+      $("#copy-button").addEventListener("click", copyHomebrewery);
+      $("#download-button").addEventListener("click", downloadHomebrewery);
     }
 
   </script>
