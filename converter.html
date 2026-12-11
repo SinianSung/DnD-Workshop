@@ -70,12 +70,12 @@
       margin: .55rem 0 .3rem; color: #762626;
       font-family: Georgia, "Times New Roman", serif;
     }
-    .monster-preview h3 {
+    .monster-preview h2 {
       margin: 0 0 .15rem; padding-bottom: .2rem; border-bottom: 1px solid #9b4a3e;
       font-size: 1.8rem; line-height: 1.15;
     }
-    .monster-preview h3 + p { margin: .15rem 0 .7rem; font-size: 1.05rem; }
-    .monster-preview h4 {
+    .monster-preview h2 + p { margin: .15rem 0 .7rem; font-size: 1.05rem; }
+    .monster-preview h3, .monster-preview h4 {
       margin: .8rem 0 .4rem; padding-top: .35rem; border-top: 2px solid #8f3930;
       font-size: 1.1rem; letter-spacing: .04em; text-transform: uppercase;
     }
@@ -93,6 +93,14 @@
     .monster-preview strong { color: #762626; }
     .monster-preview ul, .monster-preview ol { margin: .35rem 0; padding-left: 1.5rem; }
     .monster-preview li { margin: .12rem 0; }
+    .monster-preview .spacer { height: .45rem; }
+    .monster-preview .bonus { float: right; }
+    .after-text {
+      max-width: 760px; margin-top: 1rem; padding: 1rem 1.5rem; background: #f8efd9; color: #30261f;
+      font: 16px/1.48 Georgia, "Times New Roman", serif;
+    }
+    .after-text p { margin: .45rem 0; }
+    .option { display: flex; align-items: center; gap: .4rem; margin: 0 0 .6rem; color: #c2b9ad; font-size: .92rem; }
     .empty-preview { color: #666; }
     @media (max-width: 760px) {
       body { padding: 1rem; }
@@ -106,7 +114,7 @@
     <a class="home-link" href="index.html">← Maeve's Workshop</a>
     <h1>Fantasy Grounds / Homebrewery NPC Converter</h1>
     <p class="intro">Convert a Fantasy Grounds NPC XML record to a Homebrewery stat block, or convert the stat block back to NPC XML. Everything runs locally in this page.</p>
-    <p class="notice"><strong>Note:</strong> The formats do not store exactly the same information. Fields absent from the source cannot be recovered (for example, traits missing from XML); review the result before importing or publishing.</p>
+    <p class="notice"><strong>Note:</strong> The formats do not store exactly the same information. Markdown output follows the Homebrewery V3 monster snippet (<code>{{monster,frame</code>, <code>**Label** :: value</code>, <code>***Name.***</code>); older list and blockquote stat blocks are also read. Fields absent from the source cannot be recovered, so review the result before importing or publishing.</p>
 
     <div class="panes">
       <section aria-labelledby="xml-heading">
@@ -134,6 +142,7 @@
           </div>
         </div>
         <textarea id="markdown-input" spellcheck="false" aria-label="Homebrewery Markdown input" placeholder="Paste or open a Homebrewery stat block"></textarea>
+        <label class="option"><input id="merge-xml" type="checkbox" checked> Update the NPC already in the XML pane (keeps token, spells, version and other fields Markdown cannot hold)</label>
         <div class="controls">
           <button class="primary" id="to-xml">Convert to Fantasy Grounds</button>
           <button id="copy-markdown">Copy Markdown</button>
@@ -157,18 +166,62 @@
     const xmlInput = $("xml-input");
     const markdownInput = $("markdown-input");
     const status = $("status");
-    const abilityNames = ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"];
-    const abilityLabels = ["STR", "DEX", "CON", "INT", "WIS", "CHA"];
-    const listTags = ["traits", "actions", "bonusactions", "reactions", "legendaryactions", "lairactions"];
+
+    /* ---------- Format definitions ---------- */
+
+    const ABILITIES = [
+      { tag: "strength", label: "STR", short: "Str" },
+      { tag: "dexterity", label: "DEX", short: "Dex" },
+      { tag: "constitution", label: "CON", short: "Con" },
+      { tag: "intelligence", label: "INT", short: "Int" },
+      { tag: "wisdom", label: "WIS", short: "Wis" },
+      { tag: "charisma", label: "CHA", short: "Cha" }
+    ];
+    const SECTIONS = [
+      { tag: "traits", title: "Traits" },
+      { tag: "actions", title: "Actions" },
+      { tag: "bonusactions", title: "Bonus Actions" },
+      { tag: "reactions", title: "Reactions" },
+      { tag: "legendaryactions", title: "Legendary Actions" },
+      { tag: "lairactions", title: "Lair Actions" }
+    ];
+    const SECTION_BY_TITLE = Object.fromEntries(SECTIONS.map((section) => [section.title.toLowerCase(), section.tag]));
+    const DETAIL_FIELDS = [
+      ["savingthrows", "Saving Throws"], ["skills", "Skills"],
+      ["damagevulnerabilities", "Damage Vulnerabilities"], ["damageresistances", "Damage Resistances"],
+      ["damageimmunities", "Damage Immunities"], ["conditionimmunities", "Condition Immunities"],
+      ["senses", "Senses"], ["languages", "Languages"]
+    ];
+    // Markdown labels (2014 and 2024 wording) mapped to a parser key.
+    const STAT_KEYS = {
+      "armor class": "ac", "ac": "ac", "hit points": "hp", "hp": "hp", "speed": "speed",
+      "initiative": "initiative", "saving throws": "savingthrows", "saves": "savingthrows",
+      "skills": "skills", "damage vulnerabilities": "damagevulnerabilities", "vulnerabilities": "damagevulnerabilities",
+      "damage resistances": "damageresistances", "resistances": "damageresistances",
+      "damage immunities": "damageimmunities", "condition immunities": "conditionimmunities",
+      "immunities": "immunities", "senses": "senses", "languages": "languages",
+      "challenge": "challenge", "cr": "challenge", "proficiency bonus": "profbonus", "pb": "profbonus"
+    };
+    const SIZE_PATTERN = "tiny|small|medium|large|huge|gargantuan";
+    const CONDITIONS = new Set(["blinded", "charmed", "deafened", "exhaustion", "frightened", "grappled",
+      "incapacitated", "invisible", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"]);
+    const XP_BY_CR = {
+      "0": 10, "1/8": 25, "1/4": 50, "1/2": 100, "1": 200, "2": 450, "3": 700, "4": 1100, "5": 1800,
+      "6": 2300, "7": 2900, "8": 3900, "9": 5000, "10": 5900, "11": 7200, "12": 8400, "13": 10000,
+      "14": 11500, "15": 13000, "16": 15000, "17": 18000, "18": 20000, "19": 22000, "20": 25000,
+      "21": 33000, "22": 41000, "23": 50000, "24": 62000, "25": 75000, "26": 90000, "27": 105000,
+      "28": 120000, "29": 135000, "30": 155000
+    };
+    const EMPTY_RECORD = '<root version="5.1" dataversion="20260124" release="11|CoreRPG:8"><npc /></root>';
+    // Labels that 5e stat blocks print in italics (2014 and 2024 wording).
+    const ITALIC_LABELS = /(^|[\s(])((?:Melee or Ranged|Melee|Ranged) (?:Weapon |Spell )?Attack(?: Roll)?:|(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) Saving Throw:|(?:First |Second )?Failure(?: or Success)?:|Success:|Hit(?: or Miss)?:|Miss:|Trigger:|Response:)(?=\s|$)/g;
+    const SMALL_WORDS = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "per", "the", "to", "with"]);
+
+    /* ---------- Small helpers ---------- */
 
     function report(message, isError) {
       status.textContent = message;
       status.className = isError ? "error" : "";
-    }
-
-    function textOf(parent, tag) {
-      const element = parent.getElementsByTagName(tag)[0];
-      return element ? element.textContent.trim() : "";
     }
 
     function directChild(parent, tag) {
@@ -180,62 +233,658 @@
       return element ? element.textContent.trim() : "";
     }
 
-    function escapeXml(value) {
-      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+    function escapeXmlText(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function xmlField(tag, value, type) {
-      return value === "" || value == null ? "" :
-        `\t\t<${tag} type="${type || "string"}">${escapeXml(value)}</${tag}>`;
-    }
-
-    function formatEntryName(name) {
-      return name.endsWith(".") ? name : name + ".";
-    }
-
-    function cleanMarkdown(value) {
-      return value.replace(/<\/?[^>]+>/g, "")
-        .replace(/\*\*/g, "").replace(/\*/g, "").replace(/__/g, "").replace(/_/g, "")
-        .replace(/`/g, "").trim();
+    function escapeXmlAttr(value) {
+      return escapeXmlText(value).replace(/"/g, "&quot;");
     }
 
     function escapeHtml(value) {
-      return value.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
         .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
+    function stripParens(value) {
+      return String(value || "").trim().replace(/^\(([\s\S]*)\)$/, "$1").trim();
+    }
+
+    function capitalize(value) {
+      return value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
+    }
+
+    function signed(number) {
+      return number >= 0 ? `+${number}` : String(number);
+    }
+
+    function toNumber(value) {
+      const text = String(value == null ? "" : value).replace(/[−–]/g, "-").replace(/\s+/g, "");
+      if (!text) return null;
+      const number = Number(text);
+      return Number.isFinite(number) ? number : null;
+    }
+
+    function abilityMod(score) {
+      return Math.floor((Number(score) - 10) / 2);
+    }
+
+    function normalizeCr(cr) {
+      return String(cr || "").trim().replace(/^½$/, "1/2").replace(/^⅛$/, "1/8").replace(/^¼$/, "1/4")
+        .replace(/^0\.125$/, "1/8").replace(/^0\.25$/, "1/4").replace(/^0\.5$/, "1/2");
+    }
+
+    function crValue(cr) {
+      const fraction = /^(\d+)\/(\d+)$/.exec(cr);
+      if (fraction) return Number(fraction[1]) / Number(fraction[2]);
+      return toNumber(cr);
+    }
+
+    function profBonusForCr(cr) {
+      const value = crValue(cr);
+      return value == null ? null : 2 + Math.floor(Math.max(0, Math.ceil(value) - 1) / 4);
+    }
+
+    function formatEntryName(name) {
+      return /[.!?:]$/.test(name) ? name : `${name}.`;
+    }
+
+    // Removes Markdown emphasis and HTML, keeping backslash-escaped characters.
+    function cleanMarkdown(value) {
+      const escaped = [];
+      let text = String(value).replace(/\\([\\`*_{}[\]()#+\-.!|>:~])/g, (match, char) => {
+        escaped.push(char);
+        return `\u0000${escaped.length - 1}\u0000`;
+      });
+      text = text.replace(/<\/?[a-z][^>]*>/gi, "").replace(/&nbsp;/g, " ")
+        .replace(/\*+/g, "").replace(/(^|\W)_+/g, "$1").replace(/_+(?=\W|$)/g, "")
+        .replace(/`/g, "").replace(/[ \t]+/g, " ");
+      return text.replace(/\u0000(\d+)\u0000/g, (match, index) => escaped[index]).trim();
+    }
+
+    // Keeps a free-text line from being read as Markdown block syntax.
+    function escapeLineStart(line) {
+      if (/^(?:[#>|:+]|[-*]\s|_{3,}|\}\})/.test(line)) return `\\${line}`;
+      return line.replace(/^(\d+)\.(\s)/, "$1\\.$2");
+    }
+
+    // Plain FG text -> Markdown with the italic labels used in 5e stat blocks.
+    function emphasize(text) {
+      return text.replace(/\*+/g, "").replace(ITALIC_LABELS, "$1*$2*");
+    }
+
+    function isTitleLike(name) {
+      const words = name.replace(/\([^)]*\)/g, "").trim().split(/\s+/);
+      return words.length <= 6 && words.every((word, index) =>
+        /^[A-Z0-9]/.test(word) || (index > 0 && SMALL_WORDS.has(word)));
+    }
+
+    /* ---------- Fantasy Grounds XML -> Homebrewery Markdown ---------- */
+
+    function parseXml(source) {
+      const doc = new DOMParser().parseFromString(source, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length) {
+        throw new Error("The XML could not be parsed. Check that the file is well-formed.");
+      }
+      return doc;
+    }
+
+    // Finds the first NPC record: a single-NPC export (<root><npc>) or a module db.xml (<npc><id-…>).
+    function findNpc(doc) {
+      const isRecord = (element) => directChild(element, "name") &&
+        (directChild(element, "abilities") || directChild(element, "hp") || directChild(element, "actions"));
+      for (const npc of Array.from(doc.getElementsByTagName("npc"))) {
+        if (isRecord(npc)) return npc;
+        const record = Array.from(npc.getElementsByTagName("*")).find(isRecord);
+        if (record) return record;
+      }
+      return null;
+    }
+
+    function readAbilities(npc) {
+      const container = directChild(npc, "abilities");
+      const result = {};
+      for (const ability of ABILITIES) {
+        const node = container ? directChild(container, ability.tag) : null;
+        const score = node ? toNumber(childValue(node, "score")) : null;
+        const givenBonus = node ? toNumber(childValue(node, "bonus")) : null;
+        result[ability.tag] = {
+          score,
+          bonus: givenBonus != null ? givenBonus : score != null ? abilityMod(score) : 0,
+          saveModifier: node ? toNumber(childValue(node, "savemodifier")) || 0 : 0
+        };
+      }
+      return result;
+    }
+
+    function inlineFormattedText(node) {
+      let text = "";
+      for (const child of Array.from(node.childNodes)) {
+        if (child.nodeType === 3 || child.nodeType === 4) { text += child.nodeValue.replace(/\s+/g, " "); continue; }
+        if (child.nodeType !== 1) continue;
+        const inner = inlineFormattedText(child);
+        const tag = child.tagName.toLowerCase();
+        if (!inner.trim()) text += inner;
+        else if (tag === "b" || tag === "strong") text += `**${inner.trim()}**`;
+        else if (tag === "i" || tag === "em") text += `*${inner.trim()}*`;
+        else text += inner;
+      }
+      return text;
+    }
+
+    // FG formattedtext (<p>, <h>, <list><li>, <table><tr><td>, <b>, <i>) -> Markdown.
+    function formattedTextToMarkdown(element) {
+      const blocks = [];
+      for (const child of Array.from(element.children)) {
+        const tag = child.tagName.toLowerCase();
+        if (tag === "h") blocks.push(`#### ${inlineFormattedText(child).trim()}`);
+        else if (tag === "list") {
+          blocks.push(Array.from(child.children).map((item) => `- ${inlineFormattedText(item).trim()}`).join("\n"));
+        } else if (tag === "table") {
+          const rows = Array.from(child.getElementsByTagName("tr")).map((row) =>
+            Array.from(row.children).map((cell) => inlineFormattedText(cell).trim().replace(/\|/g, "\\|")));
+          if (!rows.length) continue;
+          const width = Math.max(...rows.map((row) => row.length));
+          const line = (row) => `| ${Array.from({ length: width }, (_, index) => row[index] || "").join(" | ")} |`;
+          blocks.push([line(rows[0]), `|${Array(width).fill(":---").join("|")}|`, ...rows.slice(1).map(line)].join("\n"));
+        } else blocks.push(escapeLineStart(inlineFormattedText(child).trim()));
+      }
+      if (!element.children.length) blocks.push(...element.textContent.split(/\n+/).map((line) => escapeLineStart(line.trim())));
+      return blocks.filter((block) => block.trim()).join("\n\n");
+    }
+
+    function readDescription(element) {
+      if (!element) return "";
+      if (element.children.length) return cleanMarkdown(formattedTextToMarkdown(element).replace(/\n\n/g, "\n"));
+      return element.textContent.replace(/\r\n?/g, "\n").replace(/\\n/g, "\n")
+        .split("\n").map((line) => line.trim()).filter(Boolean).join("\n");
+    }
+
+    function readEntries(npc, tag) {
+      const container = directChild(npc, tag);
+      if (!container) return [];
+      return Array.from(container.children).map((entry) => ({
+        name: childValue(entry, "name"),
+        desc: readDescription(directChild(entry, "desc"))
+      })).filter((entry) => entry.name || entry.desc);
+    }
+
+    // One trait/action. Extra description lines become paragraphs, or
+    // "- ***Option.*** text" sub-items when they start with a short title.
+    function entryToMarkdown(entry) {
+      const paragraphs = entry.desc.split("\n").map((line) => line.trim()).filter(Boolean);
+      const blocks = [];
+      paragraphs.forEach((paragraph, index) => {
+        if (index === 0) {
+          blocks.push({ list: false, text: entry.name
+            ? `***${formatEntryName(entry.name)}*** ${emphasize(paragraph)}`
+            : escapeLineStart(emphasize(paragraph)) });
+          return;
+        }
+        const option = paragraph.match(/^([A-Z][^.:!?]{0,60}?)\.\s+(\S[\s\S]*)$/);
+        if (option && isTitleLike(option[1])) {
+          blocks.push({ list: true, text: `- ***${option[1]}.*** ${emphasize(option[2])}` });
+        } else {
+          blocks.push({ list: false, text: escapeLineStart(emphasize(paragraph)) });
+        }
+      });
+      if (!blocks.length) blocks.push({ list: false, text: `***${formatEntryName(entry.name)}***` });
+      const text = blocks.map((block, index) =>
+        (index === 0 ? "" : block.list && blocks[index - 1].list ? "\n" : "\n\n") + block.text).join("");
+      return { text, endsWithList: blocks[blocks.length - 1].list };
+    }
+
+    function xmlToMarkdown(source) {
+      const doc = parseXml(source);
+      const npc = findNpc(doc);
+      if (!npc) throw new Error("No NPC record was found in the XML.");
+      const warnings = [];
+      const value = (tag) => childValue(npc, tag);
+      const is2024 = value("version") === "2024";
+
+      const typeLine = [capitalize(value("size")), value("type")].filter(Boolean).join(" ");
+      const alignment = value("alignment");
+      const lines = ["{{monster,frame", `## ${value("name") || "Unnamed Creature"}`];
+      if (typeLine || alignment) lines.push(`*${typeLine}${typeLine && alignment ? ", " : ""}${alignment}*`);
+      lines.push("___");
+      const stat = (label, text) => { if (text) lines.push(`**${label}** :: ${text}`); };
+
+      const actext = stripParens(value("actext"));
+      stat("Armor Class", value("ac") && `${value("ac")}${actext ? ` (${actext})` : ""}`);
+      const hd = stripParens(value("hd"));
+      stat("Hit Points", value("hp") && `${value("hp")}${hd ? ` (${hd})` : ""}`);
+      stat("Speed", value("speed"));
+
+      const abilities = readAbilities(npc);
+      const initiative = directChild(npc, "initiative");
+      if (is2024 && initiative && abilities.dexterity.score != null) {
+        const total = abilities.dexterity.bonus + (toNumber(childValue(initiative, "misc")) || 0);
+        stat("Initiative", `${signed(total)} (${10 + total})`);
+      }
+      lines.push("___");
+
+      if (ABILITIES.some((ability) => abilities[ability.tag].score != null)) {
+        lines.push(`|${ABILITIES.map((ability) => `  ${ability.label}  `).join("|")}|`);
+        lines.push(`|${ABILITIES.map(() => ":-----:").join("|")}|`);
+        lines.push(`|${ABILITIES.map((ability) => {
+          const { score, bonus } = abilities[ability.tag];
+          return score == null ? "—" : `${score} (${signed(bonus)})`;
+        }).join("|")}|`);
+        lines.push("___");
+      }
+
+      for (const [tag, label] of DETAIL_FIELDS) {
+        let text = value(tag);
+        if (tag === "savingthrows" && !text) {
+          // 2024 records keep save proficiencies as a per-ability modifier instead of a text field.
+          text = ABILITIES.filter((ability) => abilities[ability.tag].saveModifier)
+            .map((ability) => `${ability.short} ${signed(abilities[ability.tag].bonus + abilities[ability.tag].saveModifier)}`)
+            .join(", ");
+        }
+        stat(label, text);
+      }
+
+      const cr = normalizeCr(value("cr"));
+      if (cr) {
+        let xp = toNumber(value("xp"));
+        if (!xp && XP_BY_CR[cr] != null) xp = XP_BY_CR[cr];
+        const givenProf = toNumber(value("profbonus"));
+        const prof = givenProf != null ? givenProf : profBonusForCr(cr);
+        stat("Challenge", `${cr}${xp ? ` (${xp.toLocaleString("en-US")} XP)` : ""}` +
+          (prof != null ? ` {{bonus **Proficiency Bonus** ${signed(prof)}}}` : ""));
+      }
+      lines.push("___");
+
+      for (const section of SECTIONS) {
+        const entries = readEntries(npc, section.tag);
+        if (!entries.length) continue;
+        if (section.tag !== "traits") lines.push(`### ${section.title}`);
+        const rendered = entries.map(entryToMarkdown);
+        lines.push(rendered.map((entry, index) => entry.text +
+          (index < rendered.length - 1 ? (entry.endsWithList ? "\n\n:" : "\n:") : "")).join("\n"));
+      }
+      lines.push("}}");
+
+      const text = directChild(npc, "text");
+      if (text && text.textContent.trim()) lines.push("", formattedTextToMarkdown(text));
+
+      for (const tag of ["spells", "innatespells"]) {
+        const container = directChild(npc, tag);
+        if (container && container.children.length) {
+          warnings.push(`<${tag}> entries are not part of a Homebrewery stat block and were left out.`);
+        }
+      }
+      return { text: lines.join("\n"), warnings };
+    }
+
+    /* ---------- Homebrewery Markdown -> data ---------- */
+
+    function parseMetadata(line, data) {
+      const text = cleanMarkdown(line);
+      let depth = 0, cut = -1;
+      for (let index = 0; index < text.length; index += 1) {
+        if (text[index] === "(") depth += 1;
+        else if (text[index] === ")") depth = Math.max(0, depth - 1);
+        else if (text[index] === "," && depth === 0) cut = index;
+      }
+      const creature = (cut < 0 ? text : text.slice(0, cut)).trim();
+      data.alignment = cut < 0 ? "" : text.slice(cut + 1).trim();
+      const match = creature.match(new RegExp(`^((?:${SIZE_PATTERN})(?:\\s+or\\s+(?:${SIZE_PATTERN}))?)\\s+(.+)$`, "i"));
+      if (match) { data.size = match[1]; data.type = match[2]; } else data.type = creature;
+    }
+
+    function setStat(data, key, rawValue, warnings) {
+      let raw = rawValue.replace(/\{\{\s*bonus\s+([^}]*)\}\}/gi, (match, inner) => {
+        const prof = inner.match(/Proficiency Bonus\W*([+\-−]?\s*\d+)/i);
+        if (prof) data.profbonus = String(toNumber(prof[1]));
+        return "";
+      });
+      const value = cleanMarkdown(raw.replace(/^\s*::?\s*/, ""));
+      switch (key) {
+        case "ac": {
+          const match = value.match(/^(\d+)\s*([\s\S]*)$/);
+          if (match) { data.ac = match[1]; data.actext = stripParens(match[2]); }
+          else warnings.push(`Armor Class "${value}" has no leading number; it was not converted.`);
+          break;
+        }
+        case "hp": {
+          const match = value.match(/^(\d+)\s*([\s\S]*)$/);
+          if (match) { data.hp = match[1]; data.hd = stripParens(match[2]); }
+          else warnings.push(`Hit Points "${value}" has no leading number; it was not converted.`);
+          break;
+        }
+        case "initiative": {
+          const match = value.match(/^([+\-−]?\s*\d+)/);
+          if (match) data.initiative = toNumber(match[1]);
+          break;
+        }
+        case "challenge": {
+          const cr = value.match(/^(\d+\/\d+|[\d.]+|[½¼⅛])/);
+          if (cr) data.cr = normalizeCr(cr[1]);
+          const xp = value.match(/([\d,.]+)\s*XP/i) || value.match(/XP\s*([\d,.]+)/i);
+          if (xp) data.xp = xp[1].replace(/[,.]/g, "");
+          const prof = value.match(/PB\s*([+\-−]?\s*\d+)/i);
+          if (prof) data.profbonus = String(toNumber(prof[1]));
+          break;
+        }
+        case "profbonus": data.profbonus = String(toNumber(value.replace(/^\+/, "")) ?? ""); break;
+        case "immunities": {
+          // 2024 wording: "Immunities Poison; Charmed, Poisoned" (damage types, then conditions).
+          const cut = value.lastIndexOf(";");
+          const tail = cut < 0 ? value : value.slice(cut + 1);
+          const tailIsConditions = tail.split(",").every((part) => CONDITIONS.has(part.trim().toLowerCase()));
+          if (tailIsConditions) {
+            data.stats.conditionimmunities = tail.trim();
+            if (cut >= 0) data.stats.damageimmunities = value.slice(0, cut).trim();
+          } else data.stats.damageimmunities = value;
+          break;
+        }
+        case "speed": data.speed = value; break;
+        default: data.stats[key] = value;
+      }
+    }
+
+    function parseStatblock(source) {
+      const all = source.replace(/\r\n?/g, "\n").split("\n").map((line) => line.replace(/^\s*>\s?/, ""));
+      const start = all.findIndex((line) => /^\s*\{\{\s*monster\b/i.test(line));
+      let end = -1;
+      if (start >= 0) end = all.findIndex((line, index) => index > start && line.trim() === "}}");
+      const lines = start >= 0 ? all.slice(start + 1, end >= 0 ? end : all.length) : all;
+      const warnings = [];
+      const data = {
+        name: "", size: "", type: "", alignment: "", ac: "", actext: "", hp: "", hd: "", speed: "",
+        initiative: null, scores: {}, stats: {}, cr: "", xp: "", profbonus: "",
+        entries: Object.fromEntries(SECTIONS.map((section) => [section.tag, []])),
+        text: start >= 0 && end >= 0 ? all.slice(end + 1).join("\n").trim() : ""
+      };
+
+      let currentTag = "traits";
+      let current = null;
+      let expectMetadata = false;
+      const append = (text) => { if (text) current.desc += (current.desc ? "\n" : "") + text; };
+      const flush = () => {
+        if (current && (current.name || current.desc.trim())) {
+          current.desc = current.desc.trim();
+          data.entries[currentTag].push(current);
+        }
+        current = null;
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line === ":" || /^(?:_{3,}|-{3,}|\*{3,})$/.test(line) || /^\\(?:column|page)\b/.test(line)) continue;
+        if (/^\{\{[\w,:#%\-. ]*$/.test(line) || line === "}}") continue;
+
+        const heading = line.match(/^#{1,6}\s+(.+?)\s*#*$/);
+        if (heading) {
+          const title = cleanMarkdown(heading[1]);
+          const tag = SECTION_BY_TITLE[title.toLowerCase()];
+          if (tag) { flush(); currentTag = tag; expectMetadata = false; continue; }
+          if (!data.name) { data.name = title; expectMetadata = true; continue; }
+        }
+        if (expectMetadata) {
+          expectMetadata = false;
+          if (/^(?:\*[^*].*\*|_[^_].*_)$/.test(line)) { parseMetadata(line, data); continue; }
+        }
+
+        if (/^\|.*\|$/.test(line)) {
+          const cells = line.replace(/^\||\|$/g, "").split("|").map((cell) => cleanMarkdown(cell));
+          const scores = cells.map((cell) => cell.match(/^(\d+)\s*\(\s*[+\-−–]?\s*\d+\s*\)$/));
+          if (cells.length === 6 && scores.every(Boolean)) {
+            ABILITIES.forEach((ability, index) => { data.scores[ability.tag] = scores[index][1]; });
+          }
+          continue;
+        }
+
+        const statMatch = line.match(/^(?:[-*+]\s+)?\*\*([^*]+?)\*\*\s*(.*)$/);
+        if (statMatch && !current && currentTag === "traits") {
+          const label = cleanMarkdown(statMatch[1]).replace(/[.:]$/, "").toLowerCase();
+          if (STAT_KEYS[label]) { setStat(data, STAT_KEYS[label], statMatch[2], warnings); continue; }
+          if (/^\s*::/.test(statMatch[2])) { warnings.push(`Skipped "${cleanMarkdown(statMatch[1])}": Fantasy Grounds has no matching NPC field.`); continue; }
+        }
+
+        // ***Name.*** text  |  ***Name.** * text (older generators)  |  **Name.** text
+        const body = line.replace(/^[-*+]\s+(?=\*\*)/, "");
+        const isBullet = body !== line;
+        const entry = body.match(/^(\*{2,3})([^*]+?)\*{2,3}(\.?)(?:\s*\*(?=\s))?\s*([\s\S]*)$/);
+        if (entry) {
+          const rawName = cleanMarkdown(entry[2]);
+          if (rawName.endsWith(".") || entry[3] === ".") {
+            const name = rawName.replace(/\.$/, "").trim();
+            const desc = cleanMarkdown(entry[4]);
+            if (isBullet && current) { append(`${name}. ${desc}`); continue; }
+            flush();
+            current = { name, desc };
+            continue;
+          }
+        }
+
+        if (!current) current = { name: "", desc: "" };
+        append(cleanMarkdown(line.replace(/^[-*+]\s+/, "")));
+      }
+      flush();
+      return { data, warnings };
+    }
+
+    /* ---------- data -> Fantasy Grounds XML ---------- */
+
+    function insertSorted(parent, element) {
+      // FG writes child nodes in alphabetical order.
+      const next = Array.from(parent.children).find((child) => child.tagName > element.tagName);
+      parent.insertBefore(element, next || null);
+      return element;
+    }
+
+    function ensureChild(parent, tag) {
+      return directChild(parent, tag) || insertSorted(parent, parent.ownerDocument.createElement(tag));
+    }
+
+    function setField(parent, tag, value, type, keepEmpty) {
+      const existing = directChild(parent, tag);
+      if ((value === "" || value == null) && !keepEmpty) {
+        if (existing) parent.removeChild(existing);
+        return;
+      }
+      const element = existing || insertSorted(parent, parent.ownerDocument.createElement(tag));
+      element.setAttribute("type", type || "string");
+      element.textContent = value == null ? "" : String(value);
+    }
+
+    function writeList(npc, tag, entries) {
+      const doc = npc.ownerDocument;
+      const container = ensureChild(npc, tag);
+      const previous = new Map();
+      for (const node of Array.from(container.children)) {
+        const key = childValue(node, "name").toLowerCase();
+        if (!previous.has(key)) previous.set(key, node);
+      }
+      while (container.firstChild) container.removeChild(container.firstChild);
+      entries.forEach((entry, index) => {
+        const node = doc.createElement(`id-${String(index + 1).padStart(5, "0")}`);
+        const old = previous.get(entry.name.toLowerCase());
+        if (old) {
+          // Keep any extra fields FG stored on a matching entry.
+          previous.delete(entry.name.toLowerCase());
+          Array.from(old.children).forEach((child) => node.appendChild(child));
+        }
+        setField(node, "desc", entry.desc.replace(/\n/g, "\\n"), "string", true);
+        setField(node, "name", entry.name, "string", true);
+        container.appendChild(node);
+      });
+    }
+
+    function inlineMarkdownToFormattedText(text) {
+      return escapeXmlText(cleanMarkdown(text.replace(/\*\*\*(.+?)\*\*\*/g, "\u0001$1\u0002")
+        .replace(/\*\*(.+?)\*\*/g, "\u0003$1\u0004").replace(/\*(.+?)\*/g, "\u0005$1\u0006")))
+        .replace(/\u0001/g, "<b><i>").replace(/\u0002/g, "</i></b>")
+        .replace(/\u0003/g, "<b>").replace(/\u0004/g, "</b>")
+        .replace(/\u0005/g, "<i>").replace(/\u0006/g, "</i>");
+    }
+
+    // Markdown below the stat block -> FG formattedtext (<p>, <h>, <list>, <table>).
+    function markdownToFormattedText(markdown) {
+      const out = [];
+      let paragraph = [];
+      let list = [];
+      let table = [];
+      const flushAll = () => {
+        if (paragraph.length) out.push(`<p>${inlineMarkdownToFormattedText(paragraph.join(" "))}</p>`);
+        if (list.length) out.push(`<list>${list.map((item) => `<li>${inlineMarkdownToFormattedText(item)}</li>`).join("")}</list>`);
+        if (table.length) out.push(`<table>${table.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdownToFormattedText(cell)}</td>`).join("")}</tr>`).join("")}</table>`);
+        paragraph = []; list = []; table = [];
+      };
+      for (const raw of markdown.split("\n")) {
+        const line = raw.trim();
+        if (!line || line === ":" || /^(?:_{3,}|-{3,})$/.test(line)) { flushAll(); continue; }
+        const heading = line.match(/^#{1,6}\s+(.+)$/);
+        if (heading) { flushAll(); out.push(`<h>${inlineMarkdownToFormattedText(heading[1])}</h>`); continue; }
+        const item = line.match(/^[-*+]\s+(.+)$/);
+        if (item) { if (paragraph.length || table.length) flushAll(); list.push(item[1]); continue; }
+        if (/^\|.*\|$/.test(line)) {
+          if (paragraph.length || list.length) flushAll();
+          const cells = line.replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((cell) => cell.trim());
+          if (!cells.every((cell) => /^:?-{3,}:?$/.test(cell))) table.push(cells);
+          continue;
+        }
+        if (list.length || table.length) flushAll();
+        paragraph.push(line);
+      }
+      flushAll();
+      return out.join("");
+    }
+
+    function serializeNode(node, depth) {
+      const indent = "\t".repeat(depth);
+      const tag = node.tagName;
+      const attrs = Array.from(node.attributes).map((attr) => ` ${attr.name}="${escapeXmlAttr(attr.value)}"`).join("");
+      const elements = Array.from(node.children);
+      if (!elements.length) {
+        const text = node.textContent;
+        return text.trim() === "" && !(node.getAttribute("type") === "string" && text)
+          ? `${indent}<${tag}${attrs} />`
+          : `${indent}<${tag}${attrs}>${escapeXmlText(text)}</${tag}>`;
+      }
+      if (node.getAttribute("type") === "formattedtext") {
+        // Keep each block (<p>, <h>, <list>, <table>) on one line so no whitespace leaks into the text.
+        const serializer = new XMLSerializer();
+        return `${indent}<${tag}${attrs}>\n${elements.map((child) => `${indent}\t${serializer.serializeToString(child)}`).join("\n")}\n${indent}</${tag}>`;
+      }
+      const mixed = Array.from(node.childNodes).some((child) => (child.nodeType === 3 || child.nodeType === 4) && child.nodeValue.trim());
+      if (mixed) {
+        const serializer = new XMLSerializer();
+        return `${indent}<${tag}${attrs}>${Array.from(node.childNodes).map((child) => serializer.serializeToString(child)).join("")}</${tag}>`;
+      }
+      return `${indent}<${tag}${attrs}>\n${elements.map((child) => serializeNode(child, depth + 1)).join("\n")}\n${indent}</${tag}>`;
+    }
+
+    function parseSaves(text) {
+      const saves = {};
+      for (const match of String(text || "").matchAll(/\b(Str|Dex|Con|Int|Wis|Cha)[a-z]*\s*([+\-−]\s*\d+)/gi)) {
+        const ability = ABILITIES.find((item) => item.short.toLowerCase() === match[1].toLowerCase());
+        saves[ability.tag] = toNumber(match[2]);
+      }
+      return saves;
+    }
+
+    function markdownToXml(source) {
+      const { data, warnings } = parseStatblock(source);
+      if (!data.name) throw new Error("Could not find a Markdown heading (## Name) for the creature name.");
+
+      let doc = null, npc = null;
+      if ($("merge-xml").checked && xmlInput.value.trim()) {
+        try {
+          const existing = parseXml(xmlInput.value);
+          const record = findNpc(existing);
+          if (record && record.parentNode === existing.documentElement) { doc = existing; npc = record; }
+        } catch (error) { /* fall back to a new record */ }
+        if (doc) warnings.unshift(`Updated the NPC from the XML pane; fields Markdown cannot hold were kept.`);
+        else warnings.unshift("The XML pane holds no single-NPC export, so a new record was created.");
+      }
+      if (!doc) {
+        doc = new DOMParser().parseFromString(EMPTY_RECORD, "application/xml");
+        npc = doc.getElementsByTagName("npc")[0];
+      }
+      const is2024 = childValue(npc, "version") === "2024";
+
+      setField(npc, "name", data.name);
+      setField(npc, "size", data.size);
+      setField(npc, "type", data.type);
+      setField(npc, "alignment", data.alignment);
+      setField(npc, "ac", data.ac, "number");
+      setField(npc, "actext", data.actext && `(${data.actext})`);
+      setField(npc, "hp", data.hp, "number");
+      setField(npc, "hd", data.hd && `(${data.hd})`);
+      setField(npc, "speed", data.speed);
+      for (const [tag] of DETAIL_FIELDS) setField(npc, tag, data.stats[tag]);
+      setField(npc, "cr", data.cr);
+      const xp = data.xp || (XP_BY_CR[data.cr] != null ? XP_BY_CR[data.cr] : "");
+      setField(npc, "xp", xp, "number");
+
+      if (Object.keys(data.scores).length) {
+        const abilities = ensureChild(npc, "abilities");
+        const saves = parseSaves(data.stats.savingthrows);
+        const useSaveModifier = is2024 || abilities.getElementsByTagName("savemodifier").length > 0;
+        for (const ability of ABILITIES) {
+          const score = data.scores[ability.tag];
+          if (!score) continue;
+          const node = ensureChild(abilities, ability.tag);
+          const mod = abilityMod(score);
+          setField(node, "bonus", mod, "number");
+          setField(node, "score", score, "number");
+          if (useSaveModifier) setField(node, "savemodifier", saves[ability.tag] != null ? saves[ability.tag] - mod : 0, "number");
+        }
+      } else warnings.push("No ability score table (| 15 (+2) | … |) was found.");
+
+      if (data.initiative != null && data.scores.dexterity) {
+        const initiative = ensureChild(npc, "initiative");
+        setField(initiative, "misc", data.initiative - abilityMod(data.scores.dexterity), "number");
+      }
+
+      for (const section of SECTIONS) writeList(npc, section.tag, data.entries[section.tag]);
+
+      if (data.text) {
+        const parsed = new DOMParser().parseFromString(`<text type="formattedtext">${markdownToFormattedText(data.text)}</text>`, "application/xml");
+        if (!parsed.getElementsByTagName("parsererror").length) {
+          const old = directChild(npc, "text");
+          if (old) npc.removeChild(old);
+          insertSorted(npc, doc.importNode(parsed.documentElement, true));
+        } else warnings.push("The text below the stat block could not be converted to formatted text.");
+      }
+
+      return { text: `<?xml version="1.0" encoding="utf-8"?>\n${serializeNode(doc.documentElement, 0)}`, warnings };
+    }
+
+    /* ---------- Preview (Homebrewery-like rendering) ---------- */
+
     function renderInline(value) {
       let html = escapeHtml(value);
-      html = html.replace(/\*{3}(.+?)\.\*{2}\s*\*\s*/g, "<strong><em>$1.</em></strong> ");
+      html = html.replace(/\\([\\`*_{}[\]()#+\-.!|>:~])/g, (match, char) => `&#${char.charCodeAt(0)};`);
+      html = html.replace(/\{\{\s*bonus\s+(.+?)\}\}/g, '<span class="bonus">$1</span>');
+      html = html.replace(/\*{3}(.+?)\*{2}\s*\*(?=\s|$)/g, "<strong><em>$1</em></strong>");
+      html = html.replace(/\*{3}(.+?)\*{3}/g, "<strong><em>$1</em></strong>");
       html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
       html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
       html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
       return html;
     }
 
-    function renderMarkdown(source) {
-      const lines = source.replace(/\r\n/g, "\n").split("\n").filter((line) => {
-        const trimmed = line.trim();
-        return !trimmed.startsWith("{{monster") && trimmed !== "}}";
-      });
+    function renderBlocks(lines) {
       const html = [];
       let paragraph = [];
       const flushParagraph = () => {
-        if (paragraph.length) {
-          html.push(`<p>${paragraph.map(renderInline).join(" ")}</p>`);
-          paragraph = [];
-        }
+        if (paragraph.length) { html.push(`<p>${paragraph.map(renderInline).join(" ")}</p>`); paragraph = []; }
       };
       const isTableLine = (line) => /^\s*\|.*\|\s*$/.test(line);
       const cellsOf = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
       const isTableDivider = (line) => isTableLine(line) && cellsOf(line).every((cell) => /^:?-{3,}:?$/.test(cell));
+      const isDefinition = (line) => /^\*\*[^*]+\*\*\s*::/.test(line.trim());
 
       for (let index = 0; index < lines.length; index += 1) {
         const line = lines[index];
         const trimmed = line.trim();
         if (!trimmed) { flushParagraph(); continue; }
-
+        if (trimmed === ":") { flushParagraph(); html.push('<div class="spacer"></div>'); continue; }
+        if (/^\\(?:column|page)\b/.test(trimmed)) { flushParagraph(); continue; }
         const heading = trimmed.match(/^(#{1,6})\s+(.+)$/);
         if (heading) {
           flushParagraph();
@@ -243,35 +892,27 @@
           html.push(`<h${level}>${renderInline(heading[2])}</h${level}>`);
           continue;
         }
-        if (/^(?:_{3,}|\*{3,}|-{3,})$/.test(trimmed)) {
-          flushParagraph();
-          html.push("<hr>");
-          continue;
-        }
+        if (/^(?:_{3,}|\*{3,}|-{3,})$/.test(trimmed)) { flushParagraph(); html.push("<hr>"); continue; }
         if (isTableLine(line) && index + 1 < lines.length && isTableDivider(lines[index + 1])) {
           flushParagraph();
           const headers = cellsOf(line);
           index += 2;
           const rows = [];
-          while (index < lines.length && isTableLine(lines[index])) {
-            rows.push(cellsOf(lines[index]));
-            index += 1;
-          }
+          while (index < lines.length && isTableLine(lines[index])) { rows.push(cellsOf(lines[index])); index += 1; }
           index -= 1;
           html.push(`<table><thead><tr>${headers.map((cell) => `<th>${renderInline(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) =>
-            `<tr>${headers.map((_, cellIndex) => `<td>${renderInline(row[cellIndex] || "")}</td>`).join("")}</tr>`
-          ).join("")}</tbody></table>`);
+            `<tr>${headers.map((_, cellIndex) => `<td>${renderInline(row[cellIndex] || "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
           continue;
         }
-        if (/^\*\*[^*]+\*\*\s*::/.test(trimmed)) {
+        if (isDefinition(line)) {
           flushParagraph();
-          const basicLines = [];
-          while (index < lines.length && /^\s*\*\*[^*]+\*\*\s*::/.test(lines[index].trim())) {
-            basicLines.push(`<p>${renderInline(lines[index].trim())}</p>`);
+          const items = [];
+          while (index < lines.length && isDefinition(lines[index])) {
+            items.push(`<p>${renderInline(lines[index].trim().replace(/\s*::\s*/, " "))}</p>`);
             index += 1;
           }
           index -= 1;
-          html.push(`<div class="basic-information">${basicLines.join("")}</div>`);
+          html.push(`<div class="basic-information">${items.join("")}</div>`);
           continue;
         }
         const listItem = trimmed.match(/^[-*+]\s+(.+)$/);
@@ -295,7 +936,17 @@
         paragraph.push(trimmed);
       }
       flushParagraph();
-      return `<div class="monster-preview">${html.join("\n")}</div>`;
+      return html.join("\n");
+    }
+
+    function renderMarkdown(source) {
+      const all = source.replace(/\r\n?/g, "\n").split("\n").map((line) => line.replace(/^\s*>\s?/, ""));
+      const start = all.findIndex((line) => /^\s*\{\{\s*monster\b/i.test(line));
+      const end = start >= 0 ? all.findIndex((line, index) => index > start && line.trim() === "}}") : -1;
+      const block = start >= 0 ? all.slice(start + 1, end >= 0 ? end : all.length) : all;
+      const after = start >= 0 && end >= 0 ? all.slice(end + 1) : [];
+      const afterHtml = after.some((line) => line.trim()) ? `<div class="after-text">${renderBlocks(after)}</div>` : "";
+      return `<div class="monster-preview">${renderBlocks(block)}</div>${afterHtml}`;
     }
 
     function updatePreview() {
@@ -305,236 +956,7 @@
         : '<p class="empty-preview">Paste or convert a stat block to see its preview.</p>';
     }
 
-    function xmlToMarkdown(source) {
-      const doc = new DOMParser().parseFromString(source, "application/xml");
-      if (doc.querySelector("parsererror")) throw new Error("The XML could not be parsed. Check that the file is well-formed.");
-      const npc = doc.getElementsByTagName("npc")[0];
-      if (!npc) throw new Error("No <npc> record was found in the XML.");
-
-      const name = childValue(npc, "name") || "Unnamed Creature";
-      const size = childValue(npc, "size");
-      const type = childValue(npc, "type");
-      const alignment = childValue(npc, "alignment");
-      const lines = [
-        "{{monster,frame,background-color:#DCDCDC",
-        `### ${name}`,
-        `*${[size, type].filter(Boolean).join(" ")}${alignment ? `, ${alignment}` : ""}*`,
-        "___"
-      ];
-
-      const ac = childValue(npc, "ac");
-      let actext = childValue(npc, "actext");
-      actext = actext.replace(/^\((.*)\)$/, "$1");
-      if (ac) lines.push(`- **Armor Class** ${ac}${actext ? ` (${actext})` : ""}`);
-      const hp = childValue(npc, "hp");
-      if (hp) lines.push(`- **Hit Points** ${hp}${childValue(npc, "hd") ? ` ${childValue(npc, "hd")}` : ""}`);
-      const speed = childValue(npc, "speed");
-      if (speed) lines.push(`- **Speed** ${speed}`);
-      lines.push("___");
-
-      const abilities = directChild(npc, "abilities");
-      if (abilities) {
-        const scores = abilityNames.map((name) => {
-          const ability = directChild(abilities, name);
-          return ability ? childValue(ability, "score") : "";
-        });
-        if (scores.some(Boolean)) {
-          lines.push(`|${abilityLabels.join("|")}|`);
-          lines.push(`|${abilityLabels.map(() => ":------:").join("|")}|`);
-          lines.push(`|${abilityNames.map((name, index) => {
-            const score = scores[index];
-            const ability = directChild(abilities, name);
-            let bonus = ability ? childValue(ability, "bonus") : "";
-            if (!bonus && score) bonus = String(Math.floor((Number(score) - 10) / 2));
-            const numericBonus = Number(bonus);
-            const signed = numericBonus >= 0 ? `+${numericBonus}` : String(numericBonus);
-            return score ? `${score} (${signed})` : "";
-          }).join("|")}|`);
-          lines.push("___");
-        }
-      }
-
-      const fields = [
-        ["savingthrows", "Saving Throws"], ["skills", "Skills"],
-        ["damagevulnerabilities", "Damage Vulnerabilities"], ["damageresistances", "Damage Resistances"],
-        ["damageimmunities", "Damage Immunities"], ["conditionimmunities", "Condition Immunities"],
-        ["senses", "Senses"], ["languages", "Languages"]
-      ];
-      for (const [tag, label] of fields) {
-        const value = childValue(npc, tag);
-        if (value) lines.push(`- **${label}** ${value}`);
-      }
-      const cr = childValue(npc, "cr");
-      if (cr) {
-        const xp = childValue(npc, "xp");
-        lines.push(`- **Challenge** ${cr}${xp ? ` (${xp} XP)` : ""}`);
-      }
-      const prof = childValue(npc, "profbonus");
-      if (prof) lines.push(`- **Proficiency Bonus** ${prof.startsWith("+") ? prof : `+${prof}`}`);
-      else if (cr) {
-        const crNumber = Number(cr);
-        if (Number.isFinite(crNumber)) {
-          const bonus = 2 + Math.floor(Math.max(0, crNumber - 1) / 4);
-          lines.push(`- **Proficiency Bonus** +${bonus}`);
-        }
-      }
-
-      const sectionTitles = {
-        traits: "Traits", actions: "Actions", bonusactions: "Bonus Actions",
-        reactions: "Reactions", legendaryactions: "Legendary Actions", lairactions: "Lair Actions"
-      };
-      for (const tag of listTags) {
-        const container = directChild(npc, tag);
-        const entries = container ? Array.from(container.children) : [];
-        if (!entries.length) continue;
-        if (tag !== "traits") lines.push("", `#### **${sectionTitles[tag]}**`);
-        else lines.push("");
-        for (const entry of entries) {
-          const entryName = childValue(entry, "name");
-          const description = childValue(entry, "desc").replace(/\\n/g, "\n").replace(/\r\n/g, "\n").trim();
-          if (entryName || description) {
-            lines.push("", `***${formatEntryName(entryName)}** * ${description}`);
-          }
-        }
-      }
-      lines.push("}}");
-      return lines.join("\n");
-    }
-
-    function parseStatblock(source) {
-      const text = source.replace(/\r\n/g, "\n").trim();
-      const lines = text.split("\n");
-      const titleLine = lines.find((line) => /^\s*#{1,6}\s+/.test(line));
-      if (!titleLine) throw new Error("Could not find a Markdown heading for the creature name.");
-      const name = titleLine.replace(/^\s*#{1,6}\s+/, "").trim();
-      const metadataLine = lines.find((line) => /^\s*\*[^*].*\*\s*$/.test(line));
-      let size = "", type = "", alignment = "";
-      if (metadataLine) {
-        const metadata = cleanMarkdown(metadataLine);
-        const comma = metadata.indexOf(",");
-        const creatureType = (comma === -1 ? metadata : metadata.slice(0, comma)).trim();
-        alignment = comma === -1 ? "" : metadata.slice(comma + 1).trim();
-        const match = creatureType.match(/^(Tiny|Small|Medium|Large|Huge|Gargantuan)\s+(.+)$/i);
-        if (match) { size = match[1]; type = match[2]; }
-        else type = creatureType;
-      }
-
-      const plain = lines.map(cleanMarkdown).join("\n");
-      const getLineValue = (label) => {
-        const match = plain.match(new RegExp(`^\\s*-?\\s*${label}\\s+(.+)$`, "im"));
-        return match ? match[1].trim() : "";
-      };
-      const armor = getLineValue("Armor Class");
-      const hpLine = getLineValue("Hit Points");
-      const speed = getLineValue("Speed");
-      const acMatch = armor.match(/^(\d+)\s*(.*)$/);
-      const hpMatch = hpLine.match(/^(\d+)\s*(.*)$/);
-      const ac = acMatch ? acMatch[1] : "";
-      let actext = acMatch ? acMatch[2].trim() : "";
-      actext = actext.replace(/^\((.*)\)$/, "$1");
-      const hp = hpMatch ? hpMatch[1] : "";
-      let hd = hpMatch ? hpMatch[2].trim() : "";
-      if (hd && !/^\(.*\)$/.test(hd)) hd = `(${hd})`;
-
-      let scores = {};
-      for (const line of lines) {
-        const cells = line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
-        if (cells.length === 6 && cells.every((cell) => /^\d+\s*\([+-]\d+\)$/.test(cell))) {
-          scores = Object.fromEntries(abilityNames.map((ability, index) => [ability, cells[index].match(/^(\d+)/)[1]]));
-          break;
-        }
-      }
-
-      const statLabels = {
-        "Saving Throws": "savingthrows", "Skills": "skills",
-        "Damage Vulnerabilities": "damagevulnerabilities", "Damage Resistances": "damageresistances",
-        "Damage Immunities": "damageimmunities", "Condition Immunities": "conditionimmunities",
-        "Senses": "senses", "Languages": "languages"
-      };
-      const stats = {};
-      for (const [label, tag] of Object.entries(statLabels)) stats[tag] = getLineValue(label);
-      const challenge = getLineValue("Challenge");
-      const challengeMatch = challenge.match(/^(\S+)(?:\s*\(([\d,]+)\s*XP\))?/i);
-      const cr = challengeMatch ? challengeMatch[1] : "";
-      const xp = challengeMatch && challengeMatch[2] ? challengeMatch[2].replace(/,/g, "") : "";
-      let profbonus = getLineValue("Proficiency Bonus").replace(/^\+/, "");
-
-      const entries = Object.fromEntries(listTags.map((tag) => [tag, []]));
-      let currentTag = "traits";
-      let current = null;
-      const flush = () => {
-        if (current && (current.name || current.desc.trim())) {
-          current.desc = current.desc.trim();
-          entries[currentTag].push(current);
-        }
-        current = null;
-      };
-      const sectionPattern = /^\s*#{1,6}\s*\*{0,2}\s*(Traits|Actions|Bonus Actions|Reactions|Legendary Actions|Lair Actions)\s*\*{0,2}\s*$/i;
-      const tagByTitle = {
-        traits: "traits", actions: "actions", "bonus actions": "bonusactions",
-        reactions: "reactions", "legendary actions": "legendaryactions", "lair actions": "lairactions"
-      };
-      const entryPattern = /^\s*(?:-\s*)?\*{2,3}(.+?)\.\*{2,3}\s*\*?\s*(.*)$/;
-      for (const line of lines) {
-        if (line.trim() === "}}") continue;
-        const section = line.match(sectionPattern);
-        if (section) { flush(); currentTag = tagByTitle[section[1].toLowerCase()]; continue; }
-        const entryMatch = line.match(entryPattern);
-        if (entryMatch) {
-          if (current && line.trim().startsWith("-")) {
-            current.desc += (current.desc ? "\n" : "") + cleanMarkdown(`${entryMatch[1]}. ${entryMatch[2]}`);
-            continue;
-          }
-          flush();
-          current = { name: cleanMarkdown(entryMatch[1]), desc: cleanMarkdown(entryMatch[2]) };
-          continue;
-        }
-        if (!current) continue;
-        const continuation = line.trim().replace(/^-\s*/, "");
-        if (continuation) current.desc += (current.desc ? "\n" : "") + cleanMarkdown(continuation);
-      }
-      flush();
-      return { name, size, type, alignment, ac, actext, hp, hd, speed, scores, stats, cr, xp, profbonus, entries };
-    }
-
-    function markdownToXml(source) {
-      const data = parseStatblock(source);
-      if (!data.name) throw new Error("Creature name is empty.");
-      const abilityXml = abilityNames.map((name) => {
-        const score = data.scores[name];
-        if (!score) return "";
-        const bonus = Math.floor((Number(score) - 10) / 2);
-        return `\t\t\t<${name}>\n\t\t\t\t<bonus type="number">${bonus}</bonus>\n\t\t\t\t<score type="number">${score}</score>\n\t\t\t</${name}>`;
-      }).filter(Boolean).join("\n");
-      const abilities = abilityXml ? `\t\t<abilities>\n${abilityXml}\n\t\t</abilities>` : "";
-      const renderList = (tag) => {
-        const items = data.entries[tag];
-        if (!items.length) return `\t\t<${tag} />`;
-        const itemXml = items.map((item, index) =>
-          `\t\t\t<id-${String(index + 1).padStart(5, "0")}>\n` +
-          `\t\t\t\t<desc type="string">${escapeXml(item.desc.replace(/\n/g, "\\n"))}</desc>\n` +
-          `\t\t\t\t<name type="string">${escapeXml(item.name)}</name>\n` +
-          `\t\t\t</id-${String(index + 1).padStart(5, "0")}>`
-        ).join("\n");
-        return `\t\t<${tag}>\n${itemXml}\n\t\t</${tag}>`;
-      };
-      const fields = [
-        xmlField("ac", data.ac, "number"), xmlField("actext", data.actext),
-        xmlField("alignment", data.alignment), xmlField("cr", data.cr),
-        xmlField("damagevulnerabilities", data.stats.damagevulnerabilities),
-        xmlField("damageresistances", data.stats.damageresistances),
-        xmlField("damageimmunities", data.stats.damageimmunities),
-        xmlField("conditionimmunities", data.stats.conditionimmunities),
-        xmlField("hd", data.hd), xmlField("hp", data.hp, "number"),
-        xmlField("languages", data.stats.languages), xmlField("name", data.name),
-        xmlField("savingthrows", data.stats.savingthrows), xmlField("senses", data.stats.senses),
-        xmlField("size", data.size), xmlField("skills", data.stats.skills),
-        xmlField("speed", data.speed), xmlField("type", data.type),
-        xmlField("xp", data.xp, "number")
-      ].filter(Boolean);
-      const listXml = listTags.map(renderList);
-      return `<?xml version="1.0" encoding="utf-8"?>\n<root version="5.1" dataversion="20260124" release="10|CoreRPG:8">\n\t<npc>\n${abilities}\n${fields.join("\n")}\n${listXml.join("\n")}\n\t</npc>\n</root>`;
-    }
+    /* ---------- UI wiring ---------- */
 
     function loadFile(input, target, label) {
       input.addEventListener("change", () => {
@@ -554,9 +976,11 @@
     function setConversion(buttonId, convert, source, target, outputName) {
       $(buttonId).addEventListener("click", () => {
         try {
-          target.value = convert(source.value);
+          const result = convert(source.value);
+          target.value = result.text;
           target.dispatchEvent(new Event("input"));
-          report(`${outputName} conversion complete. Review fields not represented in the source format.`, false);
+          const notes = result.warnings.length ? ` Notes: ${result.warnings.join(" ")}` : "";
+          report(`${outputName} conversion complete.${notes}`, false);
         } catch (error) {
           report(error.message || "Conversion failed.", true);
         }
@@ -575,9 +999,16 @@
       });
     }
 
-    function downloadFrom(buttonId, field, filename, mimeType) {
+    function fileNameFor(extension) {
+      const match = markdownInput.value.match(/^\s*#{1,6}\s+(.+)$/m) || xmlInput.value.match(/<name[^>]*>([^<]+)<\/name>/);
+      const base = match ? cleanMarkdown(match[1]).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") : "";
+      return `${base || "npc"}.${extension}`;
+    }
+
+    function downloadFrom(buttonId, field, extension, mimeType) {
       $(buttonId).addEventListener("click", () => {
-        if (!field.value) { report(`There is no content to download.`, true); return; }
+        if (!field.value) { report("There is no content to download.", true); return; }
+        const filename = fileNameFor(extension);
         const url = URL.createObjectURL(new Blob([field.value], { type: mimeType }));
         const link = document.createElement("a");
         link.href = url;
@@ -595,8 +1026,8 @@
     setConversion("to-xml", markdownToXml, markdownInput, xmlInput, "Fantasy Grounds XML");
     copyFrom("copy-xml", xmlInput, "XML");
     copyFrom("copy-markdown", markdownInput, "Markdown");
-    downloadFrom("save-xml", xmlInput, "npc.xml", "application/xml");
-    downloadFrom("save-markdown", markdownInput, "npc.md", "text/markdown");
+    downloadFrom("save-xml", xmlInput, "xml", "application/xml");
+    downloadFrom("save-markdown", markdownInput, "md", "text/markdown");
   </script>
 </body>
 </html>
