@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171914">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Random Encounter Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% -20%, #41402c 0, transparent 54%),
+        #171914;
+      color: #eee8d8;
+      font-synthesis: none;
+      --panel: #22241e;
+      --line: #44463a;
+      --muted: #b7b19e;
+      --accent: #d3a75d;
+      --hazard: #e08a7a;
+      --object: #8fb8d9;
+      --event: #c4a0dc;
+      --sound: #e0b25a;
+      --smell: #9fcf9a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    header { margin-bottom: 30px; }
+    .home-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--accent);
+      font: 600 0.9rem system-ui, sans-serif;
+      text-decoration: none;
+    }
+    .home-link:hover { text-decoration: underline; }
+    .home-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font: 700 0.75rem/1.2 system-ui, sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 500; }
+    header p:last-child { max-width: 640px; color: var(--muted); line-height: 1.6; }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 14px;
+      align-items: end;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+
+    label { display: grid; gap: 7px; color: var(--muted); font: 600 0.82rem system-ui, sans-serif; }
+    select, button {
+      min-height: 44px;
+      border: 1px solid #5b5b4b;
+      border-radius: 7px;
+      background: #191a16;
+      color: #eee8d8;
+      font: 500 0.95rem system-ui, sans-serif;
+    }
+    select { width: 100%; padding: 0 11px; }
+    button { padding: 0 16px; cursor: pointer; transition: background 120ms ease, border-color 120ms ease; }
+    button:hover:not(:disabled) { border-color: var(--accent); background: #303025; }
+    button:disabled { cursor: default; opacity: 0.5; }
+    button:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button.primary { border-color: #e4b962; background: #b58335; color: #181710; font-weight: 700; }
+    button.primary:hover:not(:disabled) { background: #d3a75d; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 28px 0 14px;
+    }
+    .toolbar h2 { margin: 0; font-size: 1.35rem; font-weight: 500; }
+    .toolbar-actions { display: flex; gap: 8px; }
+    .toolbar-actions button { min-height: 38px; font-size: 0.83rem; }
+    #status { min-height: 1.3em; margin: 0 0 12px; color: var(--muted); font: 0.85rem system-ui, sans-serif; }
+
+    .table-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(145deg, #24251e, #1d1e19);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    caption {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 1.1rem;
+      text-align: left;
+    }
+    caption small { margin-left: 8px; color: var(--muted); font: 0.8rem system-ui, sans-serif; }
+    th {
+      padding: 10px 14px;
+      color: var(--muted);
+      font: 700 0.72rem/1.2 system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    td { padding: 11px 14px; border-top: 1px solid #33342b; vertical-align: top; line-height: 1.55; }
+    td.roll { width: 3.2rem; color: var(--muted); font: 700 0.95rem system-ui, sans-serif; text-align: center; }
+    td.type { width: 7rem; white-space: nowrap; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgb(255 255 255 / 3%); }
+    tbody tr.rolled { background: rgb(211 167 93 / 16%); box-shadow: inset 3px 0 0 var(--accent); }
+    td strong { color: #f2d89e; font-weight: 700; }
+
+    .badge {
+      --kind-color: var(--accent);
+      display: inline-block;
+      padding: 2px 9px;
+      border: 1px solid var(--kind-color);
+      border-radius: 999px;
+      color: var(--kind-color);
+      font: 700 0.7rem/1.5 system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .badge[data-kind="hazard"] { --kind-color: var(--hazard); }
+    .badge[data-kind="object"] { --kind-color: var(--object); }
+    .badge[data-kind="event"] { --kind-color: var(--event); }
+    .badge[data-kind="sound"] { --kind-color: var(--sound); }
+    .badge[data-kind="smell"] { --kind-color: var(--smell); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 0;
+      border: 0;
+    }
+    .filters legend {
+      float: left;
+      margin-right: 6px;
+      padding: 0;
+      color: var(--muted);
+      font: 600 0.82rem system-ui, sans-serif;
+    }
+    .filter {
+      --kind-color: var(--accent);
+      position: relative;
+      display: inline-flex;
+      grid-template: none;
+      align-items: center;
+      gap: 0;
+      cursor: pointer;
+    }
+    .filter input {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .filter span {
+      padding: 5px 13px;
+      border: 1px solid #5b5b4b;
+      border-radius: 999px;
+      color: var(--muted);
+      font: 700 0.75rem/1.4 system-ui, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .filter input:checked + span {
+      border-color: var(--kind-color);
+      background: color-mix(in srgb, var(--kind-color) 18%, transparent);
+      color: var(--kind-color);
+    }
+    .filter input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .filter[data-kind="hazard"] { --kind-color: var(--hazard); }
+    .filter[data-kind="object"] { --kind-color: var(--object); }
+    .filter[data-kind="event"] { --kind-color: var(--event); }
+    .filter[data-kind="sound"] { --kind-color: var(--sound); }
+    .filter[data-kind="smell"] { --kind-color: var(--smell); }
+
+    #roll-result,
+    .roll-result {
+      margin: 0 0 12px;
+      padding: 12px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: rgb(211 167 93 / 10%);
+      line-height: 1.55;
+    }
+    #roll-result[hidden], .roll-result[hidden] { display: none; }
+    #roll-result strong, .roll-result strong { color: #f2d89e; }
+    .toolbar-actions { align-items: center; }
+    .inline-select { display: flex; align-items: center; gap: 8px; }
+    .inline-select select { width: auto; min-height: 38px; font-size: 0.83rem; }
+    .monster-title {
+      margin: 0;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+    .monster-title small { margin-left: 8px; color: var(--muted); font: 0.8rem system-ui, sans-serif; }
+    .monster-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 2px 24px;
+      margin: 0;
+      padding: 12px 18px 16px;
+      list-style: none;
+    }
+    .monster-list li { display: flex; gap: 10px; padding: 4px 0; line-height: 1.4; }
+    .monster-list .cr {
+      flex: 0 0 4.2rem;
+      color: var(--muted);
+      font: 700 0.78rem/1.8 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+    .empty { color: var(--muted); }
+
+    @media (max-width: 760px) {
+      body { padding: 30px 16px 48px; }
+      .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls .primary { grid-column: 1 / -1; }
+    }
+    @media (max-width: 560px) {
+      .controls { grid-template-columns: 1fr; }
+      .controls .primary { grid-column: auto; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      td.type { width: auto; }
+      th, td { padding-right: 8px; padding-left: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="home-link" href="index.html">← Maeve's Workshop</a>
+  <header>
+    <p class="eyebrow">A tool for your next campaign</p>
+    <h1>Random Encounter Generator</h1>
+    <p>Pick an environment, the time of day, and how busy the area is. You get a d20 table of hazards, objects, events, sounds, and smells to roll on, or you can read it out as the party travels. This page works offline and needs no installation.</p>
+  </header>
+
+  <form class="controls" id="generator-form">
+    <label for="environment">Environment
+      <select id="environment"></select>
+    </label>
+    <label for="time">Time of day
+      <select id="time">
+        <option value="random">Random</option>
+        <option value="d">Day</option>
+        <option value="n">Night</option>
+      </select>
+    </label>
+    <label for="activity">Activity
+      <select id="activity"></select>
+    </label>
+    <button class="primary" type="submit">Generate table</button>
+  </form>
+
+  <section aria-labelledby="results-heading">
+    <div class="toolbar">
+      <h2 id="results-heading">Encounter table</h2>
+      <div class="toolbar-actions">
+        <button id="roll-button" type="button" disabled>Roll d20</button>
+        <button id="copy-button" type="button" disabled>Copy as text</button>
+      </div>
+    </div>
+    <fieldset class="filters" id="filters" aria-label="Show entry types">
+      <legend>Show</legend>
+    </fieldset>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="roll-result" hidden></p>
+    <div id="results">
+      <p class="empty">Choose your options and generate a table to get started.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="monsters-heading">
+    <div class="toolbar">
+      <h2 id="monsters-heading">Monsters by CR</h2>
+      <div class="toolbar-actions">
+        <label class="inline-select" for="party-level">Party level
+          <select id="party-level"></select>
+        </label>
+        <button id="monster-new-button" type="button" disabled>New selection</button>
+        <button id="monster-copy-button" type="button" disabled>Copy as text</button>
+      </div>
+    </div>
+    <div id="monsters">
+      <p class="empty">A selection of 10 Monster Manual monsters for the chosen environment appears here, in ascending order of challenge rating.</p>
+    </div>
+  </section>
+
+  <script src="encounter_data.js"></script>
+  <script>
+    "use strict";
+
+    const DATA = window.ENCOUNTER_DATA;
+    const KIND_KEYS = Object.keys(DATA.kinds);
+    const PER_KIND = 4; // 5 types x 4 entries = a d20 table
+    const TIME_LABELS = { d: "Day", n: "Night" };
+    // Closest activity levels first, used when a table runs short of exact matches.
+    const NEAREST_ACTIVITY = { d: ["d", "s", "b"], s: ["s", "d", "b"], b: ["b", "s", "d"] };
+    const $ = (selector) => document.querySelector(selector);
+    const results = $("#results");
+    const status = $("#status");
+    const rollButton = $("#roll-button");
+    const copyButton = $("#copy-button");
+    const rollResult = $("#roll-result");
+    const filtersBox = $("#filters");
+    const activeKinds = new Set(KIND_KEYS);
+    let table = null; // { environment, time, activity, rows: [{kind, text}] }
+
+    // Rows of the types that are switched on, in table order. Numbering follows this list.
+    function visibleRows() {
+      return table ? table.rows.filter((row) => activeKinds.has(row.kind)) : [];
+    }
+
+    function populateFilters() {
+      filtersBox.insertAdjacentHTML("beforeend", KIND_KEYS.map((kind) =>
+        `<label class="filter" data-kind="${kind}"><input type="checkbox" value="${kind}" checked><span>${escapeHtml(DATA.kinds[kind])}</span></label>`
+      ).join(""));
+    }
+
+    function pick(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderText(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function plainText(text) {
+      return text.replace(/\*\*(.+?)\*\*/g, "$1");
+    }
+
+    function populateSelects() {
+      $("#environment").innerHTML = '<option value="random">Random environment</option>' +
+        Object.entries(DATA.environments)
+          .map(([key, value]) => `<option value="${key}">${escapeHtml(value.label)}</option>`)
+          .join("");
+      $("#activity").innerHTML = '<option value="random">Random</option>' +
+        Object.entries(DATA.activities)
+          .map(([key, value]) => `<option value="${key}"${key === "s" ? " selected" : ""}>${escapeHtml(value.label)}</option>`)
+          .join("");
+    }
+
+    // Choose PER_KIND entries of one type: exact matches first, then neutral entries,
+    // then the nearest activity level, and finally anything of the right time of day.
+    function chooseEntries(kind, options) {
+      const env = DATA.environments[options.environment];
+      const indoors = Boolean(env.indoors);
+      const chosen = [];
+      const seen = new Set();
+      const add = (entries) => {
+        for (const entry of shuffle(entries)) {
+          if (chosen.length >= PER_KIND) return;
+          if (seen.has(entry[3])) continue;
+          seen.add(entry[3]);
+          chosen.push(entry[3]);
+        }
+      };
+      const fits = (entry, activity) =>
+        entry[0] === kind && entry[1].includes(options.time) && entry[2].includes(activity);
+      const usableCommon = DATA.common.filter((entry) => !(indoors && entry[4] === "out"));
+
+      add(env.entries.filter((entry) => fits(entry, options.activity)));
+      // Environment entries are preferred, but neutral ones stand in when the table is thin.
+      add(usableCommon.filter((entry) => fits(entry, options.activity)));
+      for (const activity of NEAREST_ACTIVITY[options.activity]) {
+        add(env.entries.filter((entry) => fits(entry, activity)));
+      }
+      add(env.entries.filter((entry) => entry[0] === kind));
+      return chosen;
+    }
+
+    function createTable(options) {
+      const rows = [];
+      for (const kind of KIND_KEYS) {
+        for (const text of chooseEntries(kind, options)) rows.push({ kind, text });
+      }
+      return { ...options, rows: shuffle(rows) };
+    }
+
+    function titleOf(current) {
+      return `${DATA.environments[current.environment].label}, ${TIME_LABELS[current.time]}, ${DATA.activities[current.activity].label}`;
+    }
+
+    function render() {
+      const rows = visibleRows();
+      rollResult.hidden = true;
+      rollButton.disabled = rows.length === 0;
+      copyButton.disabled = rows.length === 0;
+      rollButton.textContent = rows.length ? `Roll d${rows.length}` : "Roll";
+      if (!rows.length) {
+        results.innerHTML = '<p class="empty">All entry types are hidden. Switch at least one type on to see the table.</p>';
+        return;
+      }
+      const body = rows.map((row, i) => `<tr data-index="${i}">
+          <td class="roll">${i + 1}</td>
+          <td class="type"><span class="badge" data-kind="${row.kind}">${escapeHtml(DATA.kinds[row.kind])}</span></td>
+          <td>${renderText(row.text)}</td>
+        </tr>`).join("");
+      results.innerHTML = `<div class="table-wrap"><table>
+        <caption>${escapeHtml(titleOf(table))}<small>${escapeHtml(DATA.activities[table.activity].note)}</small></caption>
+        <thead><tr><th scope="col">d${rows.length}</th><th scope="col">Type</th><th scope="col">Entry</th></tr></thead>
+        <tbody>${body}</tbody>
+      </table></div>`;
+    }
+
+    function highlight(index) {
+      results.querySelectorAll("tr.rolled").forEach((row) => row.classList.remove("rolled"));
+      const row = results.querySelector(`tr[data-index="${index}"]`);
+      if (!row) return;
+      row.classList.add("rolled");
+      row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      const entry = visibleRows()[index];
+      rollResult.innerHTML = `<strong>${index + 1}.</strong> <span class="badge" data-kind="${entry.kind}">${escapeHtml(DATA.kinds[entry.kind])}</span> ${renderText(entry.text)}`;
+      rollResult.hidden = false;
+    }
+
+    // ---- Monster list: a CR-ascending selection from the environment's Monster Manual creatures ----
+    const monstersBox = $("#monsters");
+    const monsterCopyButton = $("#monster-copy-button");
+    const monsterNewButton = $("#monster-new-button");
+    let monsterList = null; // { environment, monsters: [[name, cr]] }
+
+    function crValue(cr) {
+      const [top, bottom] = cr.split("/").map(Number);
+      return bottom ? top / bottom : top;
+    }
+
+    function sortedMonsters(environment) {
+      return [...DATA.monsters[environment]].sort((a, b) =>
+        crValue(a[1]) - crValue(b[1]) || a[0].localeCompare(b[0]));
+    }
+
+    // The party level filter shows monsters up to CR = party level. "any" shows everything.
+    const levelSelect = $("#party-level");
+    levelSelect.innerHTML = '<option value="any">Any</option>' +
+      Array.from({ length: 20 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join("");
+
+    function visibleMonsters() {
+      if (!monsterList) return [];
+      if (levelSelect.value === "any") return monsterList.monsters;
+      const maxCr = Number(levelSelect.value);
+      return monsterList.monsters.filter(([, cr]) => crValue(cr) <= maxCr);
+    }
+
+    // Pick MONSTER_COUNT monsters spread across the CR range: the CR-sorted pool is cut into
+    // equal slices and one random monster is taken from each, so the list rises from weak to strong.
+    const MONSTER_COUNT = 10;
+    function drawMonsters() {
+      const pool = visibleMonsters();
+      if (pool.length <= MONSTER_COUNT) {
+        monsterList.picked = pool;
+        return;
+      }
+      monsterList.picked = Array.from({ length: MONSTER_COUNT }, (_, i) => {
+        const start = Math.floor((i * pool.length) / MONSTER_COUNT);
+        const end = Math.floor(((i + 1) * pool.length) / MONSTER_COUNT);
+        return pool[start + Math.floor(Math.random() * (end - start))];
+      });
+    }
+
+    function renderMonsters() {
+      const shown = monsterList.picked;
+      const note = levelSelect.value === "any" ? "Monster Manual" : `Monster Manual, CR up to ${levelSelect.value}`;
+      const items = shown.map(([name, cr]) =>
+        `<li><span class="cr">CR ${escapeHtml(cr)}</span><span>${escapeHtml(name)}</span></li>`).join("");
+      monstersBox.innerHTML = `<div class="table-wrap monster-box">
+        <p class="monster-title">${escapeHtml(DATA.environments[monsterList.environment].label)}<small>${escapeHtml(note)}</small></p>
+        ${shown.length ? `<ul class="monster-list">${items}</ul>` : '<p class="empty" style="padding:12px 18px">No monsters in this environment fit that level.</p>'}
+      </div>`;
+      monsterCopyButton.disabled = monsterNewButton.disabled = shown.length === 0;
+    }
+
+    levelSelect.addEventListener("change", () => {
+      if (!monsterList) return;
+      drawMonsters();
+      renderMonsters();
+    });
+
+    monsterNewButton.addEventListener("click", () => {
+      if (!monsterList) return;
+      drawMonsters();
+      renderMonsters();
+    });
+
+    monsterCopyButton.addEventListener("click", async () => {
+      if (!monsterList) return;
+      const text = [`${DATA.environments[monsterList.environment].label} (Monster Manual)`,
+        ...monsterList.picked.map(([name, cr]) => `CR ${cr}: ${name}`)].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied monsters to clipboard.";
+      } catch {
+        status.textContent = "Copying failed. Your browser blocked clipboard access.";
+      }
+    });
+
+    $("#generator-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const raw = { environment: $("#environment").value, time: $("#time").value, activity: $("#activity").value };
+      table = createTable({
+        environment: raw.environment === "random" ? pick(Object.keys(DATA.environments)) : raw.environment,
+        time: raw.time === "random" ? pick(["d", "n"]) : raw.time,
+        activity: raw.activity === "random" ? pick(Object.keys(DATA.activities)) : raw.activity
+      });
+      render();
+      monsterList = { environment: table.environment, monsters: sortedMonsters(table.environment), picked: [] };
+      drawMonsters();
+      renderMonsters();
+      status.textContent = `Generated a table for ${titleOf(table)}.`;
+    });
+
+    rollButton.addEventListener("click", () => {
+      if (!table) return;
+      const rows = visibleRows();
+      if (!rows.length) return;
+      const index = Math.floor(Math.random() * rows.length);
+      highlight(index);
+      status.textContent = `Rolled a ${index + 1}.`;
+    });
+
+    results.addEventListener("click", (event) => {
+      const row = event.target.closest("tbody tr");
+      if (row) highlight(Number(row.dataset.index));
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!table) return;
+      const text = [titleOf(table), ...visibleRows().map((row, i) =>
+        `${i + 1}. [${DATA.kinds[row.kind]}] ${plainText(row.text)}`)].join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard.";
+      } catch {
+        status.textContent = "Copying failed. Your browser blocked clipboard access.";
+      }
+    });
+
+    filtersBox.addEventListener("change", (event) => {
+      const box = event.target;
+      if (box.checked) activeKinds.add(box.value);
+      else activeKinds.delete(box.value);
+      if (!table) return;
+      render();
+      status.textContent = `Showing ${visibleRows().length} entries.`;
+    });
+
+    populateSelects();
+    populateFilters();
+  </script>
+</body>
+</html>
