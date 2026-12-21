@@ -3,12 +3,18 @@
 /*
   Random encounter tables.
 
-  Every entry is [kind, time, activity, text]
+  Every entry is [kind, time, activity, text] or [kind, time, activity, text, scope]
     kind     hazard | object | event | sound | smell
     time     "d" = day only, "n" = night only, "dn" = day and night
     activity which activity levels it fits: d = deserted, s = standard, b = busy
              (e.g. "dsb" = always, "sb" = standard or busy, "d" = only deserted)
     text     **double asterisks** mark bold text
+    scope    optional; "out" = outdoors only. Absent = any.
+
+  Environments also carry:
+    label    display name
+    indoors  true if the table should never receive outdoor-only common entries
+    tags     free-form tags used for mixing/biasing tables
 */
 (function () {
   const kinds = {
@@ -22,6 +28,7 @@
   const environments = {
     arctic: {
       label: "Arctic",
+      tags: ["cold", "wild", "snow"],
       entries: [
         ["hazard", "dn", "dsb", "A **whiteout blizzard** rolls in within minutes. Visibility drops to a few feet, and the party needs shelter or risks exhaustion."],
         ["hazard", "dn", "dsb", "A **sheet of thin ice** covers a frozen lake. Anyone who falls through must fight the current to find the hole again."],
@@ -29,18 +36,33 @@
         ["hazard", "dn", "dsb", "A **biting wind** drains warmth from the party. Without proper furs, everyone risks frostbite."],
         ["hazard", "d", "dsb", "**Snow blindness** from the glare strikes anyone without eye protection."],
         ["hazard", "dn", "ds", "A **cornice** of overhanging snow breaks away from a ridge above the path."],
+        ["hazard", "dn", "dsb", "**Sea ice fractures** underfoot with a sound like a rifle shot, splitting the party's footing in two."],
+        ["hazard", "n", "dsb", "The **temperature plunges** far below freezing, and metal items stick to bare skin."],
+        ["hazard", "d", "sb", "A **hunting bear** shadows the party from upwind, patient and unafraid."],
+        ["hazard", "dn", "dsb", "A **snow bridge** spans a hidden crevasse, and it sags audibly under the first person to cross."],
+        ["hazard", "dn", "ds", "A **pressure ridge** of shattered ice blocks the way, its slabs grinding and shifting as the party climbs."],
         ["object", "dn", "d", "A **frozen traveler** sits upright in the ice, still clutching a satchel. Their journal is still legible."],
         ["object", "d", "ds", "A **ship's mast** juts from the ice. The vessel below is perfectly preserved."],
         ["object", "dn", "dsb", "A **cairn of stacked stones** marks a safe route. Someone has left a pouch of dried meat under the top stone."],
         ["object", "dn", "ds", "A **sled, abandoned and half-buried**, still holds a bundle of furs and a locked chest."],
         ["object", "dn", "sb", "A **fishing hole**, freshly cut, with a line still in the water and a warm lantern beside it."],
         ["object", "dn", "dsb", "A **mammoth tusk** sticks out of a snowdrift, carved with old runes."],
+        ["object", "d", "ds", "A **heap of whale bones** marks a butchering site, and a few tools were left behind."],
+        ["object", "n", "dsb", "A **frozen cairn lantern** still glows faintly, its oil somehow unfrozen."],
+        ["object", "dn", "sb", "A **row of ice-fishing shelters** stands empty for the moment, one with a kettle still steaming on its stove."],
+        ["object", "d", "dsb", "A **carved whalebone totem** marks a clan's hunting grounds, hung with fresh charms."],
         ["event", "dn", "sb", "A **sled race** between rival clans thunders across the plain. Bystanders are taking bets."],
         ["event", "dn", "b", "A **seasonal market** has been built on the ice, with tents, fishing holes, and bonfires."],
         ["event", "d", "sb", "A **hunting party** drags a freshly killed elk on sleds and offers meat in exchange for news."],
         ["event", "dn", "d", "A **half-mad wanderer** stumbles toward the party, babbling about something moving in the ice."],
         ["event", "n", "dsb", "The **aurora** forms strange shapes in the sky, and for a moment they look like a map."],
         ["event", "dn", "ds", "The **ice groans and shifts** under the party, and a long crack races across the surface."],
+        ["event", "d", "b", "A **trapper's camp** trades furs and gossip, and warns of a rival band nearby."],
+        ["event", "n", "d", "A **distant fire** flickers on the horizon, and shapes move around it."],
+        ["event", "dn", "d", "A **lone sled dog**, harness trailing, runs up to the party and whines, then trots back the way it came."],
+        ["event", "d", "ds", "A **pod of narwhals** breaks through a lead in the ice, and something much larger surfaces behind them."],
+        ["event", "n", "sb", "**Herders** drive their reindeer into a ring of sleds for the night and offer a place by the fire for a story."],
+        ["event", "n", "b", "A **storytelling night** in a great snow-house draws families from miles around, and the party is pressed to tell a tale."],
         ["sound", "dn", "dsb", "A **low, rumbling groan** rolls across the glacier as the ice shifts."],
         ["sound", "dn", "dsb", "**Wind howls** across the snow, rising and falling like a voice."],
         ["sound", "dn", "ds", "**Wolves howl** far off, answered by a second pack closer by."],
@@ -48,17 +70,24 @@
         ["sound", "d", "d", "**Absolute silence.** Even the party's footsteps seem swallowed by the snow."],
         ["sound", "dn", "sb", "**Sled bells** jingle somewhere beyond the next rise."],
         ["sound", "dn", "b", "**Distant singing and drumming** from a gathering of clans."],
+        ["sound", "n", "ds", "**Something scrabbles** beneath the ice, pacing the party."],
+        ["sound", "dn", "dsb", "**Ice crystals tinkle** as they fall from a wind-scoured ridge, like a thousand tiny bells."],
+        ["sound", "d", "sb", "The **twang of a hunter's bow** and a triumphant shout from beyond a snowdrift."],
         ["smell", "dn", "dsb", "**Clean, sharp cold** that stings the nose and makes it hard to smell anything else."],
         ["smell", "dn", "sb", "**Woodsmoke and roasting fat** drift in from a hidden camp."],
         ["smell", "dn", "ds", "A **whiff of rotting meat** from a carcass buried by the snow."],
         ["smell", "dn", "b", "**Wet fur and sweat** from a nearby team of sled dogs."],
         ["smell", "dn", "d", "A faint **smell of sulfur** rises from a vent beneath the ice."],
-        ["smell", "dn", "dsb", "The **metallic tang of blood** on the wind, though there is no sign of its source."]
+        ["smell", "dn", "dsb", "The **metallic tang of blood** on the wind, though there is no sign of its source."],
+        ["smell", "dn", "sb", "**Seal oil** burning in a stone lamp, rich and greasy."],
+        ["smell", "dn", "dsb", "**Fresh snow**, faintly sweet, as a new squall approaches."],
+        ["smell", "dn", "b", "**Boiling fish broth and drying hides** from a crowded winter camp."]
       ]
     },
 
     coast: {
       label: "Coast",
+      tags: ["water", "wild", "salt"],
       entries: [
         ["hazard", "dn", "dsb", "The **tide comes in fast**, cutting off the path along the cliffs. The party must climb, swim, or find a cave to wait in."],
         ["hazard", "dn", "ds", "A **sea fog** rolls in, thick enough to hide the water and the cliff edge alike."],
@@ -66,18 +95,32 @@
         ["hazard", "dn", "dsb", "A **rogue wave** crashes over the rocks and drags at anyone close to the water."],
         ["hazard", "d", "sb", "A **rickety pier** gives way under the weight of the party and their gear."],
         ["hazard", "n", "dsb", "**Jagged rocks and strong currents** threaten any small boat that goes without a steady hand at the helm."],
+        ["hazard", "dn", "dsb", "A **cliff path erodes** underfoot, sending a shower of pebbles into the surf below."],
+        ["hazard", "d", "sb", "**Sun and salt** leave the party parched, and fresh water is nowhere in sight."],
+        ["hazard", "dn", "ds", "A **riptide** pulls anyone wading in the shallows straight out to sea."],
+        ["hazard", "dn", "dsb", "A **sea cave** floods with the incoming tide while the party is still inside."],
         ["object", "dn", "d", "The **wreck of a ship** lies half-buried in the sand, its hold still locked."],
         ["object", "dn", "ds", "A **message in a bottle** washes up at the party's feet, written in a frantic hand."],
         ["object", "dn", "dsb", "A **barrel of salted fish**, washed ashore, with a strange mark burned into the lid."],
         ["object", "dn", "ds", "A **tide pool** holds a pearl the size of a thumbnail, guarded by a very large crab."],
         ["object", "dn", "sb", "A **fishing net** hangs to dry, mended with unusually fine thread."],
         ["object", "n", "ds", "An **abandoned lighthouse**, its lamp cold, with fresh candle wax on the stairs."],
+        ["object", "dn", "dsb", "A **line of driftwood posts** marks an old channel, each one carved with a different sigil."],
+        ["object", "d", "d", "A **half-buried sea chest** sits above the tideline, its lid crusted with barnacles."],
+        ["object", "dn", "sb", "A **row of fish-drying racks** stretches along the beach, guarded by an old dog that takes a dislike to one party member."],
+        ["object", "n", "dsb", "A **beacon fire** burns on a headland, built too far from any harbor to guide honest ships."],
         ["event", "d", "sb", "A **shipwreck survivor** waves from a rock while a rescue boat approaches."],
         ["event", "dn", "b", "A **harbor festival** fills the docks with music, drunken sailors, and food stalls."],
         ["event", "dn", "sb", "A **customs patrol** stops the party and asks for papers and cargo."],
         ["event", "n", "ds", "**Smugglers** unload crates from a rowboat in a hidden cove."],
         ["event", "dn", "sb", "A crew of **fisherfolk** hauls in the nets and shouts a cheerful greeting."],
         ["event", "n", "dsb", "**Glowing algae** light up the surf in blue and green, and a shape moves in the glow."],
+        ["event", "d", "dsb", "A **beached whale** draws a crowd of onlookers and a few enterprising butchers."],
+        ["event", "dn", "ds", "A **lone swimmer** waves from beyond the breakers, though no boat is in sight."],
+        ["event", "dn", "d", "A **ghost ship** drifts across the bay, sails torn, with not a soul aboard to be seen."],
+        ["event", "d", "d", "A **line of footprints** leads out of the sea and up the beach, and stops halfway to the dunes."],
+        ["event", "n", "ds", "**Wreckers** wave lanterns on the cliffs, trying to lure a passing ship onto the rocks."],
+        ["event", "d", "b", "A **ship launch** draws a crowd to the slipway, and a priest breaks a bottle across the bow."],
         ["sound", "dn", "dsb", "**Waves crash** against the rocks in a steady, hypnotic rhythm."],
         ["sound", "d", "dsb", "**Seagulls cry** overhead as they circle and dive."],
         ["sound", "dn", "ds", "A **distant bell** tolls from a buoy or sunken church."],
@@ -85,17 +128,24 @@
         ["sound", "n", "dsb", "A **low, mournful song** drifts over the water from somewhere out at sea."],
         ["sound", "dn", "b", "The **bustle of the docks**: hammering, hawkers, and creaking cranes."],
         ["sound", "n", "d", "**Wind whistles** through the hollow of a sea cave, almost like a voice."],
+        ["sound", "dn", "dsb", "**Something large splashes** out beyond the shallows."],
+        ["sound", "d", "ds", "**Seals bark** from a rocky islet just offshore."],
+        ["sound", "n", "sb", "A **sea shanty** rolls across the water from a ship riding at anchor."],
         ["smell", "dn", "dsb", "**Salt and brine** hang heavy in the air."],
         ["smell", "dn", "sb", "**Fish, tar, and wet rope** from a nearby harbor."],
         ["smell", "dn", "ds", "**Rotting seaweed** baking on the sand."],
         ["smell", "dn", "b", "**Frying fish and spiced wine** from the dockside stalls."],
         ["smell", "dn", "d", "A **sickly sweet stench** from a beached carcass."],
-        ["smell", "n", "dsb", "**Woodsmoke and cold ash** from a driftwood fire that has just been put out."]
+        ["smell", "n", "dsb", "**Woodsmoke and cold ash** from a driftwood fire that has just been put out."],
+        ["smell", "d", "dsb", "**Hot sand and sun-dried kelp**."],
+        ["smell", "dn", "dsb", "**Wet stone and ozone** as spray bursts over the rocks."],
+        ["smell", "d", "sb", "**Boiling pitch** from a crew caulking a hull on the beach."]
       ]
     },
 
     desert: {
       label: "Desert",
+      tags: ["hot", "wild", "sand"],
       entries: [
         ["hazard", "d", "dsb", "A **sandstorm** blots out the sun. Without shelter, the party suffers from heat and the abrasion of the wind."],
         ["hazard", "dn", "ds", "**Quicksand** hides in a dry riverbed. The first mount or pack animal to step on it starts to sink."],
@@ -103,18 +153,32 @@
         ["hazard", "n", "dsb", "The **night cold** is brutal after a scorching day. Without fires or warm clothes, everyone suffers."],
         ["hazard", "d", "dsb", "**Searing heat** saps the party's strength. Water runs low faster than expected."],
         ["hazard", "dn", "ds", "A **dune collapses** under the party, sliding them down a steep slope."],
+        ["hazard", "dn", "dsb", "A **wall of dust** races across the flats, and there is no cover for a mile."],
+        ["hazard", "d", "ds", "A **dry wadi** floods without warning as a storm breaks far upstream."],
+        ["hazard", "n", "sb", "**Scorpions** crawl into bedrolls and boots after dark, drawn by the warmth of sleepers."],
+        ["hazard", "dn", "dsb", "A **poisoned well**: the water tastes faintly bitter, and a dead bird lies by the rim."],
         ["object", "dn", "d", "A **half-buried statue** of an unknown ruler stares from the dunes, with a staircase descending beneath it."],
         ["object", "d", "ds", "A **real oasis** appears, its pool clear and cool, surrounded by fresh tracks."],
         ["object", "dn", "dsb", "A **bleached skeleton** of a camel sits beside a pack, its straps still tied."],
         ["object", "dn", "ds", "A **waystone** carved with the symbols of a lost caravan route stands alone in the sand."],
         ["object", "dn", "sb", "A **well, recently dug**, with a rope, a bucket, and a small pile of coins left as payment."],
         ["object", "d", "d", "A **sun-baked chest** juts out of a dune, locked with an ancient mechanism."],
+        ["object", "dn", "dsb", "A **ship of the sands**—a wrecked land-sailer—leans against a dune, its mast snapped."],
+        ["object", "n", "ds", "A **ring of fire-blackened stones** sits around a cold camp, with fresh ash still warm."],
+        ["object", "dn", "b", "A **line of tethered camels** belongs to a resting caravan, and one of them carries a crate that knocks from the inside."],
+        ["object", "n", "dsb", "A **field of glassy sand** glitters under the stars where something very hot struck the ground."],
         ["event", "dn", "b", "A **desert market** has sprung up at a crossroads of caravan routes, with fortune tellers and thieves in equal measure."],
         ["event", "dn", "sb", "A **sand-skiff race** between rival tribes sweeps past in a cloud of dust."],
         ["event", "d", "sb", "**Nomads** invite the party to their tents for tea and a long conversation."],
         ["event", "dn", "d", "A **dying scout** crawls toward the party, carrying a scrap of map and a warning."],
         ["event", "dn", "sb", "A **caravan** stops to trade water at a steep price and warns of a storm to the east."],
         ["event", "n", "dsb", "A **shooting star** burns across the sky, and a distant glow marks where it landed."],
+        ["event", "d", "d", "A **band of grave robbers** argues over a map, and falls silent when they spot the party."],
+        ["event", "n", "sb", "A **string of camels** passes in the dark, led by a robed figure who does not answer."],
+        ["event", "dn", "d", "A **dust devil** dances alongside the party for a mile, as if curious, before collapsing into nothing."],
+        ["event", "n", "ds", "A **lone figure** kneels on a dune crest, praying toward a star that was not there last night."],
+        ["event", "d", "sb", "A **water-seller** with a train of laden donkeys calls out prices that rise with every mile from the nearest well."],
+        ["event", "d", "d", "A **half-buried tent** flaps in the wind, and its owner's tracks lead out into the dunes and stop."],
         ["sound", "d", "dsb", "**Wind hisses** across the dunes, shifting the sand in whispering waves."],
         ["sound", "n", "dsb", "**Jackals yip** far off, answered by others on the opposite side of the dune."],
         ["sound", "dn", "d", "A **deep, rhythmic hum** rises from beneath the sand, almost too low to hear."],
@@ -122,17 +186,24 @@
         ["sound", "dn", "b", "**Haggling voices** in a dozen languages."],
         ["sound", "n", "dsb", "**Utter silence**, broken only by the faint tick of cooling rock."],
         ["sound", "d", "ds", "A **buzzing swarm** of flies or sand wasps near a carcass."],
+        ["sound", "dn", "dsb", "**Sand hisses** as something moves beneath the surface, keeping pace with the party."],
+        ["sound", "dn", "dsb", "**Singing sands**: a dune booms with a deep drone as the wind slides across its face."],
+        ["sound", "n", "b", "**Pipes and hand drums** from a caravan camp celebrating a safe crossing."],
         ["smell", "d", "dsb", "**Hot, dry dust** that parches the throat."],
         ["smell", "dn", "sb", "**Spiced tea and roasting meat** from a nearby camp."],
         ["smell", "dn", "b", "**Camels, incense, and leather** from a bustling caravanserai."],
         ["smell", "n", "dsb", "**Cold stone and the faint sweetness** of night-blooming flowers."],
         ["smell", "dn", "d", "A faint **smell of rain**, impossible in this place."],
-        ["smell", "dn", "ds", "The **stench of decay** from a long-dead beast, carried on a shift in the wind."]
+        ["smell", "dn", "ds", "The **stench of decay** from a long-dead beast, carried on a shift in the wind."],
+        ["smell", "dn", "dsb", "**Hot stone and dry thorn**, with a faint smell of animal dung."],
+        ["smell", "dn", "dsb", "**Date palms and green water** from an oasis just out of sight."],
+        ["smell", "n", "sb", "**Burning dung and mint tea** from a nomad camp."]
       ]
     },
 
     forest: {
       label: "Forest",
+      tags: ["temperate", "wild", "trees"],
       entries: [
         ["hazard", "dn", "dsb", "A **thick mist** settles among the trunks, and every path begins to look the same."],
         ["hazard", "dn", "ds", "A **poisonous plant patch** covers the trail, its spores causing hallucinations."],
@@ -140,18 +211,32 @@
         ["hazard", "d", "ds", "A **giant spider's web** is strung nearly invisible between two trunks."],
         ["hazard", "dn", "ds", "A **hidden snare** pulls tight around a leg, hoisting its victim upside down."],
         ["hazard", "dn", "dsb", "A **thorn thicket** blocks the path and tears at clothing and skin."],
+        ["hazard", "dn", "dsb", "A **widow-maker branch** hangs high overhead, creaking in the wind."],
+        ["hazard", "n", "dsb", "**Eyes watch** from the undergrowth, and a low growl follows the party at a distance."],
+        ["hazard", "dn", "ds", "A **wasp nest** the size of a barrel hangs low over the trail, and someone's pack brushes it."],
+        ["hazard", "dn", "dsb", "**Ferns and a fallen log** hide a sudden drop into a steep ravine."],
         ["object", "dn", "d", "A **ring of mushrooms** stands in a clearing, clearly not natural."],
         ["object", "dn", "ds", "An **abandoned campsite** with a half-eaten meal and a diary that stops mid-sentence."],
         ["object", "dn", "dsb", "A **lightning-struck oak**, split in two, with a hollow containing a small, waterproof pouch."],
         ["object", "d", "sb", "A **woodcutter's cart**, abandoned mid-load, with a fresh axe still in the stump."],
         ["object", "dn", "dsb", "A **hunter's marker** carved into a trunk, pointing toward fresh water."],
         ["object", "n", "ds", "An **ancient shrine**, overgrown with moss, its offering bowl recently filled."],
+        ["object", "dn", "dsb", "A **fallen giant** lies across the path, its trunk hollowed into a narrow passage."],
+        ["object", "d", "ds", "A **charcoal burner's hut** sits in a clearing, embers still glowing in the pit."],
+        ["object", "dn", "dsb", "A **boundary stone** marks the edge of a noble's hunting preserve, with a warning about poachers carved below the crest."],
+        ["object", "n", "sb", "A **lantern hung on a branch** lights a fork in the trail, and a fresh trail sign points both ways."],
         ["event", "d", "sb", "A **hunting party** is tracking a dangerous animal and asks whether the party has seen any signs."],
         ["event", "d", "b", "**Woodcutters** work a stretch of forest with axes and carts, complaining about noises at night."],
         ["event", "n", "sb", "A **rival adventuring party** has made camp, friendly enough, but one of them eyes the party's gear."],
         ["event", "n", "b", "A **druid circle** celebrates a seasonal rite in a glade. Visitors are welcome if quiet and respectful."],
         ["event", "d", "sb", "A **forest fire** spreads from the east, and animals and travelers flee ahead of it."],
         ["event", "dn", "d", "A **lone hermit** steps out of a hut surrounded by wards, suspicious but knowing every path."],
+        ["event", "d", "ds", "A **child made of bark and leaves** watches from behind a tree, then bolts when noticed."],
+        ["event", "n", "dsb", "A **procession of glowing moths** streams through the trees, heading deeper in."],
+        ["event", "dn", "dsb", "A **stag with silver-tipped antlers** steps onto the trail, regards the party, and walks unhurriedly away."],
+        ["event", "dn", "d", "A **sudden fall of petals** drifts down from no tree in sight, and the woods go quiet."],
+        ["event", "n", "sb", "**Poachers** freeze in the party's light, a deer slung on a pole between them."],
+        ["event", "d", "sb", "**Mushroom pickers** argue over who found a patch first and ask the party to settle it."],
         ["sound", "d", "dsb", "**Birdsong** fills the canopy, then falls abruptly silent."],
         ["sound", "n", "dsb", "An **owl hoots**, answered by another from the opposite side."],
         ["sound", "dn", "dsb", "**A branch snaps** somewhere close, but nothing is in sight."],
@@ -159,17 +244,24 @@
         ["sound", "dn", "sb", "A **steady chop of axes** and the creak of falling trees."],
         ["sound", "dn", "b", "**Voices and laughter** from a nearby road or camp."],
         ["sound", "n", "d", "A **long, wailing cry** that might be a fox, or something else."],
+        ["sound", "dn", "dsb", "**Something heavy moves** through the brush, keeping parallel to the path."],
+        ["sound", "d", "d", "A **woodpecker drums**, and the echo comes back slightly wrong."],
+        ["sound", "dn", "sb", "**Hunting horns** and baying hounds on a trail nearby."],
         ["smell", "dn", "dsb", "**Damp earth and rotting leaves**, rich and sweet."],
         ["smell", "d", "dsb", "**Pine sap and warm resin** in the sunlight."],
         ["smell", "dn", "sb", "**Woodsmoke and roasting game** from a nearby camp."],
         ["smell", "dn", "ds", "A sudden **whiff of rot** from a carcass hidden in the brush."],
         ["smell", "n", "dsb", "**Night-blooming flowers**, heavy and intoxicating."],
-        ["smell", "dn", "d", "A **sharp, musky smell** that suggests a large predator has passed recently."]
+        ["smell", "dn", "d", "A **sharp, musky smell** that suggests a large predator has passed recently."],
+        ["smell", "dn", "dsb", "**Crushed wild garlic** underfoot, sharp and green."],
+        ["smell", "dn", "b", "**Sawdust and pitch** from a busy lumber camp."],
+        ["smell", "d", "sb", "**Ripe blackberries** warming in a sunny clearing."]
       ]
     },
 
     grassland: {
       label: "Grassland",
+      tags: ["open", "wild", "plains"],
       entries: [
         ["hazard", "d", "dsb", "A **grass fire**, started by lightning or a careless camper, moves fast with the wind."],
         ["hazard", "dn", "dsb", "A **violent thunderstorm** breaks over the flat land, with the party the tallest things for miles."],
@@ -177,18 +269,33 @@
         ["hazard", "dn", "dsb", "**Tall grass** hides a drainage ditch, and a mount stumbles badly."],
         ["hazard", "d", "dsb", "**Hot, oppressive weather** wears down the party and their animals."],
         ["hazard", "n", "dsb", "A **thick ground mist** hides the road, and the party drifts off course."],
+        ["hazard", "dn", "dsb", "A **stampede** of wild horses or bison thunders past, and the party is in the way."],
+        ["hazard", "dn", "ds", "A **lightning strike** splits a lone tree nearby, and the air crackles with static."],
+        ["hazard", "dn", "ds", "A **colony of burrows** riddles the ground, perfect for snapping a horse's leg."],
+        ["hazard", "d", "dsb", "A **dust storm** rises off dry fields and turns noon to dusk."],
         ["object", "dn", "d", "An **ancient standing stone** rises from the grass, covered in worn runes, and hums faintly when touched."],
         ["object", "d", "ds", "The **ruins of a farmstead**, with a well full of something that does not look like water."],
         ["object", "dn", "dsb", "A **burial mound**, grassed over, with a few fresh flowers on top."],
         ["object", "dn", "sb", "A **wayside shrine** with a lantern and a small offering box."],
         ["object", "dn", "ds", "A **broken wagon**, its team gone, with a cargo of spilled grain."],
         ["object", "d", "ds", "A **scarecrow** in an overgrown field, wearing a surprisingly fine cloak."],
+        ["object", "dn", "dsb", "A **ring of flattened grass** marks where something enormous slept."],
+        ["object", "n", "ds", "A **solitary lantern** burns in the middle of the plain, with no one near it."],
+        ["object", "dn", "sb", "A **toll booth** stands across the road, its keeper bored and open to bribes."],
+        ["object", "dn", "dsb", "A **lone oak** in the middle of the plain is hung with ribbons, bells, and an old, frayed noose."],
         ["event", "d", "sb", "A **travelling fair** has set up outside a village with jugglers and a fortune teller who knows the party's names."],
         ["event", "dn", "b", "A **wedding procession** winds along the road with music, dancing, and plenty of food."],
         ["event", "n", "d", "A **meteor shower** lights the sky, and one star falls closer than the rest."],
         ["event", "dn", "sb", "A **patrol of mounted riders** asks the party's business and warns of bandits ahead."],
         ["event", "d", "sb", "A **shepherd** guides a flock along the road and offers milk and cheese."],
         ["event", "dn", "b", "A **merchant caravan** stops for the night at a well-worn rest area."],
+        ["event", "d", "ds", "A **lone rider** gallops past without a word, and a second follows a minute later."],
+        ["event", "n", "sb", "A **circle of torches** surrounds a stone, and chanting carries on the wind."],
+        ["event", "dn", "d", "A **herd of wild horses** stands motionless on a rise, every one of them watching the party."],
+        ["event", "n", "ds", "**Fireflies** gather in a dense, glowing cloud over a single spot in the grass, and stay there."],
+        ["event", "dn", "ds", "A **farmer's child** runs up breathless, begging for help with something in the barn."],
+        ["event", "n", "sb", "**Drovers** bed down their cattle for the night, and one of them sings to keep the herd calm."],
+        ["event", "d", "d", "A **circling flock of crows** marks something dead or dying in the tall grass ahead."],
         ["sound", "d", "dsb", "**Wind rustles** through the long grass in endless waves."],
         ["sound", "d", "dsb", "**Insects hum** and chirp in the warm air."],
         ["sound", "n", "dsb", "**Crickets chirp** in the dark, and a night bird calls."],
@@ -196,17 +303,24 @@
         ["sound", "dn", "d", "**Thunder rolls** far off over the horizon."],
         ["sound", "dn", "b", "**Hooves, wheels, and shouted greetings** along the road."],
         ["sound", "n", "ds", "A **lone wolf howls** from a distant hill."],
+        ["sound", "dn", "dsb", "The **grass rustles** behind the party, and the sound stops when they stop."],
+        ["sound", "dn", "ds", "A **hawk's thin cry** from high above the grass."],
+        ["sound", "d", "sb", "**Scythes swish** and harvesters sing in rhythm in a nearby field."],
         ["smell", "d", "dsb", "**Sun-warmed grass and wildflowers**, sweet and dry."],
         ["smell", "dn", "dsb", "**Rain on the wind**, still miles away."],
         ["smell", "dn", "sb", "**Cattle, hay, and woodsmoke** from a nearby farm."],
         ["smell", "dn", "b", "**Baking bread and roasting meat** from a roadside stall."],
         ["smell", "dn", "ds", "The **acrid smell of smoke**, though no fire is in sight."],
-        ["smell", "n", "dsb", "**Cool, damp earth** and the sweet smell of dew."]
+        ["smell", "n", "dsb", "**Cool, damp earth** and the sweet smell of dew."],
+        ["smell", "dn", "d", "**Crushed sage** and dry earth on the wind."],
+        ["smell", "d", "sb", "**Fresh-cut hay** drying in long rows."],
+        ["smell", "dn", "dsb", "**Musky animal scent** from a herd that passed through recently."]
       ]
     },
 
     hill: {
       label: "Hills",
+      tags: ["temperate", "wild", "highland"],
       entries: [
         ["hazard", "dn", "dsb", "A **landslide** rumbles down the slope as rain softens the soil."],
         ["hazard", "dn", "ds", "A **hidden pit** has been dug in the path and covered with branches."],
@@ -214,18 +328,32 @@
         ["hazard", "dn", "ds", "A **steep, loose scree slope** forces the party to climb on hands and knees."],
         ["hazard", "d", "dsb", "A **sudden downpour** turns the path to slick mud."],
         ["hazard", "n", "dsb", "**Bogs hide among the hollows**, nearly invisible by moonlight."],
+        ["hazard", "dn", "dsb", "A **swarm of biting flies** rises from a brackish pool, driving mounts to panic."],
+        ["hazard", "d", "sb", "A **rolling boulder** breaks loose from a slope above and gathers speed."],
+        ["hazard", "dn", "ds", "An **old mine shaft**, its cover rotted through, gapes in the heather beside the path."],
+        ["hazard", "dn", "dsb", "A **rain-swollen stream** fills a ford that was knee-deep yesterday."],
         ["object", "dn", "d", "A **barrow mound** stands atop a hill, its stone door recently disturbed from the inside."],
         ["object", "d", "ds", "A **hilltop watchtower**, long abandoned, with a cellar full of old crates."],
         ["object", "dn", "dsb", "A **stone circle** crowns the hill, and one stone is missing."],
         ["object", "dn", "sb", "A **shepherd's hut** with a fire still warm and a half-eaten stew."],
         ["object", "dn", "ds", "A **rusted helm** sticks out of the turf, bearing the crest of a forgotten house."],
         ["object", "dn", "dsb", "A **cairn** stands at the crest of a hill, with a name scratched into its top stone."],
+        ["object", "d", "ds", "A **collapsed mine entrance** has been shored up with fresh timbers on the inside."],
+        ["object", "n", "ds", "A **hillside of carved faces** catches the moonlight, their expressions different by night."],
+        ["object", "dn", "sb", "A **market cross** stands where two hill roads meet, its steps worn hollow and chalked with prices."],
+        ["object", "dn", "dsb", "A **dry-stone wall** runs straight over the hills for miles, and one stretch has been knocked down from the far side."],
         ["event", "d", "sb", "A **border dispute** between two villages is about to turn violent, and both sides want the party as witnesses."],
         ["event", "dn", "b", "A **shepherd's festival** fills a hillside village with torchlight, music, and roasting meat."],
         ["event", "d", "sb", "A **farmer** looks for his lost sheep and offers a modest reward and a place to rest."],
         ["event", "dn", "b", "A **dwarven mining crew** carries ore down a hillside path, glad of guards and generous with ale."],
         ["event", "n", "ds", "**Bandits** hold a small hill fort and demand a toll from anyone passing below."],
         ["event", "dn", "sb", "A **traveling priest** blesses wayside shrines and knows the history of every ruin."],
+        ["event", "d", "ds", "A **wild herd of goats** pours over a ridge, followed by a frantic goatherd."],
+        ["event", "n", "sb", "A **signal fire** flares on a distant summit, answered by another miles away."],
+        ["event", "dn", "d", "A **riderless pony** grazes by the path, its saddlebags full of coins of an unfamiliar minting."],
+        ["event", "n", "d", "**Lights move** around a barrow on a far hilltop, appearing one by one and winking out together."],
+        ["event", "dn", "ds", "A **young shepherd** asks the party to help rescue a ewe stuck on a ledge."],
+        ["event", "d", "d", "A **hawk drops a dead adder** at the party's feet, circles once, and flies off."],
         ["sound", "d", "dsb", "**Wind whistles** over the crests and through the gorse."],
         ["sound", "dn", "sb", "A **shepherd's whistle** and the distant bark of a dog."],
         ["sound", "n", "dsb", "**An owl screeches** from a crag overhead."],
@@ -233,17 +361,24 @@
         ["sound", "dn", "b", "**Mule bells and wagon creaks** along the ridge road."],
         ["sound", "dn", "dsb", "**Rocks tumble** somewhere on the slope above."],
         ["sound", "d", "d", "A **lone horn call** echoes between hills, answered by nothing."],
+        ["sound", "n", "dsb", "**Something coughs** in the dark, close and heavy."],
+        ["sound", "dn", "ds", "A **stream chuckles** down a stony gully out of sight."],
+        ["sound", "d", "sb", "**Church bells** ring from a village tucked into a fold of the hills."],
         ["smell", "d", "dsb", "**Heather and wild thyme** crushed underfoot."],
         ["smell", "dn", "sb", "**Peat smoke** from a hillside cottage."],
         ["smell", "dn", "ds", "**Wet sheep and damp wool**, the unmistakable smell of a flock."],
         ["smell", "dn", "b", "**Fresh bread and boiling stew** from a village on the slope."],
         ["smell", "dn", "d", "The **mineral tang** of freshly broken stone."],
-        ["smell", "n", "dsb", "**Cold, damp earth** and the faintest hint of decay from an old burial."]
+        ["smell", "n", "dsb", "**Cold, damp earth** and the faintest hint of decay from an old burial."],
+        ["smell", "dn", "dsb", "**Gorse blossom**, sweet like coconut, on the air."],
+        ["smell", "dn", "dsb", "**Wet bracken and moss** after the rain."],
+        ["smell", "dn", "sb", "**Sheep dip and tar** from a pen beside the track."]
       ]
     },
 
     mountain: {
       label: "Mountains",
+      tags: ["cold", "wild", "highland"],
       entries: [
         ["hazard", "d", "dsb", "An **avalanche** begins above the party. A roar, a cloud of snow, and a few seconds to find cover."],
         ["hazard", "dn", "dsb", "A **narrow ledge** crumbles under the weight of the party's pack animals."],
@@ -251,18 +386,31 @@
         ["hazard", "dn", "ds", "**Thin air** at high altitude leaves everyone dizzy, and the pack animals refuse to climb."],
         ["hazard", "dn", "dsb", "**Loose rock** slides under the party's feet on a steep scramble."],
         ["hazard", "d", "sb", "A **rockslide** has blocked the road, stranding travelers on both sides."],
+        ["hazard", "dn", "dsb", "A **flash flood** surges down a dry gorge, carrying gravel and splintered wood."],
+        ["hazard", "n", "ds", "**Avalanche conditions** worsen as snow loads the slope above the camp."],
+        ["hazard", "dn", "ds", "A **snow-choked pass** forces the party to dig through drifts taller than they are."],
+        ["hazard", "d", "dsb", "A **cloud rolls up** from the valley, and the cliff edge is suddenly somewhere close and invisible."],
         ["object", "dn", "d", "A **sealed cave mouth** hides a long-lost dwarven vault bearing the old clan sigil."],
         ["object", "d", "ds", "A **frozen waterfall** hides a small shrine behind a curtain of ice."],
         ["object", "dn", "dsb", "A **rope bridge** spans a gorge, its planks gray with age."],
         ["object", "dn", "ds", "A **frozen climber**, still roped to a pitch, clutches a carved stone."],
         ["object", "dn", "sb", "A **waystation hut** stocked with firewood and dried meat, with a ledger of previous travelers."],
         ["object", "dn", "dsb", "A **cairn** marks the highest point of the pass, with a scatter of small offerings."],
+        ["object", "d", "d", "A **vein of glittering ore** breaks the surface, and fresh pick marks suggest it was found recently."],
+        ["object", "n", "ds", "A **dwarven door** set into the cliff face, its runes cold to the touch."],
+        ["object", "dn", "sb", "A **toll gate and guardhouse** bar the pass road, with a ledger of everyone who went through this week."],
+        ["object", "dn", "dsb", "A **chain bolted into the rock** runs up a sheer section, worn bright by many hands."],
         ["event", "dn", "b", "A **mountain festival** celebrates the opening of the pass with horns, goat races, and lots of beer."],
         ["event", "dn", "sb", "A **border patrol** guards a narrow pass, wanting to know where the party is headed and why."],
         ["event", "d", "sb", "A **dwarf prospector** with a mule offers to sell a treasure map and insists it is genuine."],
         ["event", "dn", "b", "A **merchant train** winds along a mountain road, with guards on every switchback."],
         ["event", "n", "ds", "A **lone monk** climbs toward a monastery in the dark and asks for an escort."],
         ["event", "dn", "dsb", "A **thunderstorm** gathers around the peaks, with lightning striking close."],
+        ["event", "d", "ds", "A **rescue party** searches for a lost climber and offers coin for any sign."],
+        ["event", "n", "dsb", "A **dragon's shadow** passes across the moon, though no beast is visible."],
+        ["event", "dn", "d", "A **lone goat with a bell** picks its way down from the peaks and follows the party, bleating."],
+        ["event", "dn", "ds", "A **snow-blind traveler** gropes along the path, calling out a name."],
+        ["event", "d", "b", "**Pilgrims** crowd the path to a mountain shrine, singing hymns between gasps for breath."],
         ["sound", "dn", "dsb", "**Wind roars** through the passes and along the cliffs."],
         ["sound", "dn", "ds", "A **distant rumble** of falling rock or ice."],
         ["sound", "d", "dsb", "**An eagle's cry** echoes across the valley."],
@@ -270,17 +418,24 @@
         ["sound", "dn", "sb", "**Mule bells** and the clink of picks from a mining camp."],
         ["sound", "dn", "b", "**Horns echo** between the peaks, announcing a caravan or festival."],
         ["sound", "n", "dsb", "The **crack and groan of ice** settling in the cold."],
+        ["sound", "dn", "dsb", "**Something roars** far below, a deep and resonant sound."],
+        ["sound", "dn", "ds", "**Meltwater thunders** down a hidden channel inside the rock."],
+        ["sound", "n", "sb", "**Temple chimes** drift down from a monastery clinging to the cliffs above."],
         ["smell", "dn", "dsb", "**Thin, cold air** that smells of snow and stone."],
         ["smell", "d", "dsb", "**Pine resin** carried up from the valley below."],
         ["smell", "dn", "sb", "**Woodsmoke and roasting goat** from a mountain hut."],
         ["smell", "dn", "ds", "A **whiff of sulfur** from a hot spring or vent."],
         ["smell", "dn", "b", "**Mules, leather, and sweat** from a heavily laden caravan."],
-        ["smell", "n", "dsb", "**Frost and cold iron**, sharp and clean."]
+        ["smell", "n", "dsb", "**Frost and cold iron**, sharp and clean."],
+        ["smell", "dn", "d", "**Snowmelt and wet lichen** on cold stone."],
+        ["smell", "dn", "dsb", "The **sharp tang of ozone** from a storm gathering around the peaks."],
+        ["smell", "dn", "sb", "**Butter lamps and juniper smoke** from a herders' camp."]
       ]
     },
 
     swamp: {
       label: "Swamp",
+      tags: ["wet", "wild", "rot"],
       entries: [
         ["hazard", "dn", "dsb", "**Thick mud** pulls at every step, and mounts and wagons risk getting mired."],
         ["hazard", "dn", "dsb", "A **cloud of biting insects** swarms the party, carrying fever."],
@@ -288,18 +443,31 @@
         ["hazard", "n", "dsb", "**Fog and darkness** hide the path across the marsh, and one wrong step means a swim in cold, foul water."],
         ["hazard", "dn", "ds", "**Sucking quagmire** hides under a mat of floating weed."],
         ["hazard", "d", "dsb", "**Stifling humidity** drains the party's strength by midday."],
+        ["hazard", "dn", "dsb", "A **swarm of leeches** drops from the canopy, and bites are hard to stanch."],
+        ["hazard", "n", "ds", "**Will-o'-wisps** lure the unwary off the path toward deeper water."],
+        ["hazard", "dn", "ds", "A **snapping turtle** the size of a shield lurks in the shallows where the party must wade."],
+        ["hazard", "dn", "dsb", "**Floating logs** used as a crossing roll the moment weight is put on them."],
         ["object", "dn", "d", "A **sunken temple** juts out of the muck, its upper floors still dry."],
         ["object", "dn", "ds", "A **drowned corpse** floats face-up, clutching a sealed tube."],
         ["object", "dn", "dsb", "A **rotting boardwalk** winds across the bog, with fresh planks nailed to the oldest sections."],
         ["object", "dn", "sb", "A **fisher's skiff**, tied to a stake, with a basket of strange, glittering eels."],
         ["object", "n", "ds", "A **witch's hut on stilts**, with lamps in the windows and a cauldron on the porch."],
         ["object", "dn", "dsb", "A **mossy statue** of a weeping figure sinks slowly into the water."],
+        ["object", "d", "ds", "A **hollow cypress** stands apart from the others, with carvings around a hidden opening."],
+        ["object", "n", "dsb", "A **trail of fresh, three-toed prints** crosses a mudbank and disappears into the water."],
+        ["object", "dn", "sb", "A **line of reed charms** strung across the channel marks the edge of a village's fishing waters."],
+        ["object", "d", "ds", "A **sunken rowboat** lies in clear water, a strongbox still chained to its bench."],
         ["event", "dn", "b", "A **floating market** of linked boats drifts through the mist, where almost anything can be bought."],
         ["event", "dn", "sb", "A **funeral procession** poles through the water in lantern-lit boats, inviting the party to share the rite."],
         ["event", "d", "sb", "A **swamp trader** poles a flat-bottomed boat between villages, selling fish and strange herbs."],
         ["event", "dn", "b", "A **bog village** on stilts welcomes strangers with suspicion and a hot stew."],
         ["event", "n", "ds", "**Poachers** have laid snares along a boardwalk and want no witnesses."],
         ["event", "dn", "d", "A **lone alchemist** collects specimens and warns the party about the plants they have touched."],
+        ["event", "d", "ds", "A **green heron** rises from the reeds and flies ahead, repeatedly, as if leading the party."],
+        ["event", "n", "sb", "A **drumbeat** carries across the marsh, and torchlight flickers between the trees."],
+        ["event", "dn", "d", "A **massive alligator** basks on a mudbank and does not move as the party passes, though its eyes follow them."],
+        ["event", "dn", "ds", "A **corpse candle** drifts above the water and stops over one spot, as if waiting for someone to dig."],
+        ["event", "d", "sb", "**Frog-catchers** wade the shallows with nets and sacks and offer a share of the catch for help."],
         ["sound", "dn", "dsb", "**Frogs croak** in a thousand-throated chorus."],
         ["sound", "dn", "dsb", "A **loud splash** in the reeds, then nothing."],
         ["sound", "n", "dsb", "**Insects whine** in the dark, drowning out all other sound."],
@@ -307,18 +475,25 @@
         ["sound", "n", "d", "A **low moan** that might be wind through reeds, or something else."],
         ["sound", "dn", "sb", "The **slap of poles** and the creak of boats on water."],
         ["sound", "dn", "b", "**Calls and songs** echo between the stilt houses."],
+        ["sound", "dn", "dsb", "**Something sighs** nearby, long and wet."],
+        ["sound", "n", "ds", "A **bittern booms** in the reeds, deep as a struck drum."],
+        ["sound", "d", "sb", "**Laughter and splashing** from children fishing off a boardwalk."],
         ["smell", "dn", "dsb", "**Rotting vegetation and stagnant water**, thick and sweet."],
         ["smell", "dn", "ds", "A **rotten egg smell** of sulfur and methane from the bog."],
         ["smell", "dn", "sb", "**Smoked fish and woodsmoke** from a village on stilts."],
         ["smell", "dn", "b", "**Spices, wet rope, and boiling stew** from the floating stalls."],
         ["smell", "n", "dsb", "**Sweet, cloying flowers** that bloom only after dark."],
-        ["smell", "dn", "d", "A **sharp, chemical stench** that burns the nose."]
+        ["smell", "dn", "d", "A **sharp, chemical stench** that burns the nose."],
+        ["smell", "d", "dsb", "**Hot mud and algae** steaming under the sun."],
+        ["smell", "dn", "dsb", "**Peat smoke** curling from a fire that smolders underground."],
+        ["smell", "dn", "ds", "**Wild mint and marsh marigold** on a rare patch of firm ground."]
       ]
     },
 
     underground: {
       label: "Underground",
       indoors: true,
+      tags: ["cave", "dark", "stone"],
       entries: [
         ["hazard", "dn", "dsb", "A **cave-in** drops rubble in the passage behind the party, cutting off the way back."],
         ["hazard", "dn", "dsb", "**Poisonous gas** seeps from a crack in the rock, making torches burn strangely."],
@@ -326,18 +501,31 @@
         ["hazard", "dn", "dsb", "A **flooded passage** forces the party to swim or find another way."],
         ["hazard", "dn", "ds", "**Slick, glowing fungus** coats the floor, and every step threatens a fall."],
         ["hazard", "dn", "dsb", "A **low ceiling** forces the party to crawl, with a sinking feeling that the way back is shrinking."],
+        ["hazard", "dn", "dsb", "A **ledge collapses** underfoot, and the party's light swings wildly over a drop."],
+        ["hazard", "n", "ds", "**Fungus spores** bloom when disturbed, filling the tunnel with choking dust."],
+        ["hazard", "dn", "ds", "A **steam vent** hisses open in the tunnel floor, scalding anyone standing over it."],
+        ["hazard", "dn", "dsb", "**Razor-sharp crystals** line a narrow squeeze, slicing clothing and skin."],
         ["object", "dn", "d", "A **glowing crystal cavern** fills the passage with an eerie blue light, and the stones hum when touched."],
         ["object", "dn", "ds", "An **abandoned mining camp** with tools, a half-finished meal, and fresh claw marks on the walls."],
         ["object", "dn", "dsb", "A **carved waymarker** in Dwarvish or Undercommon points down a side tunnel."],
         ["object", "dn", "sb", "A **lantern post**, lit and recently trimmed, marks a trade route."],
         ["object", "dn", "ds", "A **mushroom garden**, tended with care, with strange blue caps in neat rows."],
         ["object", "dn", "d", "A **still, black pool** reflects the party but not the ceiling."],
+        ["object", "dn", "dsb", "A **natural bridge of stone** arches over a rushing underground river."],
+        ["object", "n", "ds", "A **pile of bones** has been arranged into a careful spiral, with a single coin at its center."],
+        ["object", "dn", "sb", "A **skull on a pole** marks a duergar toll post, with a slot for coins and a warning carved below."],
+        ["object", "dn", "sb", "A **rope-and-pulley lift** descends into a cavern, crates creaking up and down on it."],
         ["event", "dn", "b", "An **underground market** in a huge cavern lights the darkness with thousands of lanterns."],
         ["event", "dn", "sb", "A **tunnel brawl** between two rival gangs blocks the passage, and both sides try to recruit the party."],
         ["event", "dn", "sb", "**Duergar merchants** haul a cart loaded with iron goods and haggle fiercely."],
         ["event", "dn", "b", "A **deep gnome caravan** passes through, led by a fussy guide with a lantern on a long pole."],
         ["event", "dn", "ds", "A **lost surface-dweller**, thin and exhausted, begs for water and a way home."],
         ["event", "dn", "d", "A **tremor** shakes the tunnels, loosening dust and rock from the ceiling."],
+        ["event", "d", "ds", "A **faint light** flickers at the far end of the passage, then goes out."],
+        ["event", "n", "dsb", "A **distant chanting** echoes through the stone, rhythmic and old."],
+        ["event", "dn", "d", "**Every light dies at once** for a single heartbeat, then flares back as if nothing happened."],
+        ["event", "dn", "ds", "A **myconid** stands in the path and releases a puff of spores that carries an image of danger ahead."],
+        ["event", "dn", "sb", "A **prisoner caravan** of drow passes, and one of the captives meets the party's eyes."],
         ["sound", "dn", "dsb", "**Dripping water** echoes through the tunnels."],
         ["sound", "dn", "dsb", "A **distant, rhythmic tapping**, which stops when the party stops."],
         ["sound", "dn", "ds", "A **skittering of claws** just beyond the light."],
@@ -345,18 +533,25 @@
         ["sound", "dn", "sb", "**Hammering and the ring of anvils** from a deep forge."],
         ["sound", "dn", "b", "A **hum of many voices** carries up from a cavern below."],
         ["sound", "dn", "dsb", "**Echoing footsteps** that are not the party's own."],
+        ["sound", "n", "ds", "**Something breathes** in the dark ahead, slow and regular."],
+        ["sound", "dn", "ds", "**Water roars** from an underground waterfall somewhere ahead."],
+        ["sound", "dn", "sb", "The **squeal of cart wheels** on rails in a nearby mine."],
         ["smell", "dn", "dsb", "**Damp stone and cold earth**, with a faint mineral tang."],
         ["smell", "dn", "ds", "The **musty reek of bat guano**."],
         ["smell", "dn", "sb", "**Hot metal and coal smoke** from a distant forge."],
         ["smell", "dn", "b", "**Roasting mushrooms and strong spirits** from a cavern tavern."],
         ["smell", "dn", "d", "A **sickly sweet stink** of something long dead."],
-        ["smell", "dn", "dsb", "**Sulfur** drifts up from a deeper level."]
+        ["smell", "dn", "dsb", "**Sulfur** drifts up from a deeper level."],
+        ["smell", "dn", "dsb", "**Wet clay and mold**, thick in a narrow crawlway."],
+        ["smell", "dn", "ds", "The **earthy sweetness** of a vast fungal forest."],
+        ["smell", "dn", "sb", "**Lamp oil and unwashed bodies** from a passing patrol."]
       ]
     },
 
     dungeon: {
       label: "Dungeon",
       indoors: true,
+      tags: ["built", "dark", "stone"],
       entries: [
         ["hazard", "dn", "dsb", "A **pressure plate** in the floor triggers darts from hidden holes in the walls."],
         ["hazard", "dn", "dsb", "A **swinging blade trap** sweeps across the corridor at knee height."],
@@ -364,6 +559,10 @@
         ["hazard", "dn", "dsb", "A **rusted portcullis** crashes down behind the party, sealing the way back."],
         ["hazard", "dn", "d", "**Poison gas** has built up in a sealed room and billows out when the door is opened."],
         ["hazard", "dn", "sb", "An **alarm glyph** on the door will alert the inhabitants if anyone touches it."],
+        ["hazard", "dn", "dsb", "A **swinging pendulum** scythes across the hall at irregular intervals."],
+        ["hazard", "n", "ds", "**Everburning torches** gutter and flare, revealing a pressure plate under the dust."],
+        ["hazard", "dn", "dsb", "A **sloped corridor** turns slick with oil from a hidden reservoir, and something heavy starts rolling down from the top."],
+        ["hazard", "dn", "ds", "A **cursed doorway** drains warmth and courage from anyone who passes through without speaking a password."],
         ["object", "dn", "dsb", "A **locked, iron-bound chest** sits in an alcove, its lock suspiciously clean."],
         ["object", "dn", "dsb", "A **toppled statue** has a hollow base that holds a small key."],
         ["object", "dn", "ds", "A **stained altar** bears a ritual dagger and a bowl of fresh offerings."],
@@ -371,6 +570,10 @@
         ["object", "dn", "sb", "A **weapon rack** and a barrel of stale rations were left by recent occupants."],
         ["object", "dn", "dsb", "A **mural** depicts the dungeon's builder, with one panel scratched out."],
         ["object", "dn", "b", "A **guardroom table** holds a half-played card game and stacks of coins."],
+        ["object", "dn", "dsb", "A **stone fountain** still trickles clear water, though the source is nowhere in sight."],
+        ["object", "n", "ds", "A **cracked mirror** in a gilded frame reflects the corridor a moment too slowly."],
+        ["object", "dn", "ds", "A **lever** set into the wall is labeled in a dead language, with scratch marks around it from many attempts."],
+        ["object", "dn", "dsb", "A **collapsed bookcase** spills moldering tomes, one of them bound in an odd, scaly leather."],
         ["event", "dn", "d", "The **walls shift** as a section of the dungeon slowly rearranges itself."],
         ["event", "dn", "d", "A **ghostly figure** crosses the corridor, ignores the party, and vanishes through a wall."],
         ["event", "dn", "ds", "A **prisoner** in a cell begs to be freed and claims to know the way out."],
@@ -378,6 +581,10 @@
         ["event", "dn", "b", "A **roll call** in a guard room: a sergeant barks orders at assembled soldiers."],
         ["event", "dn", "b", "**Alarm bells** ring through the halls, and the dungeon begins to mobilize."],
         ["event", "dn", "ds", "A **rival adventuring party** loots a nearby room and wants to talk or compete."],
+        ["event", "d", "sb", "A **door slams** somewhere deeper in, and the sound of running feet approaches."],
+        ["event", "n", "dsb", "**Water drips** in time with a faint, buried heartbeat."],
+        ["event", "dn", "d", "A **torch on the wall** lights itself as the party approaches, and the next one down the corridor follows."],
+        ["event", "dn", "sb", "**Two guards** argue about their wages behind a door, unaware that anyone is listening."],
         ["sound", "dn", "dsb", "**Dripping water** echoes through the corridors."],
         ["sound", "dn", "dsb", "**Chains rattle** behind a closed door."],
         ["sound", "dn", "d", "A **low groan** rises from somewhere far below."],
@@ -385,17 +592,24 @@
         ["sound", "dn", "b", "**Marching boots** and shouted orders echo down the hall."],
         ["sound", "dn", "sb", "A **muffled chant** drifts up from a lower level."],
         ["sound", "dn", "ds", "**Scratching** moves around inside the walls."],
+        ["sound", "n", "dsb", "A **heavy door creaks** open, and then closes again."],
+        ["sound", "dn", "ds", "**Grinding stone**, as if a heavy block is being dragged somewhere nearby."],
+        ["sound", "dn", "sb", "**Laughter and rattling dice** from a guard post around the corner."],
         ["smell", "dn", "dsb", "**Damp stone and mildew**, thick in the stale air."],
         ["smell", "dn", "d", "**Dust and the dry decay** of a sealed tomb."],
         ["smell", "dn", "sb", "**Torch smoke and old sweat** from recent occupants."],
         ["smell", "dn", "dsb", "**Rotting flesh** from a nearby charnel room."],
         ["smell", "dn", "b", "**Stew and cheap ale** from a guard room."],
-        ["smell", "dn", "ds", "**Sulfur and burnt hair** hang around an old brazier."]
+        ["smell", "dn", "ds", "**Sulfur and burnt hair** hang around an old brazier."],
+        ["smell", "dn", "ds", "**Old blood and rust** on the bars of an empty cell."],
+        ["smell", "dn", "dsb", "**Lamp oil** spilled recently on the flagstones."],
+        ["smell", "dn", "sb", "**Wet dog** from the kennels of guard beasts."]
       ]
     },
 
     urban: {
       label: "City",
+      tags: ["built", "crowded", "stone"],
       entries: [
         ["hazard", "dn", "dsb", "A **building fire** spreads from a rooftop to the street, with neighbors trapped inside."],
         ["hazard", "dn", "sb", "A **runaway cart** barrels down the street, scattering pedestrians."],
@@ -403,18 +617,32 @@
         ["hazard", "dn", "dsb", "**Slick cobbles** and an open sewer grate threaten to send someone sprawling."],
         ["hazard", "dn", "b", "A **crowd crush** at a narrow gate pushes the party along against their will."],
         ["hazard", "n", "ds", "A **dark, unlit alley** where something is waiting."],
+        ["hazard", "dn", "sb", "A **wagon of barrels** tips on a corner, rolling cargo into the street."],
+        ["hazard", "d", "dsb", "A **loose roof tile** clatters down, narrowly missing a passerby."],
+        ["hazard", "dn", "ds", "A **rotten stair** on an outside tenement staircase gives way underfoot."],
+        ["hazard", "d", "dsb", "A **chamber pot** empties from an upper window with a belated shout of warning."],
         ["object", "dn", "d", "A **hidden door** in an empty alley stands slightly ajar with a draft of cold air."],
         ["object", "dn", "ds", "A **bloodied note** lies on the cobbles naming an address and a time only minutes away."],
         ["object", "dn", "dsb", "A **notice board** is plastered with bounties, rumors, and a poster with one of the party's faces."],
         ["object", "dn", "sb", "A **street shrine** with candles, flowers, and a coin purse left as an offering."],
         ["object", "n", "ds", "A **dropped coin purse** sits conspicuously in the middle of the road."],
         ["object", "d", "ds", "A **boarded-up shop**, its sign still swinging, with fresh footprints on the dusty floor."],
+        ["object", "dn", "dsb", "A **handcart of lanterns** sits unattended, still lit and warm."],
+        ["object", "n", "sb", "A **single lit window** high above, and a silhouette watching the street."],
+        ["object", "d", "sb", "A **market stall** stands unattended, its owner nowhere in sight and its goods unguarded."],
+        ["object", "dn", "dsb", "**Chalk symbols** in thieves' cant on a doorframe mark the house as an easy target."],
         ["event", "d", "b", "A **public execution** draws a huge crowd, and the condemned shouts a name the party knows."],
         ["event", "dn", "b", "A **festival parade** fills the streets with costumes and music, perfect cover for a pickpocket or an assassin."],
         ["event", "n", "d", "A **bell tolls in the dead of night**, shutters close, and every light in the street goes out at once."],
         ["event", "dn", "dsb", "A **town guard patrol** stops the party and asks to see their weapons permits."],
         ["event", "n", "ds", "A **thieves' guild enforcer** approaches the party with a polite, firm request for a toll."],
         ["event", "d", "sb", "A **pickpocket** brushes past in the crowd and vanishes down an alley."],
+        ["event", "d", "ds", "A **crier** announces a reward for information, and the description sounds a little like someone in the party."],
+        ["event", "n", "b", "A **brawl spills** from a tavern door, and the watch is slow to respond."],
+        ["event", "dn", "d", "A **masked figure** on a rooftop raises a hand in greeting to the party, then vanishes over the ridge."],
+        ["event", "dn", "ds", "A **lost child** tugs at a sleeve, asking for help finding home, and gives an address that no longer exists."],
+        ["event", "n", "sb", "A **lamplighter** pauses on a ladder to warn the party away from a particular street tonight."],
+        ["event", "n", "sb", "A **noble's carriage** stops beside the party, and a gloved hand beckons from the window."],
         ["sound", "dn", "sb", "**Street vendors cry** their wares over the clatter of carts."],
         ["sound", "dn", "b", "The **roar of a crowd**, a thousand voices overlapping."],
         ["sound", "n", "dsb", "**Distant bells** chime the hour."],
@@ -422,12 +650,132 @@
         ["sound", "dn", "dsb", "A **dog barks** somewhere, and another answers."],
         ["sound", "dn", "sb", "**Hammers and sawing** from a nearby workshop."],
         ["sound", "n", "ds", "A **muffled argument** behind a shuttered window."],
+        ["sound", "dn", "dsb", "**Splashing water** from a rooftop cistern, and a voice cursing softly."],
+        ["sound", "d", "d", "**Shutters bang** in the wind along an empty street."],
+        ["sound", "dn", "ds", "A **lone fiddler** plays a sad tune from a window somewhere above."],
+        ["sound", "d", "b", "A **town crier's bell** clangs over the noise of the square."],
         ["smell", "dn", "sb", "**Fresh bread** drifts from a bakery."],
         ["smell", "dn", "dsb", "The **stink of an open gutter**, thick enough to taste."],
         ["smell", "dn", "b", "**Spiced meat, smoke, and unwashed crowds** at a market."],
         ["smell", "n", "ds", "**Stale ale and old tobacco** from a nearby tavern."],
         ["smell", "dn", "dsb", "**Horse dung and hay** from the stables."],
-        ["smell", "dn", "d", "A **tang of smoke and charred wood** from a burned building."]
+        ["smell", "dn", "d", "A **tang of smoke and charred wood** from a burned building."],
+        ["smell", "dn", "ds", "**Damp plaster and mildew** from an abandoned house."],
+        ["smell", "d", "sb", "**Tanning vats and dye pits**, sharp enough to sting the eyes."],
+        ["smell", "dn", "dsb", "**Perfume and expensive candles** drift from an open window in a wealthy quarter."]
+      ]
+    },
+
+    tundra: {
+      label: "Tundra",
+      tags: ["cold", "wild", "open"],
+      entries: [
+        ["hazard", "dn", "dsb", "A **late spring thaw** turns the ground to sucking mud, and wheels and boots alike are lost to it."],
+        ["hazard", "dn", "dsb", "**Frozen ground** cracks underfoot with a sound like breaking glass, and a sinkhole opens up."],
+        ["hazard", "d", "dsb", "**Clouds of midges** swarm the party so thickly that breathing becomes difficult."],
+        ["hazard", "n", "dsb", "The **wind picks up** and drives stinging snow or sleet into every exposed face."],
+        ["hazard", "dn", "ds", "A **muskeg bog** hides beneath a crust of frost, and a mount breaks through up to its chest."],
+        ["hazard", "d", "dsb", "The **sun reflects off still water**, dazzling anyone without a hood or eye protection."],
+        ["hazard", "dn", "dsb", "A **shelf of permafrost** collapses into a ravine, taking a stretch of trail with it."],
+        ["hazard", "n", "ds", "**Freezing fog** settles in low ground, and the party's lanterns do little to pierce it."],
+        ["hazard", "d", "dsb", "**Meltwater** has carved a channel across the route, too cold to wade for long."],
+        ["hazard", "dn", "ds", "**Wolverine tracks** circle the camp, and any food left out is gone or fouled."],
+        ["object", "dn", "d", "A **curious mound** of stones and antlers marks a grave or a cache, and the ravens circling it seem to be waiting."],
+        ["object", "dn", "ds", "An **abandoned sled** rests against a rock, its harnesses cut, its cargo intact."],
+        ["object", "dn", "dsb", "A **hut of turf and bone** stands half-sunk in the earth, its door still sound."],
+        ["object", "dn", "sb", "A **trapper's line** runs between stakes, with a few frozen pelts still caught in the snares."],
+        ["object", "d", "ds", "A **herd of reindeer** grazes on a distant ridge, and one wears a collar with a bell."],
+        ["object", "n", "ds", "A **glowing patch of lichen** lights a shallow cave, revealing a painted handprint on the wall."],
+        ["object", "dn", "dsb", "A **wrecked balloon or glider** lies in a gully, its fabric stiff with frost."],
+        ["object", "d", "d", "A **solitary flower** blooms from a patch of bare ground, out of season and oddly warm to the touch."],
+        ["object", "dn", "sb", "A **row of smoking racks** heavy with fish stands at the edge of a camp."],
+        ["object", "dn", "dsb", "A **standing stone** leans in the frozen ground, carved with a running herd of deer."],
+        ["event", "d", "sb", "A **migrating herd** of caribou or musk oxen crosses the plain, and hunters follow close behind."],
+        ["event", "dn", "d", "A **lone wanderer** approaches the fire at night and speaks in a language nobody present knows."],
+        ["event", "dn", "b", "A **trading camp** has gathered at a river crossing, with furs and dried fish changing hands."],
+        ["event", "n", "sb", "A **distant drum** beats slowly, and a light rises and falls on the horizon."],
+        ["event", "d", "ds", "A **pair of ravens** follows the party for miles, landing ahead and waiting."],
+        ["event", "dn", "dsb", "A **summer storm** builds with startling speed, and hail begins to fall."],
+        ["event", "n", "ds", "A **meteor** streaks low overhead, and its light reveals a pale shape moving across the plain."],
+        ["event", "dn", "b", "A **procession of pack animals** is led by a singing driver, cheerful despite the cold."],
+        ["event", "dn", "ds", "A **reindeer calf** has strayed from its herd and stumbles after the party, bawling."],
+        ["event", "n", "sb", "A **herder family** invites the party into their tent and asks for news of a missing son."],
+        ["event", "d", "d", "A **flock of geese** lifts off a lake all at once, as if something startled them from below."],
+        ["sound", "dn", "dsb", "The **wind makes a low, fluting sound** through a field of grass or frozen reeds."],
+        ["sound", "dn", "ds", "A **skylark sings** high overhead, and the party cannot spot it."],
+        ["sound", "n", "dsb", "**Something large steps** through the brush, slow and deliberate."],
+        ["sound", "dn", "dsb", "**Ice on a nearby pond** booms and sings as the temperature shifts."],
+        ["sound", "dn", "d", "**A single, distant howl** rises and falls, answered by nothing."],
+        ["sound", "d", "b", "**The calls of waterfowl** from a nearby lake, loud and raucous."],
+        ["sound", "d", "sb", "**Hooves drum** as a herd of caribou moves across the plain."],
+        ["sound", "dn", "b", "**Dogs bark and children shout** around a busy camp."],
+        ["sound", "n", "sb", "**Throat singing** drifts from a camp, two voices weaving into one."],
+        ["smell", "dn", "dsb", "**Cold, wet earth** and the sharp tang of thawing peat."],
+        ["smell", "dn", "ds", "**Wet fur and musk** from an animal that passed recently."],
+        ["smell", "d", "sb", "**Smoke from a peat fire** and the sweetness of boiling birch sap."],
+        ["smell", "dn", "d", "The **faint, sweet odor of a carcass**, half-frozen and scavenged."],
+        ["smell", "n", "dsb", "**Clean snow and pine** on a wind from the hills."],
+        ["smell", "dn", "b", "**Dried fish, smoke, and leather** from a camp nearby."],
+        ["smell", "dn", "dsb", "**Crowberries and lichen** crushed underfoot."],
+        ["smell", "dn", "sb", "**Reindeer musk and woodsmoke** from a herders' camp."],
+        ["smell", "d", "dsb", "**Warm, wet moss** steaming in the brief summer sun."]
+      ]
+    },
+
+    ruins: {
+      label: "Ruins",
+      indoors: false,
+      tags: ["built", "wild", "broken"],
+      entries: [
+        ["hazard", "dn", "dsb", "A **collapsing wall** sends a cascade of stone blocks tumbling into the path."],
+        ["hazard", "dn", "ds", "A **collapsed floor** opens into a cellar or sewer below, with the remains of ancient furniture in the dark."],
+        ["hazard", "d", "dsb", "**Unstable rubble** shifts underfoot, and a leg plunges into a hidden cavity."],
+        ["hazard", "n", "dsb", "**Broken steps and missing balustrades** make climbing the ruins dangerous in the dark."],
+        ["hazard", "dn", "ds", "A **rusted iron grate** gives way under pressure, dropping the party a short distance."],
+        ["hazard", "dn", "sb", "**Overgrown thorn bushes** choke a gateway, and something inside the thicket rustles."],
+        ["hazard", "d", "ds", "A **shattered mosaic** reveals a pit trap beneath it, long forgotten."],
+        ["hazard", "n", "dsb", "A **cold draft** from a hidden opening blows out torches and sets loose papers swirling."],
+        ["hazard", "dn", "dsb", "A **leaning column** shifts when someone brushes against it, ready to fall."],
+        ["hazard", "d", "sb", "**Treasure-seekers** jostle at a narrow breach, and the loose masonry above will not take much more."],
+        ["object", "dn", "d", "A **toppled statue** lies half-buried in the courtyard, its face worn smooth by weather."],
+        ["object", "dn", "ds", "A **sealed door** in a still-standing wall bears a symbol that matches one the party has seen before."],
+        ["object", "dn", "dsb", "A **grand staircase** climbs to a collapsed upper floor, and a single door remains standing at the top."],
+        ["object", "dn", "sb", "A **camp** has been set up in a sheltered corner, with a few supplies left behind and a fading fire."],
+        ["object", "dn", "ds", "A **fountain** still holds a little water, and coins glint at the bottom."],
+        ["object", "d", "dsb", "A **collapsed library** spills books and scrolls across the floor, some still legible."],
+        ["object", "n", "ds", "A **tapestry** hangs in a ruined hall, remarkably intact, showing a map or a scene of battle."],
+        ["object", "dn", "dsb", "A **bell tower** leans over the ruins, and its bell still hangs, silent."],
+        ["object", "dn", "sb", "A **sign nailed to a pillar** offers guided tours of the ruins at very reasonable rates."],
+        ["object", "dn", "ds", "A **crumbling throne** sits in an open hall, and the dust on its seat has been disturbed."],
+        ["event", "dn", "sb", "A **band of looters** quarrels over a find, and falls silent when they notice the party."],
+        ["event", "d", "b", "A **festival or market** is held in the ruins, with bunting strung between broken columns."],
+        ["event", "n", "d", "A **procession of hooded figures** carries lights through the ruins, chanting as they go."],
+        ["event", "dn", "dsb", "A **sudden cry** echoes from deeper in the ruins, followed by silence."],
+        ["event", "d", "ds", "A **scholar** sketches a fallen arch and is eager to pay for a rubbing of any inscription."],
+        ["event", "n", "sb", "A **watchfire** burns in a cleared courtyard, and figures sit around it, talking softly."],
+        ["event", "dn", "ds", "A **door in a standing wall** opens by itself, and a faint light spills out."],
+        ["event", "d", "sb", "A **flock of birds** erupts from a broken tower, circling once and heading away."],
+        ["event", "dn", "d", "A **statue's head turns** to follow the party, grinding stone on stone, then stops."],
+        ["event", "dn", "ds", "A **dog with a fine collar** barks from the rubble, trapped in a half-collapsed cellar."],
+        ["event", "n", "b", "**Pilgrims** hold a candlelit vigil in the ruined chapel and invite the party to join."],
+        ["sound", "dn", "dsb", "**Wind whistles** through broken windows and empty doorways."],
+        ["sound", "dn", "dsb", "**Loose stone shifts** somewhere out of sight, then settles."],
+        ["sound", "dn", "ds", "The **creak of an old door** swinging on a rusted hinge."],
+        ["sound", "n", "dsb", "**Distant bells** or chimes ring from somewhere inside the ruins."],
+        ["sound", "dn", "sb", "**Hammering and voices** from a camp of looters or stonemasons."],
+        ["sound", "d", "d", "**The calls of roosting birds** as they settle on the broken towers."],
+        ["sound", "n", "ds", "**Something scrapes** along a stone wall, and stops when the party listens."],
+        ["sound", "d", "sb", "**Picks and shovels** from an excavation team at work."],
+        ["sound", "d", "dsb", "**Pigeons clatter** up from a broken dome."],
+        ["smell", "dn", "dsb", "**Dust and old stone**, dry and chalky."],
+        ["smell", "dn", "ds", "**Moss and damp earth** in the shaded, ruined halls."],
+        ["smell", "dn", "sb", "**Woodsmoke and cooking** from a camp among the rubble."],
+        ["smell", "dn", "d", "A **sweet, musky odor** from a nest or den in the ruins."],
+        ["smell", "dn", "b", "**Incense and candle wax** from a shrine or ritual still in use."],
+        ["smell", "n", "dsb", "**Night-blooming vines** and the faint, cold smell of the deep earth."],
+        ["smell", "d", "dsb", "**Sun-warmed stone** and crushed weeds."],
+        ["smell", "dn", "dsb", "**Bat droppings** from a collapsed crypt."],
+        ["smell", "d", "sb", "**Lime mortar and stone dust** from an excavation in progress."]
       ]
     }
   };
@@ -448,25 +796,42 @@
     ["event", "dn", "sb", "A **heated argument** breaks out between two travelers, and both appeal to the party."],
     ["event", "dn", "sb", "A **beggar** asks for coin and offers a rumor in return."],
     ["event", "dn", "d", "A **sudden, total silence** falls as every animal stops making noise at once."],
+    ["event", "d", "dsb", "A **traveling merchant** with a single cart offers a strange item at a suspiciously low price."],
+    ["event", "n", "ds", "A **lone lantern** appears in the distance, moving slowly, then goes out."],
+    ["event", "dn", "dsb", "A **messenger bird** lands nearby with a note tied to its leg, addressed to someone else."],
+    ["event", "dn", "sb", "A **pair of pilgrims** asks to travel with the party for safety."],
     ["hazard", "dn", "dsb", "A **sudden tremor** shakes the ground and dislodges loose stones."],
     ["hazard", "dn", "dsb", "A **pack animal goes lame** on bad footing and slows the whole party."],
     ["hazard", "dn", "dsb", "**Supplies are ruined**: a waterskin has leaked and a sack of rations has spoiled."],
     ["hazard", "dn", "ds", "An old, half-hidden **trap** waits along the path."],
     ["hazard", "d", "dsb", "A **sudden downpour** turns the ground to slick mud.", "out"],
+    ["hazard", "dn", "dsb", "A **loose rock or beam** gives way underfoot, and only a quick grab saves a fall."],
+    ["hazard", "n", "dsb", "The **temperature drops** sharply, and anyone without a fire begins to shiver."],
+    ["hazard", "d", "sb", "**Bad water** in a nearby source looks clean but smells wrong."],
+    ["hazard", "dn", "dsb", "A **strap snaps** on a pack, spilling gear across the ground at the worst possible moment."],
     ["object", "dn", "dsb", "A **discarded satchel** holds a half-finished letter and a few coins."],
     ["object", "dn", "dsb", "A **broken wagon wheel**, recently abandoned, lies by the road."],
     ["object", "dn", "ds", "A **single, beautifully made boot** stands upright and empty."],
     ["object", "dn", "dsb", "A **signpost** has been knocked down and turned to point the wrong way."],
     ["object", "dn", "d", "A **bundle of old letters**, tied with ribbon and stained by water."],
+    ["object", "dn", "dsb", "A **small, carefully folded paper** is tucked under a stone, with a name and a date."],
+    ["object", "d", "ds", "A **pair of boots** stands beside a pool of water, as if their owner stepped out and never returned."],
+    ["object", "dn", "ds", "A **child's wooden toy** lies in the path, its paint still fresh."],
     ["sound", "dn", "dsb", "A **faint horn call** drifts from far away, too distant to place."],
     ["sound", "dn", "d", "**Footsteps** follow the party and stop whenever the party does."],
     ["sound", "dn", "dsb", "A **child's laughter** rings out somewhere it should not be."],
     ["sound", "dn", "dsb", "The **creak of a door or gate** swings open with no wind to move it."],
+    ["sound", "dn", "dsb", "A **single bell** rings once, clear and close, though no bell tower is visible."],
+    ["sound", "n", "dsb", "**Something whistles** a tune the party almost recognizes."],
+    ["sound", "dn", "ds", "A **voice calls a party member's name**, faint and far off."],
     ["smell", "dn", "dsb", "**Woodsmoke** from a fire somewhere out of sight."],
     ["smell", "dn", "dsb", "A **sudden floral scent**, sweet and out of place."],
     ["smell", "dn", "dsb", "**Something burnt**, faint on the air."],
     ["smell", "dn", "ds", "**Fresh-turned earth** and the smell of a recent dig."],
-    ["smell", "dn", "d", "**Cold iron and blood**, faint but unmistakable."]
+    ["smell", "dn", "d", "**Cold iron and blood**, faint but unmistakable."],
+    ["smell", "dn", "sb", "**Cooking food and smoke** drift from a camp nearby."],
+    ["smell", "n", "dsb", "**Ozone and cold air**, as though lightning struck very close."],
+    ["smell", "dn", "dsb", "**Warm bread**, close and fresh, with no oven anywhere near."]
   ];
 
   const activities = {
@@ -476,7 +841,8 @@
   };
 
   /*
-    Monster Manual creatures by environment as [name, challenge rating].
+    Creatures by environment as [name, challenge rating], mostly from the Monster Manual,
+    with some from official supplements (Volo's, Mordenkainen's, Rime of the Frostmaiden).
     The page sorts them by CR, so the order here does not matter.
   */
   const monsters = {
@@ -485,14 +851,18 @@
       ["Giant Elk", "2"], ["Walrus", "1/8"], ["Yeti", "3"], ["Abominable Yeti", "9"], ["Remorhaz", "11"],
       ["Ice Mephit", "1/2"], ["Frost Giant", "8"], ["White Dragon Wyrmling", "2"], ["Young White Dragon", "6"],
       ["Berserker", "2"], ["Scout", "1/2"], ["Tribal Warrior", "1/8"], ["Druid", "2"], ["Cult Fanatic", "2"],
-      ["Ghoul", "1"], ["Wight", "3"], ["Giant Owl", "1/4"]
+      ["Ghoul", "1"], ["Wight", "3"], ["Giant Owl", "1/4"],
+      ["Snowy Owlbear", "3"], ["Ice Troll", "5"], ["Frost Salamander", "9"], ["Giant Walrus", "4"],
+      ["Killer Whale", "3"], ["Dire Wolf", "1"], ["Winter Eladrin", "5"], ["Snow Golem", "5"]
     ],
     coast: [
       ["Crab", "0"], ["Giant Crab", "1/8"], ["Giant Octopus", "1"], ["Giant Sea Horse", "1/2"], ["Sahuagin", "1/2"],
       ["Sahuagin Priestess", "2"], ["Sahuagin Baron", "5"], ["Merrow", "2"], ["Sea Hag", "2"], ["Harpy", "1"],
       ["Kraken", "23"], ["Reef Shark", "1/2"], ["Hunter Shark", "2"], ["Giant Shark", "5"], ["Plesiosaurus", "2"],
       ["Triton", "1/8"], ["Locathah", "1/2"], ["Water Elemental", "5"], ["Crocodile", "1/2"], ["Giant Eagle", "1"],
-      ["Bandit", "1/8"], ["Bandit Captain", "2"], ["Thug", "1/2"], ["Giant Poisonous Snake", "1/4"]
+      ["Bandit", "1/8"], ["Bandit Captain", "2"], ["Thug", "1/2"], ["Giant Poisonous Snake", "1/4"],
+      ["Storm Giant", "13"], ["Cloud Giant", "9"], ["Sea Lion", "1/2"], ["Giant Squid", "6"],
+      ["Young Bronze Dragon", "8"], ["Dragon Turtle", "17"], ["Archmage", "12"]
     ],
     desert: [
       ["Scorpion", "0"], ["Giant Scorpion", "3"], ["Camel", "1/8"], ["Jackal", "0"], ["Hyena", "0"],
@@ -500,7 +870,9 @@
       ["Mummy Lord", "15"], ["Lamia", "4"], ["Young Blue Dragon", "9"], ["Dust Mephit", "1/2"], ["Air Elemental", "5"],
       ["Efreeti", "11"], ["Purple Worm", "15"], ["Giant Lizard", "1/4"], ["Giant Wasp", "1/2"], ["Medusa", "6"],
       ["Androsphinx", "17"], ["Gynosphinx", "11"], ["Giant Constrictor Snake", "2"], ["Basilisk", "3"],
-      ["Death Dog", "1"], ["Bandit", "1/8"], ["Tribal Warrior", "1/8"]
+      ["Death Dog", "1"], ["Bandit", "1/8"], ["Tribal Warrior", "1/8"],
+      ["Fire Elemental", "5"], ["Djinni", "11"], ["Galeb Duhr", "6"], ["Guardian Naga", "10"],
+      ["Young Brass Dragon", "6"], ["Couatl", "4"], ["Jackalwere", "1/2"]
     ],
     forest: [
       ["Wolf", "1/4"], ["Dire Wolf", "1"], ["Worg", "1/2"], ["Giant Spider", "1"], ["Phase Spider", "3"],
@@ -509,7 +881,9 @@
       ["Dryad", "1"], ["Satyr", "1/2"], ["Pixie", "1/4"], ["Sprite", "1/4"], ["Treant", "9"], ["Awakened Tree", "2"],
       ["Blink Dog", "1/4"], ["Centaur", "2"], ["Young Green Dragon", "8"], ["Displacer Beast", "3"],
       ["Goblin", "1/4"], ["Hobgoblin", "1/2"], ["Shambling Mound", "5"], ["Will-o'-Wisp", "2"], ["Unicorn", "5"],
-      ["Swarm of Ravens", "1/4"], ["Giant Badger", "1/4"], ["Gnoll", "1/2"]
+      ["Swarm of Ravens", "1/4"], ["Giant Badger", "1/4"], ["Gnoll", "1/2"],
+      ["Giant Wasp", "1/2"], ["Crag Cat", "1"], ["Werewolf", "3"],
+      ["Green Hag", "3"], ["Wood Woad", "5"], ["Yeth Hound", "4"], ["Annis Hag", "6"]
     ],
     grassland: [
       ["Lion", "1"], ["Giant Hyena", "1"], ["Hyena", "0"], ["Jackal", "0"], ["Wolf", "1/4"], ["Gnoll", "1/2"],
@@ -517,7 +891,9 @@
       ["Blink Dog", "1/4"], ["Giant Goat", "1/2"], ["Elephant", "4"], ["Rhinoceros", "2"], ["Giant Vulture", "1"],
       ["Allosaurus", "2"], ["Triceratops", "5"], ["Pteranodon", "1/4"], ["Gorgon", "5"], ["Hippogriff", "1"],
       ["Stirge", "1/8"], ["Swarm of Insects", "1/2"], ["Scarecrow", "1"], ["Bandit", "1/8"], ["Scout", "1/2"],
-      ["Tribal Warrior", "1/8"], ["Wereboar", "4"], ["Giant Eagle", "1"]
+      ["Tribal Warrior", "1/8"], ["Wereboar", "4"], ["Giant Eagle", "1"],
+      ["Stegosaurus", "4"], ["Brachiosaurus", "10"], ["Giant Sloth", "1"], ["Chimera", "6"],
+      ["Worg", "1/2"], ["Goblin Boss", "1"], ["Hobgoblin Captain", "3"]
     ],
     hill: [
       ["Hill Giant", "5"], ["Ogre", "2"], ["Goblin", "1/4"], ["Hobgoblin", "1/2"], ["Orc", "1/2"],
@@ -525,14 +901,18 @@
       ["Wyvern", "6"], ["Troll", "5"], ["Werebear", "5"], ["Wererat", "2"], ["Gnoll", "1/2"], ["Ettin", "4"],
       ["Ankheg", "2"], ["Giant Goat", "1/2"], ["Mastiff", "1/8"], ["Owlbear", "3"], ["Bugbear", "1"],
       ["Gargoyle", "2"], ["Green Hag", "3"], ["Dire Wolf", "1"], ["Giant Eagle", "1"], ["Bandit", "1/8"],
-      ["Berserker", "2"], ["Druid", "2"]
+      ["Berserker", "2"], ["Druid", "2"],
+      ["Goblin Boss", "1"], ["Hobgoblin Captain", "3"], ["Oni", "7"], ["Galeb Duhr", "6"],
+      ["Stone Giant", "7"], ["Redcap", "3"], ["Cockatrice", "1/2"]
     ],
     mountain: [
       ["Giant Eagle", "1"], ["Griffon", "2"], ["Hippogriff", "1"], ["Manticore", "3"], ["Wyvern", "6"], ["Roc", "11"],
       ["Stone Giant", "7"], ["Frost Giant", "8"], ["Cloud Giant", "9"], ["Cyclops", "6"], ["Ogre", "2"], ["Orc", "1/2"],
       ["Harpy", "1"], ["Chimera", "6"], ["Troll", "5"], ["Giant Goat", "1/2"], ["Gargoyle", "2"], ["Ettin", "4"],
       ["Young Silver Dragon", "9"], ["Young Red Dragon", "10"], ["Young White Dragon", "6"], ["Bulette", "5"],
-      ["Yeti", "3"], ["Peryton", "2"], ["Earth Elemental", "5"], ["Xorn", "5"], ["Berserker", "2"], ["Scout", "1/2"]
+      ["Yeti", "3"], ["Peryton", "2"], ["Earth Elemental", "5"], ["Xorn", "5"], ["Berserker", "2"], ["Scout", "1/2"],
+      ["Fire Giant", "9"], ["Storm Giant", "13"], ["Galeb Duhr", "6"], ["Roper", "5"],
+      ["Red Dragon Wyrmling", "4"], ["Silver Dragon Wyrmling", "2"], ["Goat", "0"]
     ],
     swamp: [
       ["Crocodile", "1/2"], ["Giant Crocodile", "5"], ["Giant Frog", "1/4"], ["Giant Toad", "1"],
@@ -540,7 +920,10 @@
       ["Lizardfolk", "1/2"], ["Lizardfolk Shaman", "2"], ["Bullywug", "1/4"], ["Young Black Dragon", "7"],
       ["Green Hag", "3"], ["Shambling Mound", "5"], ["Will-o'-Wisp", "2"], ["Zombie", "1/4"], ["Ghast", "2"],
       ["Swarm of Insects", "1/2"], ["Swarm of Poisonous Snakes", "2"], ["Stirge", "1/8"], ["Troll", "5"],
-      ["Hydra", "8"], ["Mud Mephit", "1/4"], ["Giant Wasp", "1/2"], ["Giant Lizard", "1/4"], ["Wight", "3"]
+      ["Hydra", "8"], ["Mud Mephit", "1/4"], ["Giant Wasp", "1/2"], ["Giant Lizard", "1/4"], ["Wight", "3"],
+      ["Black Dragon Wyrmling", "2"], ["Yuan-ti Pureblood", "1"], ["Yuan-ti Malison", "3"], ["Yuan-ti Abomination", "7"],
+      ["Banshee", "4"], ["Night Hag", "5"], ["Froghemoth", "10"], ["Swarm of Quippers", "1"],
+      ["Lizard King/Queen", "4"], ["Vegepygmy", "1/4"]
     ],
     underground: [
       ["Drow", "1/4"], ["Drow Elite Warrior", "5"], ["Drow Mage", "7"], ["Drow Priestess of Lolth", "8"],
@@ -550,7 +933,9 @@
       ["Gray Ooze", "1/2"], ["Giant Spider", "1"], ["Giant Bat", "1/4"], ["Stirge", "1/8"], ["Darkmantle", "1/2"],
       ["Giant Fire Beetle", "0"], ["Rust Monster", "1/2"], ["Carrion Crawler", "2"], ["Basilisk", "3"],
       ["Beholder", "13"], ["Aboleth", "10"], ["Myconid Adult", "1/2"], ["Violet Fungus", "1/4"],
-      ["Deep Gnome", "1/2"], ["Quaggoth", "2"], ["Purple Worm", "15"]
+      ["Deep Gnome", "1/2"], ["Quaggoth", "2"], ["Purple Worm", "15"],
+      ["Chuul", "4"], ["Grell", "3"], ["Cave Fisher", "3"], ["Troglodyte", "1/4"], ["Drow Arachnomancer", "13"],
+      ["Spectator", "3"], ["Galeb Duhr", "6"], ["Oblex Spawn", "1/4"], ["Elder Oblex", "10"], ["Myconid Sovereign", "2"]
     ],
     dungeon: [
       ["Kobold", "1/8"], ["Giant Rat", "1/8"], ["Stirge", "1/8"], ["Giant Fire Beetle", "0"], ["Cultist", "1/8"],
@@ -566,7 +951,11 @@
       ["Otyugh", "5"], ["Flesh Golem", "5"], ["Vampire Spawn", "5"], ["Salamander", "5"], ["Roper", "5"],
       ["Ochre Jelly", "6"], ["Mage", "6"], ["Medusa", "6"], ["Chimera", "6"], ["Shield Guardian", "7"],
       ["Clay Golem", "9"], ["Stone Golem", "10"], ["Mummy Lord", "15"], ["Iron Golem", "16"],
-      ["Death Knight", "17"], ["Lich", "21"]
+      ["Death Knight", "17"], ["Lich", "21"],
+      ["Warhorse Skeleton", "1/2"], ["Hobgoblin Captain", "3"], ["Bugbear Chief", "3"],
+      ["Hell Hound", "3"], ["Nightmare", "3"], ["Flameskull", "4"], ["Water Weird", "3"],
+      ["Bone Naga", "4"], ["Spirit Naga", "8"], ["Guardian Naga", "10"], ["Mezzoloth", "5"],
+      ["Gorgon", "5"], ["Fomorian", "8"], ["Abjurer", "9"], ["Conjurer", "6"], ["Evoker", "9"]
     ],
     urban: [
       ["Commoner", "0"], ["Guard", "1/8"], ["Noble", "1/8"], ["Bandit", "1/8"], ["Bandit Captain", "2"],
@@ -575,9 +964,64 @@
       ["Swarm of Rats", "1/4"], ["Wererat", "2"], ["Doppelganger", "3"], ["Vampire Spawn", "5"], ["Vampire", "13"],
       ["Ghoul", "1"], ["Ghost", "4"], ["Poltergeist", "1/2"], ["Gargoyle", "2"], ["Imp", "1"], ["Shadow", "1/2"],
       ["Mimic", "2"], ["Rakshasa", "13"], ["Otyugh", "5"], ["Mastiff", "1/8"], ["Zombie", "1/4"],
-      ["Skeleton", "1/4"], ["Animated Armor", "1"]
+      ["Skeleton", "1/4"], ["Animated Armor", "1"],
+      ["Blackguard", "8"], ["Champion", "9"], ["Warlord", "12"], ["Archmage", "12"],
+      ["Swashbuckler", "3"], ["Master Thief", "5"], ["Bard", "2"], ["Nosferatu", "8"],
+      ["Apprentice Wizard", "1/4"], ["Illusionist", "3"], ["Enchanter", "5"]
+    ],
+    tundra: [
+      ["Wolf", "1/4"], ["Dire Wolf", "1"], ["Worg", "1/2"], ["Polar Bear", "2"], ["Elk", "1/4"],
+      ["Brown Bear", "1"], ["Giant Elk", "2"], ["Saber-Toothed Tiger", "2"], ["Mammoth", "6"], ["Abominable Yeti", "9"],
+      ["Winter Wolf", "3"], ["Ice Mephit", "1/2"], ["Frost Giant", "8"], ["Yeti", "3"], ["Snowy Owlbear", "3"],
+      ["Winter Eladrin", "5"], ["Berserker", "2"], ["Druid", "2"], ["Scout", "1/2"], ["Tribal Warrior", "1/8"],
+      ["Giant Eagle", "1"], ["Giant Owl", "1/4"], ["Roc", "11"], ["Ice Troll", "5"], ["Remorhaz", "11"],
+      ["Snow Golem", "5"], ["Young Remorhaz", "5"], ["White Dragon Wyrmling", "2"]
+    ],
+    ruins: [
+      ["Giant Rat", "1/8"], ["Bat", "0"], ["Swarm of Bats", "1/4"], ["Swarm of Rats", "1/4"], ["Kobold", "1/8"],
+      ["Goblin", "1/4"], ["Hobgoblin", "1/2"], ["Orc", "1/2"], ["Skeleton", "1/4"], ["Zombie", "1/4"],
+      ["Ghoul", "1"], ["Shadow", "1/2"], ["Giant Spider", "1"], ["Giant Centipede", "1/4"], ["Animated Armor", "1"],
+      ["Flying Sword", "1/4"], ["Specter", "1"], ["Imp", "1"], ["Quasit", "1"], ["Stirge", "1/8"],
+      ["Bandit", "1/8"], ["Bandit Captain", "2"], ["Thug", "1/2"], ["Scout", "1/2"], ["Cultist", "1/8"],
+      ["Cult Fanatic", "2"], ["Gargoyle", "2"], ["Mimic", "2"], ["Grick", "2"], ["Nothic", "2"],
+      ["Wight", "3"], ["Mummy", "3"], ["Ogre", "2"], ["Troll", "5"], ["Ghost", "4"], ["Wraith", "5"],
+      ["Owlbear", "3"], ["Phase Spider", "3"], ["Bugbear", "1"], ["Doppelganger", "3"],
+      ["Manticore", "3"], ["Gorgon", "5"], ["Shield Guardian", "7"], ["Stone Golem", "10"], ["Bone Naga", "4"],
+      ["Green Hag", "3"], ["Giant Eagle", "1"], ["Giant Vulture", "1"], ["Giant Lizard", "1/4"],
+      ["Werebear", "5"], ["Werewolf", "3"], ["Will-o'-Wisp", "2"]
     ]
   };
 
-  window.ENCOUNTER_DATA = { kinds, environments, common, monsters, activities };
+  /*
+    Optional helper: a weighted roll over a set of environments.
+    Call ENCOUNTER_DATA.roll({ kind, time, activity, env, outdoors }) to get an entry.
+    You can ignore this and use the raw tables directly if you prefer.
+  */
+  function roll(opts) {
+    opts = opts || {};
+    const envKey = opts.env || "grassland";
+    const env = environments[envKey];
+    if (!env) return null;
+
+    const time = opts.time || "dn";
+    const activity = opts.activity || "s";
+    const kindFilter = opts.kind || null;
+    // Outdoor-only common entries never go into indoor tables; elsewhere they are on by default.
+    const outdoors = !env.indoors && opts.outdoors !== false;
+
+    const pool = env.entries.concat(common.filter(e => e[4] !== "out" || outdoors));
+
+    const filtered = pool.filter(function (e) {
+      const kind = e[0], t = e[1], act = e[2];
+      if (kindFilter && kind !== kindFilter) return false;
+      if (t !== "dn" && time !== "dn" && t !== time) return false;
+      if (act.indexOf(activity) === -1) return false;
+      return true;
+    });
+
+    if (!filtered.length) return null;
+    return filtered[Math.floor(Math.random() * filtered.length)];
+  }
+
+  window.ENCOUNTER_DATA = { kinds, environments, common, monsters, activities, roll };
 })();
