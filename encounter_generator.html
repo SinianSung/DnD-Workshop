@@ -285,6 +285,7 @@
       <div class="toolbar-actions">
         <button id="roll-button" type="button" disabled>Roll d20</button>
         <button id="copy-button" type="button" disabled>Copy as text</button>
+        <button id="csv-button" type="button" disabled title="CSV for importing as a Fantasy Grounds table">Download CSV</button>
       </div>
     </div>
     <fieldset class="filters" id="filters" aria-label="Show entry types">
@@ -328,6 +329,7 @@
     const status = $("#status");
     const rollButton = $("#roll-button");
     const copyButton = $("#copy-button");
+    const csvButton = $("#csv-button");
     const rollResult = $("#roll-result");
     const filtersBox = $("#filters");
     const activeKinds = new Set(KIND_KEYS);
@@ -426,6 +428,7 @@
       rollResult.hidden = true;
       rollButton.disabled = rows.length === 0;
       copyButton.disabled = rows.length === 0;
+      csvButton.disabled = rows.length === 0;
       rollButton.textContent = rows.length ? `Roll d${rows.length}` : "Roll";
       if (!rows.length) {
         results.innerHTML = '<p class="empty">All entry types are hidden. Switch at least one type on to see the table.</p>';
@@ -573,6 +576,29 @@
       } catch {
         status.textContent = "Copying failed. Your browser blocked clipboard access.";
       }
+    });
+
+    // CSV for a Fantasy Grounds table import: header row, then roll range, type, description.
+    function csvField(value) {
+      return `"${String(value).replace(/"/g, '""')}"`;
+    }
+
+    csvButton.addEventListener("click", () => {
+      if (!table) return;
+      const rows = visibleRows();
+      if (!rows.length) return;
+      const lines = [["Range", "Type", "Description"], ...rows.map((row, i) =>
+        [`${i + 1}-${i + 1}`, DATA.kinds[row.kind], plainText(row.text)])];
+      const csv = lines.map((line) => line.map(csvField).join(",")).join("\r\n") + "\r\n";
+      const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `encounters_${titleOf(table).replace(/[^\w]+/g, "_").replace(/^_|_$/g, "").toLowerCase()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      status.textContent = `Downloaded CSV with ${rows.length} entries.`;
     });
 
     filtersBox.addEventListener("change", (event) => {
