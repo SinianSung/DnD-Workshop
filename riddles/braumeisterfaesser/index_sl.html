@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Spielleiterbuch zu den Braumeisterfässern</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#0d1013;color:#f1ebe2;font:18px/1.45 Grenze,Georgia,serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:24px max(3vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(20px,4vw,56px);align-items:start}
+header,.week{grid-column:1/-1}
+h1,h2{font-family:"Grenze Gotisch",Grenze,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.4vw,48px)}h2{font-size:25px;font-weight:500;color:#dca05c;margin-bottom:8px}
+p{margin:0}.soft{color:#c5bdb1}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button,input{font:inherit;color:inherit;background:#1a1e21;border:1px solid #6d675f;border-radius:8px;min-height:44px;padding:4px 14px}
+button{cursor:pointer}button:hover{border-color:#9bf7e8}:focus-visible{outline:3px solid #9bf7e8;outline-offset:3px}
+svg{display:block;width:100%;border-radius:14px}
+svg text{fill:#9bf7e8;font:600 38px Grenze,Georgia,serif;text-anchor:middle}
+.info{display:grid;gap:22px}
+#code{font:700 clamp(38px,5vw,56px)/1.1 "Grenze Gotisch",Grenze,serif;color:#9bf7e8;user-select:all}
+ul{margin:0;padding-left:1.3em}
+#lied{display:grid;gap:10px}#lied .luege{color:#ff6a4d}
+#week{display:grid}
+#week button{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.4fr) auto;gap:4px 16px;text-align:left;border:0;border-top:1px solid #35383a;border-radius:0;background:none;padding:10px 0;align-items:baseline}
+#week button:hover{background:#1a1e21}#week b{font-weight:600;color:#9bf7e8}#week i{font-style:normal}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#week button{grid-template-columns:minmax(0,1fr) auto}#week i{grid-column:1/-1;grid-row:2}}
+</style></head><body><main>
+<header><h1>Spielleiterbuch zu den Braumeisterfässern</h1><p class="soft">Nur für dich. Teile diese Seite nicht mit deinen Spielern.</p>
+<div class="nav"><button id="prev" aria-label="Tag zurück">Zurück</button><input type="date" id="datum" aria-label="Datum"><button id="next" aria-label="Tag vor">Weiter</button><button id="heute">Heute</button></div></header>
+<section aria-label="Lösung im Bild"><svg id="bild" viewBox="0 0 1024 1024"></svg></section>
+<section class="info">
+ <div><h2 id="titel"></h2><p class="soft">Lösungscode</p><div id="code"></div></div>
+ <div><h2>Link für genau diesen Tag</h2><p class="soft" style="margin-bottom:10px">Damit bleibt das Rätsel fest, auch wenn ihr an einem anderen Tag oder über Mitternacht spielt.</p><button id="link">Link kopieren</button><p id="url" class="soft" style="overflow-wrap:anywhere;margin-top:8px;font-size:15px"></p></div>
+ <div><h2>Die Aussagen (die Lüge ist rot)</h2><div id="lied"></div></div>
+ <div><h2>Tipps nach 3, 5 und 8 Fehlversuchen</h2><ul id="tipps"></ul></div>
+</section>
+<section class="week"><h2>Die nächsten sieben Tage</h2><div id="week"></div></section>
+</main>
+<script src="raetsel.js"></script>
+<script>{
+const $=i=>document.getElementById(i),{N,Z,X}=Raetsel;
+const SEITE='https://siniansung.github.io/DnD-Workshop/riddles/braumeisterfaesser/index.html';
+let tag=Raetsel.heute();
+const folge=q=>N.map((n,i)=>`${n}: ${Z[q.loesung[i]]}`).join(', ');
+const zeig=()=>{const q=Raetsel.erzeuge(tag);
+ $('datum').value=tag;$('titel').textContent=Raetsel.lang(tag);$('code').textContent=q.code;
+ $('bild').innerHTML=Raetsel.bild()+X.map((x,i)=>Raetsel.fass(x,i)+`<text x="${x}" y="835">${N[q.loesung.indexOf(i)]}</text>`).join('');
+ $('lied').innerHTML=q.lied.map(([z,a,b],i)=>`<p${i===q.luegner?' class="luege"':''}><b>${z}:</b><br>${a}<br>${b}</p>`).join('');
+ $('tipps').innerHTML=q.tipps.map(t=>`<li>${t}</li>`).join('');
+ $('url').textContent=SEITE+'#tag-'+tag;
+ $('week').innerHTML=[1,2,3,4,5,6,7].map(n=>{const d=Raetsel.plus(tag,n),w=Raetsel.erzeuge(d);return`<button data-d="${d}"><span>${Raetsel.lang(d).replace(/ \d{4}$/,'')}</span><i>${folge(w)}</i><b>${w.code}</b></button>`}).join('')};
+$('datum').addEventListener('change',e=>{if(Raetsel.gueltig(e.target.value)){tag=e.target.value;zeig()}});
+$('prev').addEventListener('click',()=>{tag=Raetsel.plus(tag,-1);zeig()});
+$('next').addEventListener('click',()=>{tag=Raetsel.plus(tag,1);zeig()});
+$('heute').addEventListener('click',()=>{tag=Raetsel.heute();zeig()});
+$('week').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tag=b.dataset.d;zeig();scrollTo(0,0)}});
+$('link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('url').textContent);$('link').textContent='Kopiert'}catch{$('link').textContent='Bitte von Hand kopieren'}setTimeout(()=>$('link').textContent='Link kopieren',1800)});
+zeig();
+}</script></body></html>
