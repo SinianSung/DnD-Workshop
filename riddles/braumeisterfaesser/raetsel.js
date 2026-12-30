@@ -12,17 +12,10 @@ const ZEICHEN=[
  'M-36 -22H30V-8C18 -6 12 0 12 10L22 30H-22L-12 10C-12 -2 -24 -8 -36 -22Z',
  'M0 -36L9 -11L35 -11L14 5L22 31L0 15L-22 31L-14 5L-35 -11L-9 -11Z',
  'M-18 -16a18 18 0 1 0 36 0a18 18 0 1 0 -36 0ZM-7 -16a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM-6 0H6V36H-6ZM6 16H20V24H6ZM6 28H16V36H6Z'];
-const X=[104,308,512,716,920]; // Mitte der Fässer (Bildkoordinaten 1024 x 1024)
-const fass=(x,i)=>`<g transform="translate(${x} 610)"><ellipse cy="166" rx="104" ry="18" fill="#000" opacity=".5"/>
-<path class="f" d="M-72 -160H72C104 -80 104 80 72 160H-72C-104 80 -104 -80 -72 -160Z" fill="url(#holz)" stroke="#1c0f08" stroke-width="4"/>
-<path d="M-36 -158C-52 -60 -52 60 -36 158M0 -158V158M36 -158C52 -60 52 60 36 158" fill="none" stroke="#24120a" stroke-width="3" opacity=".7"/>
-<path d="M-83 -122Q0 -108 83 -122M-93 -74Q0 -58 93 -74M-93 80Q0 96 93 80M-83 126Q0 140 83 126" fill="none" stroke="#565350" stroke-width="15"/>
-<circle r="52" cy="2" fill="#20140d" stroke="#8a6a44" stroke-width="5"/><path class="g" transform="translate(0 2)" d="${ZEICHEN[i]}" fill="#dca05c" fill-rule="evenodd"/></g>`;
-const bild=()=>`<defs><linearGradient id="holz" x1="0" x2="1"><stop stop-color="#3a1e0f"/><stop offset=".45" stop-color="#8c5229"/><stop offset="1" stop-color="#2e180c"/></linearGradient>
-<radialGradient id="licht" cx=".5" cy=".55" r=".65"><stop stop-color="#5a3a22"/><stop offset="1" stop-color="#0d1013"/></radialGradient></defs>
-<rect width="1024" height="1024" fill="url(#licht)"/>
-<path d="M0 150H1024M0 260H1024M0 370H1024M170 40V150M520 40V150M860 40V150M80 150V260M340 150V260M700 150V260M950 150V260M200 260V370M560 260V370M820 260V370" stroke="#000" stroke-width="5" opacity=".35" fill="none"/>
-<path d="M0 786H1024V1024H0Z" fill="#171210"/><path d="M0 786H1024" stroke="#6b4a2e" stroke-width="12"/>`;
+const X=[172,472,772,1068,1368]; // Mitte der Fassböden in faesser.jpg (Bildkoordinaten 1536 x 1024)
+const fass=(x,i)=>`<g transform="translate(${x} 531)"><circle class="f" r="150" fill="transparent"/>
+<circle cy="-52" r="58" fill="#20140d" fill-opacity=".88" stroke="#8a6a44" stroke-width="6"/><path class="g" transform="translate(0 -52) scale(1.1)" d="${ZEICHEN[i]}" fill="#dca05c" fill-rule="evenodd"/></g>`;
+const bild=()=>'<image href="faesser.jpg" width="1536" height="1024"/>';
 // Alle 120 Verteilungen: p[Getränk] = Platz des Fasses (0 = ganz links)
 const perms=(()=>{const f=a=>a.length?a.flatMap(x=>f(a.filter(y=>y!==x)).map(r=>[x,...r])):[[]];return f([0,1,2,3,4])})();
 const rand=p=>p===0||p===4;

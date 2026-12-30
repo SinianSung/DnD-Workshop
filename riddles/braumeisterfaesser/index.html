@@ -13,21 +13,21 @@ h1,h2{font-family:"Grenze Gotisch",Grenze,Georgia,serif;line-height:1.05;margin:
 h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}
 h2{font-size:25px;font-weight:500;color:var(--copper)}
 p{margin:0}
-.play{max-width:max(440px,calc(100vh - 215px));width:100%;justify-self:center}
-.stage{position:relative;aspect-ratio:1;container-type:inline-size;overflow:hidden;border-radius:14px}
+.play{max-width:max(440px,calc((100vh - 215px) * 1.5));width:100%;justify-self:center}
+.stage{position:relative;aspect-ratio:3/2;container-type:inline-size;overflow:hidden;border-radius:14px}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
 .barrel{cursor:pointer;outline:none}
-.barrel .f{transition:filter .25s}
-.barrel:hover .f,.barrel:focus-visible .f{filter:drop-shadow(0 0 10px var(--moon))}
+.barrel .f{stroke:transparent;stroke-width:8;transition:stroke .25s,filter .25s}
+.barrel:hover .f,.barrel:focus-visible .f{stroke:var(--moon);filter:drop-shadow(0 0 10px var(--moon))}
 .barrel[aria-pressed=true] .f{stroke:var(--moon);stroke-width:7;filter:drop-shadow(0 0 16px var(--moon))}
 .barrel[aria-pressed=true] .g{fill:var(--moon)}
-.barrel text{fill:var(--moon);font:600 38px Grenze,Georgia,serif;text-anchor:middle}
+.barrel text{fill:var(--moon);font:600 52px Grenze,Georgia,serif;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:8}
 :focus-visible{outline:3px solid var(--moon);outline-offset:3px}
-.hall{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8cqw;gap:1.4cqw;text-align:center}
+.hall{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1.5cqw;gap:.6cqw;text-align:center;pointer-events:none;background:linear-gradient(#000d,#0009 22%,#0000 40%)}.hall button{pointer-events:auto}
 .open .hall{display:flex}
 .hall span{font-size:max(15px,3cqw);font-weight:600}
-#code{font:700 8.4cqw/1.1 "Grenze Gotisch",Grenze,serif;color:var(--moon);user-select:all;white-space:nowrap}
+#code{font:700 7cqw/1.1 "Grenze Gotisch",Grenze,serif;color:var(--moon);user-select:all;white-space:nowrap}
 .hall button{background:var(--deep);border:1px solid var(--moon);border-radius:8px;min-height:44px;padding:4px 18px}
 .slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:10px auto 0;padding:0;max-width:560px}
 .slots li{min-height:62px;border-radius:8px;background:var(--deep);display:grid;place-items:center;align-content:center;color:#958d84;font-size:15px;line-height:1.2;text-align:center}
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <main>
 <section class="play" id="play" aria-label="Fässer">
  <div class="stage">
-  <svg viewBox="0 0 1024 1024" id="bild" role="group" aria-label="Fünf Fässer in einem Zwergenkeller"></svg>
+  <svg viewBox="0 0 1536 1024" id="bild" role="group" aria-label="Fünf Fässer in einem Zwergenkeller"></svg>
   <div class="hall"><span>Euer Lösungscode</span><div id="code"></div><button id="copy">Code kopieren</button></div>
  </div>
  <ol class="slots" id="slots" aria-label="Zugeordnete Getränke"></ol>
@@ -86,7 +86,7 @@ const start=()=>{
  $('tag').textContent='Rätsel für '+Raetsel.lang(Q.datum);
  $('lied').innerHTML=Q.lied.map(([z,a,b])=>`<p><b>${z}:</b><br>${a}<br>${b}</p>`).join('');draw();idle()};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
-$('bild').innerHTML=Raetsel.bild()+X.map((x,i)=>`<g class="barrel" data-i="${i}" role="button" tabindex="0">${Raetsel.fass(x,i)}<text x="${x}" y="835"></text></g>`).join('');
+$('bild').innerHTML=Raetsel.bild()+X.map((x,i)=>`<g class="barrel" data-i="${i}" role="button" tabindex="0">${Raetsel.fass(x,i)}<text x="${x}" y="885"></text></g>`).join('');
 const say=t=>$('msg').textContent=t;
 const draw=()=>{
  document.querySelectorAll('.barrel').forEach(b=>{const i=+b.dataset.i,n=st.picks.indexOf(i);
