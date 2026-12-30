@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <title>Rätsel | Maeve's Workshop</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #f3f0e8;
+      background: #11131a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      padding: 2rem 1rem;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #28243a 0, transparent 60%), #11131a;
+    }
+
+    main {
+      width: min(100%, 1060px);
+    }
+
+    h1 {
+      margin: 0;
+      color: #e8c77a;
+      font-family: Georgia, serif;
+      font-size: clamp(2.2rem, 7vw, 3.5rem);
+      text-align: center;
+    }
+
+    .intro {
+      margin: 0.75rem 0 2.5rem;
+      color: #c4c0ce;
+      text-align: center;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #e8c77a;
+      text-decoration: none;
+    }
+
+    .home-link:hover,
+    .home-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .choice {
+      display: flex;
+      min-height: 150px;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid #f7dfaa;
+      border-radius: 16px;
+      padding: 1.25rem;
+      background: #e8c77a;
+      color: #252b27;
+      text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .choice-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .choice:hover,
+    .choice:focus-visible {
+      transform: translateY(-4px);
+      border-color: #fff5dc;
+      background: #f6dfaa;
+    }
+
+    .choice:focus-visible {
+      outline: 2px solid #fff5dc;
+      outline-offset: 3px;
+    }
+
+    .choice-icon {
+      flex: 0 0 auto;
+      color: #252b27;
+      font-size: 1.8rem;
+    }
+
+    .choice h2 {
+      margin: 0;
+      color: #252b27;
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+    }
+
+    .choice p {
+      margin: 0;
+      color: #4a4336;
+      line-height: 1.6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .choice {
+        transition: none;
+      }
+
+      .choice:hover,
+      .choice:focus-visible {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="home-link" href="index.html">← Maeve's Workshop</a>
+    <h1>Rätsel</h1>
+    <p class="intro">Welche Prüfung wartet heute auf deine Gruppe?</p>
+    <nav class="choices" aria-label="Rätsel auswählen">
+      <!-- Neues Rätsel: eigenen Ordner unter riddles/ anlegen und diese Karte kopieren. -->
+      <a class="choice" href="riddles/runenschild/index.html">
+        <div class="choice-heading">
+          <span class="choice-icon" aria-hidden="true">◈</span>
+          <h2>Der Schild der sechs Runen</h2>
+        </div>
+        <p>Weckt die Runen eines alten Zwergenschilds in der richtigen Reihenfolge. Jeden Tag ein neues Rätsel.</p>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
