@@ -32,10 +32,9 @@ const T={
  nicht:[2,(a,b)=>true,(p,a,b)=>p[a]!==b,(a,b)=>[`Der ${N[a]}, ihr Freunde, das sag ich euch frei,`,`ruht nicht bei ${DAT[b]}, da bleib ich dabei.`]],
  vor:[2,(a,b)=>a!==b,(p,a,b)=>p[a]<p[b],(a,b)=>[`Schreitet von links an den Fässern vorbei:`,`Der ${N[a]} kommt früher, der ${N[b]} erst dabei.`]],
  neben:[2,(a,b)=>a<b,(p,a,b)=>Math.abs(p[a]-p[b])===1,(a,b)=>[`Der ${N[a]} und der ${N[b]}, vertraut seit je,`,'stehn Fass an Fass, so wahr ich hier steh.']],
- getrennt:[1,(a,b)=>a<b,(p,a,b)=>Math.abs(p[a]-p[b])!==1,(a,b)=>[`Der ${N[a]} und der ${N[b]} vertragen sich nicht,`,'kein Fass trennt sie nie, das verbietet die Pflicht.']],
+ getrennt:[1,(a,b)=>a<b,(p,a,b)=>Math.abs(p[a]-p[b])!==1,(a,b)=>[`Der ${N[a]} und der ${N[b]} vertragen sich schlecht,`,'sie stehn nie beisammen, und das ist auch recht.']],
  aussen:[1,(a,b)=>b===0,(p,a)=>rand(p[a]),a=>[`Der ${N[a]} liegt aussen, am Ende der Reih,`,'ob links oder rechts, das ist einerlei.']],
  innen:[1,(a,b)=>b===0,(p,a)=>!rand(p[a]),a=>[`Der ${N[a]} hat Nachbarn zur Linken und Rechten,`,'so lagert ein Trunk, um den Zwerge gern fechten.']]};
-T.getrennt[3]=(a,b)=>[`Der ${N[a]} und der ${N[b]} vertragen sich schlecht,`,'sie stehn nie beisammen, und das ist auch recht.'];
 const ALLE=Object.keys(T).flatMap(t=>[0,1,2,3,4].flatMap(a=>[0,1,2,3,4].filter(b=>T[t][1](a,b)).map(b=>({t,a,b,ok:perms.map(p=>T[t][2](p,a,b))}))));
 const wuerfel=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const misch=(a,r)=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(r()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
