@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Das Tor der vier Herzen</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--rock:#0d1013;--deep:#1a1e21;--ink:#f1ebe2;--soft:#c5bdb1;--moon:#9bf7e8;--copper:#dca05c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--rock);color:var(--ink);font:18px/1.45 Grenze,Georgia,serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px clamp(20px,4vw,56px);align-items:start;min-height:100vh}
+h1,h2{font-family:"Grenze Gotisch",Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}
+h2{font-size:25px;font-weight:500;color:var(--copper)}
+p{margin:0}
+.play{max-width:max(440px,calc(100vh - 270px));width:100%;justify-self:center}
+.stage{position:relative;aspect-ratio:1;container-type:inline-size;overflow:hidden;border-radius:14px}
+.stage>img{position:absolute;display:block;max-width:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.jar{position:absolute;border-radius:18%}
+.abbild{position:absolute;inset:0;border-radius:inherit;background-image:url(herzen.jpg);pointer-events:none}
+.jar>.ziel{position:absolute;inset:0;width:100%;background:none;border:3px solid transparent;border-radius:inherit;padding:0}
+.jar>.ziel:hover,.jar.nah>.ziel{border-color:var(--moon);box-shadow:0 0 18px var(--moon)}
+.picking .jar>.ziel{border-color:#9bf7e877;border-style:dashed}
+.herzknopf{display:block;background:none;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:12px}
+.herzknopf svg{display:block;width:100%;height:auto;pointer-events:none}
+.herzknopf[aria-pressed=true]{background:#9bf7e826;box-shadow:0 0 0 2px var(--moon),0 0 18px var(--moon)}
+.jar>.herzknopf{position:absolute;left:8%;width:84%;top:52%;transform:translateY(-50%)}
+.jar .glas{opacity:.45}
+.zeichen{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);pointer-events:none}
+.jar:has(.herzknopf) .zeichen{top:106%;width:42%;z-index:1}
+.herzknopf.weg{opacity:.2}
+.geist{position:fixed;left:0;top:0;z-index:9;pointer-events:none;filter:drop-shadow(0 6px 14px #000)}
+.geist svg{display:block;width:100%}
+.regal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px auto 0;max-width:440px}
+.platz{min-height:112px;display:grid;place-items:center;background:var(--deep);border-radius:10px;padding:4px}
+.platz .herzknopf{width:min(100%,82px)}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+.hall{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;text-align:center;background:radial-gradient(circle at 50% 50%,#000e,#000a 28%,#0000 52%);pointer-events:none}
+.hall button{pointer-events:auto;background:var(--deep);border:1px solid var(--moon);border-radius:8px;min-height:44px;padding:4px 18px}
+.open .hall{display:flex}
+.hall span{font-size:max(15px,3cqw);font-weight:600}
+#code{font:700 7cqw/1.1 "Grenze Gotisch",Grenze,serif;color:var(--moon);user-select:all;white-space:nowrap}
+.open .jar>.ziel,.open .regal{display:none}
+.bad .platz{background:#4d1a17}
+.bad .stage{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+#msg{text-align:center;min-height:2.9em;margin-top:10px;font-size:19px;text-wrap:balance}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tools button{background:none;border:1px solid #6d675f;border-radius:8px;min-height:44px;padding:4px 14px}
+.tools button:hover{border-color:var(--moon)}
+.text{display:grid;gap:18px}
+.lead,#tag{color:var(--soft)}#tag{margin-top:6px}
+.tips{background:var(--deep);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.tips ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+[hidden]{display:none!important}
+.back{display:inline-block;margin-bottom:8px;color:var(--copper);text-decoration:none}.back:hover{text-decoration:underline}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:16px}.play{order:1;max-width:620px}.text{display:contents}.text>*{order:2}.text>.head{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main>
+<section class="play" id="play" aria-label="Das Tor mit den vier Gläsern">
+ <div class="stage" id="stage">
+  <img id="bild" src="herzen.jpg" alt="Ein dornenumranktes Tor mit vier leuchtenden Gläsern auf Steinsockeln">
+  <div id="jars"></div>
+  <div class="hall"><span>Euer Lösungscode</span><div id="code"></div><button id="copy">Code kopieren</button></div>
+ </div>
+ <div class="regal" id="regal" role="group" aria-label="Vier Herzen in Gefässen"></div>
+ <p id="msg" role="status"></p>
+ <div class="tools"><button id="reset">Neu beginnen</button><button id="sound" aria-pressed="true">Ton: an</button></div>
+</section>
+<section class="text">
+ <div class="head"><a class="back" href="../../riddles.html">← Alle Rätsel</a><h1>Das Tor der vier Herzen</h1><p id="tag"></p></div>
+ <p class="lead">Vier Herzen ruhen in ihren Gefässen. Tippt eines an und lauscht seinem Schlag. Setzt jedes in das Glas am Tor, zu dessen Zeichen sein Schlag passt. Zieht die Gefässe dorthin, oder tippt erst ein Herz und dann ein Glas an.</p>
+ <div class="tips" id="tips" hidden><h2>Das Tor flüstert</h2><ul id="tiplist"></ul></div>
+</section>
+</main>
+<script src="raetsel.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const{J,AUSSCHNITT:[ax,ay,as],MARKE}=Raetsel;
+const AB=[3,5,8]; // Tipps erscheinen nach so vielen Fehlversuchen
+const KEY='herzen-1';
+const ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+let Q,st,busy=false,sel=null,zug=null,sound=true,ac,schluck=false,timer;
+// Ohne Zusatz gilt der heutige Tag. Mit #tag-2027-01-08 am Ende der Adresse gilt fest dieser Tag.
+const wunsch=()=>{const d=location.hash.replace('#tag-','');return location.hash.startsWith('#tag-')&&Raetsel.gueltig(d)?d:''};
+const leer=()=>[null,null,null,null];
+const pct=v=>v/as*100+'%';
+Object.assign($('bild').style,{width:pct(1024),left:pct(-ax),top:pct(-ay)});
+$('jars').innerHTML=J.map(([n,text,x,y,w,h],j)=>`<div class="jar" data-j="${j}" style="left:${pct(x-ax)};top:${pct(y-ay)};width:${pct(w)};height:${pct(h)}"><i class="abbild" style="background-size:${102400/w}% ${102400/h}%;background-position:${x/(1024-w)*100}% ${y/(1024-h)*100}%"></i><button class="ziel" aria-label="${text}"></button>${Raetsel.zeichen(j)}</div>`).join('');
+const jars=[...document.querySelectorAll('.jar')];
+$('regal').innerHTML=MARKE.map(()=>'<div class="platz"></div>').join('');
+const plaetze=[...$('regal').children];
+const herzen=MARKE.map((m,i)=>{const b=document.createElement('button');b.className='herzknopf';b.dataset.h=i;b.innerHTML=Raetsel.gefaess(i);return b});
+const start=()=>{
+ clearTimeout(timer);busy=false;sel=null;$('play').classList.remove('bad');
+ Q=Raetsel.erzeuge(wunsch()||Raetsel.heute());st={tag:Q.datum,place:leer(),fails:0,won:false};
+ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.tag===Q.datum&&Array.isArray(o.place)){
+  const p=leer().map((_,j)=>[0,1,2,3].includes(o.place[j])&&o.place.indexOf(o.place[j])===j?o.place[j]:null);
+  st={tag:Q.datum,place:o.won?[...Q.loesung]:p.includes(null)?p:leer(),fails:o.fails|0,won:!!o.won}}}catch{}
+ $('tag').textContent='Rätsel für '+Raetsel.lang(Q.datum);draw();idle()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const say=t=>$('msg').textContent=t;
+const draw=()=>{
+ herzen.forEach((b,i)=>{const j=st.place.indexOf(i),ziel=j<0?plaetze[i]:jars[j];
+  if(b.parentNode!==ziel)ziel.append(b);
+  b.setAttribute('aria-pressed',sel===i);b.disabled=st.won;
+  b.setAttribute('aria-label',`Herz ${MARKE[i]}`+(j<0?'':`, im ${J[j][1]}`))});
+ $('play').classList.toggle('picking',sel!==null);
+ $('play').classList.toggle('open',st.won);$('code').textContent=st.won?Q.code:'';
+ const t=Q.tipps.filter((x,i)=>st.fails>=AB[i]);$('tips').hidden=!t.length;$('tiplist').innerHTML=t.map(x=>`<li>${x}</li>`).join('')};
+const idle=()=>say(st.won?'Das Tor erwacht und gibt den Weg frei. Nennt den Code eurem Spielleiter.':sel!==null?`Herz ${MARKE[sel]} ist gewählt. Tippt das Glas an, in das es gehört.`:'Tippt ein Herz an und lauscht. Eines davon schweigt.');
+const ton=(f,t=0,d=.18,v=.5)=>{if(!sound||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type='sine';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f/2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch{}};
+const wecke=()=>{if(!sound)return;try{ac??=new AudioContext();ac.resume()}catch{}};
+const check=()=>{
+ busy=false;
+ if(st.place.every((h,j)=>h===Q.loesung[j])){st.won=true;save();draw();idle();[196,262,330,392].forEach((f,i)=>ton(f,i*.18,1.6,.18));return}
+ st.fails++;busy=true;$('play').classList.add('bad');ton(70,0,.8);
+ say(AB.includes(st.fails)?'Die Herzen stocken, doch das Tor flüstert euch einen Hinweis zu.':`Die Herzen stocken und kehren zurück. Das Tor bleibt zu. Fehlversuche: ${st.fails}`);
+ st.place=leer();save();
+ timer=setTimeout(()=>{$('play').classList.remove('bad');busy=false;draw()},1100)};
+// Herz h ins Glas j setzen (j=null: zurück ins Regal). Liegt dort schon eines, tauschen die beiden den Platz.
+const setze=(h,j)=>{
+ const von=st.place.indexOf(h);sel=null;
+ if(j===null){if(von>=0)st.place[von]=null}
+ else{const alt=st.place[j];if(von>=0)st.place[von]=alt;st.place[j]=h}
+ ton(90,0,.12,.3);draw();idle();
+ if(!st.place.includes(null)){busy=true;say('Das Tor lauscht den Herzen …');timer=setTimeout(check,900)}else save()};
+const waehle=h=>{sel=sel===h?null:h;draw();idle()};
+// Nächstes Glas zum Zeiger, mit grosszügigem Fangbereich für kleine Bildschirme
+const glasBei=(x,y)=>{let best=null,min=Math.max(46,$('stage').clientWidth*.11);
+ jars.forEach((el,j)=>{const r=el.getBoundingClientRect(),dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),
+  d=Math.hypot(dx,dy)+Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)/20;if(d<min){min=d;best=j}});return best};
+const ende=()=>{if(!zug)return;zug.geist?.remove();zug.b.classList.remove('weg');jars.forEach(e=>e.classList.remove('nah'));zug=null};
+$('play').addEventListener('pointerdown',e=>{
+ schluck=false;const b=e.target.closest('.herzknopf');
+ if(!b||busy||st.won||zug||e.button)return;
+ wecke();zug={b,h:+b.dataset.h,id:e.pointerId,x:e.clientX,y:e.clientY,geist:null};
+ try{b.setPointerCapture(e.pointerId)}catch{}});
+addEventListener('pointermove',e=>{
+ if(!zug||e.pointerId!==zug.id)return;
+ if(!zug.geist){if(Math.hypot(e.clientX-zug.x,e.clientY-zug.y)<7)return;
+  const g=document.createElement('div');g.className='geist';g.dataset.h=zug.h;g.innerHTML=Raetsel.gefaess(zug.h);g.style.width='78px';
+  document.body.append(g);zug.geist=g;zug.b.classList.add('weg');sel=null;draw();idle()}
+ zug.geist.style.transform=`translate(${e.clientX-39}px,${e.clientY-60}px)`;
+ const j=glasBei(e.clientX,e.clientY);jars.forEach((el,i)=>el.classList.toggle('nah',i===j))});
+addEventListener('pointerup',e=>{
+ if(!zug||e.pointerId!==zug.id)return;
+ const{h,geist}=zug;ende();
+ if(!geist)return; // ohne Bewegung: das folgende click wählt das Herz
+ schluck=true;const j=glasBei(e.clientX,e.clientY),r=$('regal').getBoundingClientRect();
+ if(j!==null)setze(h,j);
+ else if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)setze(h,null);
+ else draw()});
+addEventListener('pointercancel',e=>{if(zug&&e.pointerId===zug.id)ende()});
+$('play').addEventListener('click',e=>{
+ if(schluck){schluck=false;if(e.detail)return}
+ if(busy||st.won)return;
+ wecke();
+ const b=e.target.closest('.herzknopf'),jar=e.target.closest('.jar'),platz=e.target.closest('.platz');
+ const j=jar?+jar.dataset.j:b?st.place.indexOf(+b.dataset.h):-1;
+ if(sel!==null&&j>=0&&st.place[j]!==sel)setze(sel,j);
+ else if(b)waehle(+b.dataset.h);
+ else if(sel!==null&&platz)setze(sel,null);
+ else if(jar&&st.place[j]!=null)waehle(st.place[j])});
+$('reset').addEventListener('click',()=>{if(busy)return;ende();sel=null;st={tag:Q.datum,place:leer(),fails:0,won:false};save();draw();idle()});
+$('sound').addEventListener('click',()=>{sound=!sound;$('sound').setAttribute('aria-pressed',sound);$('sound').textContent='Ton: '+(sound?'an':'aus')});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Kopiert'}catch{$('copy').textContent='Bitte von Hand kopieren'}setTimeout(()=>$('copy').textContent='Code kopieren',1800)});
+addEventListener('hashchange',()=>{ende();start()});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!wunsch()&&Q.datum!==Raetsel.heute()&&st.place.every(h=>h===null)&&!st.fails)start()});
+// Herzschlag: zu hören ist nur das angetippte oder gezogene Herz, und nur sein Glas vibriert.
+// Der Takt beginnt beim Antippen von vorn. Die beiden Herztöne werden im Browser erzeugt.
+const toene={};
+const herzton=(f,lang)=>toene[f]??=(()=>{const sr=ac.sampleRate,buf=ac.createBuffer(1,Math.ceil(sr*lang),sr),d=buf.getChannelData(0);let tief=0,max=0;
+ for(let i=0;i<d.length;i++){const t=i/sr,huelle=Math.min(1,t/.012)*Math.exp(-t/(lang/5));
+  tief+=.03*(Math.random()*2-1-tief); // dumpfes Rauschen gibt dem Schlag den Körper
+  d[i]=(Math.sin(2*Math.PI*f*(t-t*t))+.35*Math.sin(2*Math.PI*f*2.2*t)+tief*3)*huelle;max=Math.max(max,Math.abs(d[i]))}
+ for(let i=0;i<d.length;i++)d[i]*=.95/max;return buf})();
+const spiele=(buf,wann,laut)=>{const q=ac.createBufferSource(),g=ac.createGain();q.buffer=buf;g.gain.value=laut;q.connect(g).connect(ac.destination);q.start(ac.currentTime+wann)};
+const vibriere=(el,wann,stark)=>el.animate([0,-1,1,-.8,.8,-.5,.5,0].map(x=>({translate:`${x*stark*4}px ${x*stark}px`,rotate:`${x*stark*1.2}deg`})),{duration:170,delay:wann*1000});
+const klopfe=(h,r,k)=>{
+ const{dub}=Raetsel.RHYTHMUS[r];
+ if(sound&&ac)try{spiele(herzton(58,.24),0,k);spiele(herzton(82,.17),dub,k*.7)}catch{}
+ if(ruhig.matches)return;
+ document.querySelectorAll(`[data-h="${h}"]`).forEach(el=>{const ziel=el.closest('.jar')||el.querySelector('svg');vibriere(ziel,0,k);vibriere(ziel,dub,k*.6)})};
+let hoert=null,seit=0,zahl=0;
+const schlag=ms=>{
+ const aktiv=zug?.geist?zug.h:sel;
+ if(aktiv!==hoert){hoert=aktiv;seit=ms;zahl=0}
+ if(aktiv!==null){const r=Q.rhythmus[aktiv],[n,k]=Raetsel.schlagBis(r,Math.max(0,ms-seit)/1000);if(n>zahl)klopfe(aktiv,r,k);zahl=n}
+ requestAnimationFrame(schlag)};
+start();requestAnimationFrame(schlag);
+}</script></body></html>
