@@ -75,6 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer}
  <div class="tips" id="tips" hidden><h2>Das Tor flüstert</h2><ul id="tiplist"></ul></div>
 </section>
 </main>
+<script src="klang.js"></script>
 <script src="raetsel.js"></script>
 <script>{
 const $=i=>document.getElementById(i);
@@ -170,18 +171,16 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 addEventListener('hashchange',()=>{ende();start()});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!wunsch()&&Q.datum!==Raetsel.heute()&&st.place.every(h=>h===null)&&!st.fails)start()});
 // Herzschlag: zu hören ist nur das angetippte oder gezogene Herz, und nur sein Glas vibriert.
-// Der Takt beginnt beim Antippen von vorn. Die beiden Herztöne werden im Browser erzeugt.
-const toene={};
-const herzton=(f,lang)=>toene[f]??=(()=>{const sr=ac.sampleRate,buf=ac.createBuffer(1,Math.ceil(sr*lang),sr),d=buf.getChannelData(0);let tief=0,max=0;
- for(let i=0;i<d.length;i++){const t=i/sr,huelle=Math.min(1,t/.012)*Math.exp(-t/(lang/5));
-  tief+=.03*(Math.random()*2-1-tief); // dumpfes Rauschen gibt dem Schlag den Körper
-  d[i]=(Math.sin(2*Math.PI*f*(t-t*t))+.35*Math.sin(2*Math.PI*f*2.2*t)+tief*3)*huelle;max=Math.max(max,Math.abs(d[i]))}
- for(let i=0;i<d.length;i++)d[i]*=.95/max;return buf})();
-const spiele=(buf,wann,laut)=>{const q=ac.createBufferSource(),g=ac.createGain();q.buffer=buf;g.gain.value=laut;q.connect(g).connect(ac.destination);q.start(ac.currentTime+wann)};
+// Der Takt beginnt beim Antippen von vorn. Die Aufnahme aus klang.js enthält beide Herztöne, sie werden einzeln abgespielt.
+let aufnahme;
+const herz=()=>aufnahme??=(()=>{const s=atob(HERZKLANG),buf=ac.createBuffer(1,s.length/2,22050),d=buf.getChannelData(0);
+ for(let i=0;i<d.length;i++)d[i]=((s.charCodeAt(2*i)|s.charCodeAt(2*i+1)<<8)<<16>>16)/32768;return buf})();
+const spiele=(ab,lang,wann,laut)=>{const q=ac.createBufferSource(),g=ac.createGain(),n=ac.currentTime+wann;q.buffer=herz();
+ g.gain.setValueAtTime(laut,n);g.gain.setValueAtTime(laut,n+lang-.03);g.gain.linearRampToValueAtTime(0,n+lang);q.connect(g).connect(ac.destination);q.start(n,ab,lang)};
 const vibriere=(el,wann,stark)=>el.animate([0,-1,1,-.8,.8,-.5,.5,0].map(x=>({translate:`${x*stark*4}px ${x*stark}px`,rotate:`${x*stark*1.2}deg`})),{duration:170,delay:wann*1000});
 const klopfe=(h,r,k)=>{
  const{dub}=Raetsel.RHYTHMUS[r];
- if(sound&&ac)try{spiele(herzton(58,.24),0,k);spiele(herzton(82,.17),dub,k*.7)}catch{}
+ if(sound&&ac)try{spiele(0,.25,0,k);spiele(.255,.24,dub,k*.85)}catch{}
  if(ruhig.matches)return;
  document.querySelectorAll(`[data-h="${h}"]`).forEach(el=>{const ziel=el.closest('.jar')||el.querySelector('svg');vibriere(ziel,0,k);vibriere(ziel,dub,k*.6)})};
 let hoert=null,seit=0,zahl=0;
