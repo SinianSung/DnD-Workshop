@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Die Mondspiegel</title>
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--rock:#0d1013;--deep:#1a1e21;--ink:#f1ebe2;--soft:#c5bdb1;--moon:#9bf7e8;--copper:#dca05c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--rock);color:var(--ink);font:18px/1.45 Grenze,Georgia,serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px max(3vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px clamp(20px,4vw,56px);align-items:start;min-height:100vh}
+h1,h2{font-family:"Grenze Gotisch",Grenze,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}
+h2{font-size:25px;font-weight:500;color:var(--copper)}
+p{margin:0}
+.play{max-width:max(440px,calc(100vh - 170px));width:100%;justify-self:center}
+#bild{display:block;width:100%;border-radius:14px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#licht{pointer-events:none}
+.dreher{cursor:pointer;outline:none}
+.dreher rect.tipp{fill:transparent;stroke:transparent;stroke-width:4}
+.dreher:hover rect.tipp{stroke:#dca05c88}
+.dreher:focus-visible rect.tipp{stroke:var(--moon)}
+.blatt{transition:rotate .18s}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+#gewonnen{display:grid;justify-items:center;gap:4px;margin-top:10px;padding:12px;border:1px solid var(--moon);border-radius:12px;background:var(--deep);text-align:center}
+#code{font:700 clamp(36px,8vw,52px)/1.1 "Grenze Gotisch",Grenze,serif;color:var(--moon);user-select:all;white-space:nowrap}
+#gewonnen button{background:none;border:1px solid var(--moon);border-radius:8px;min-height:44px;padding:4px 18px}
+#msg{text-align:center;min-height:2.9em;margin-top:10px;font-size:19px;text-wrap:balance}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tools button{background:none;border:1px solid #6d675f;border-radius:8px;min-height:44px;padding:4px 14px}
+.tools button:hover{border-color:var(--moon)}
+.text{display:grid;gap:18px}
+.lead,#tag{color:var(--soft)}#tag{margin-top:6px}
+.tips{background:var(--deep);border-radius:12px;padding:16px 18px;display:grid;gap:8px}
+.tips ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+[hidden]{display:none!important}
+.back{display:inline-block;margin-bottom:8px;color:var(--copper);text-decoration:none}.back:hover{text-decoration:underline}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);gap:16px;padding-inline:8px}.play{order:1;max-width:620px}.text{display:contents}.text>*{order:2}.text>.head{order:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<section class="play" aria-label="Die Gruft der Mondspiegel">
+ <svg id="bild" role="group" aria-label="Gruftboden mit Spiegeln, Mondrunen, Säulen und einer Statue"></svg>
+ <div id="gewonnen" hidden><span>Euer Lösungscode</span><div id="code"></div><button id="copy">Code kopieren</button></div>
+ <p id="msg" role="status"></p>
+ <div class="tools"><button id="reset">Neu beginnen</button></div>
+</section>
+<section class="text">
+ <div class="head"><a class="back" href="../../riddles.html">← Alle Rätsel</a><h1>Die Mondspiegel</h1><p id="tag"></p></div>
+ <p class="lead">Dreht die Spiegel, indem ihr sie antippt. Das Mondlicht muss alle drei Mondrunen durchqueren und zuletzt das Auge der Statue treffen. Säulen verschlucken es.</p>
+ <div class="tips" id="tips" hidden><h2>Die Statue flüstert</h2><ul id="tiplist"></ul></div>
+</section>
+</main>
+<script src="raetsel.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=Raetsel;
+const AB=[20,40,60]; // Tipps erscheinen nach so vielen Drehungen
+const KEY='mondspiegel-1';
+let Q,st,winkel;
+// Ohne Zusatz gilt der heutige Tag. Mit #tag-2027-01-08 am Ende der Adresse gilt fest dieser Tag.
+const wunsch=()=>{const d=location.hash.replace('#tag-','');return location.hash.startsWith('#tag-')&&R.gueltig(d)?d:''};
+const frisch=()=>({tag:Q.datum,s:Q.spiegel.map(k=>Q.start[k]),zuege:0,won:false});
+const stellung=k=>st.s[Q.spiegel.indexOf(k)];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const start=()=>{
+ Q=R.erzeuge(wunsch()||R.heute());st=frisch();
+ try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.tag===Q.datum&&Array.isArray(o.s)&&o.s.length===Q.spiegel.length){
+  st={tag:Q.datum,s:o.s.map(v=>v?1:0),zuege:o.zuege|0,won:!!o.won};if(st.won&&!R.strahl(Q,stellung).geloest)st.won=false}}catch{}
+ $('tag').textContent='Rätsel für '+R.lang(Q.datum);baue()};
+const baue=()=>{
+ winkel=st.s.map(v=>v?45:-45);
+ const[vb]=[R.SEITE_PX];$('bild').setAttribute('viewBox',`0 0 ${vb} ${vb}`);
+ $('bild').innerHTML=`<style>${R.STIL}</style>`+R.boden()+Q.saeulen.map(R.saeule).join('')+Q.runen.map(k=>R.rune(k)).join('')+R.mondfenster(Q.mond)+`<g id="auge">${R.statue(Q.auge)}</g>`+
+  Q.spiegel.map((k,i)=>{const[x,y]=R.xy(k);return`<g class="dreher" data-i="${i}" role="button" tabindex="0">${R.spiegel(k,winkel[i])}<rect class="tipp" x="${x-48}" y="${y-48}" width="96" height="96" rx="8"/></g>`}).join('')+'<g id="licht"></g>';
+ draw()};
+const draw=()=>{
+ const s=R.strahl(Q,stellung);
+ $('licht').innerHTML=R.licht(Q,s.punkte);
+ document.querySelectorAll('.rune').forEach(e=>e.classList.toggle('an',s.runen.includes(+e.dataset.k)));
+ $('auge').innerHTML=R.statue(Q.auge,s.amAuge);
+ document.querySelectorAll('.dreher').forEach((e,i)=>{const k=Q.spiegel[i];
+  e.querySelector('.blatt').style.rotate=winkel[i]+'deg';
+  e.setAttribute('aria-label',`Spiegel ${R.name(k)}, steht ${st.s[i]?'von links oben nach rechts unten':'von links unten nach rechts oben'}${s.felder.has(k)?', im Licht':''}`);
+  e.setAttribute('tabindex',st.won?-1:0)});
+ $('gewonnen').hidden=!st.won;$('code').textContent=st.won?Q.code:'';
+ const t=Q.tipps.filter((x,i)=>st.zuege>=AB[i]);$('tips').hidden=st.won||!t.length;$('tiplist').innerHTML=t.map(x=>`<li>${x}</li>`).join('');
+ $('msg').textContent=st.won?'Das Auge erwacht, die Gruft öffnet sich. Nennt den Code eurem Spielleiter.':
+  s.amAuge?`Das Auge blinzelt, schliesst sich aber wieder: Erst ${s.runen.length} von 3 Mondrunen leuchten.`:
+  `${s.runen.length} von 3 Mondrunen leuchten. Drehungen: ${st.zuege}`};
+const drehe=e=>{
+ const g=e.target.closest('.dreher');if(!g||st.won)return;
+ const i=+g.dataset.i;st.s[i]^=1;st.zuege++;winkel[i]+=90; // immer weiter in dieselbe Richtung drehen
+ st.won=R.strahl(Q,stellung).geloest;save();draw()};
+$('bild').addEventListener('click',drehe);
+$('bild').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();drehe(e)}});
+$('reset').addEventListener('click',()=>{st=frisch();save();baue()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Kopiert'}catch{$('copy').textContent='Bitte von Hand kopieren'}setTimeout(()=>$('copy').textContent='Code kopieren',1800)});
+addEventListener('hashchange',start);
+addEventListener('visibilitychange',()=>{if(!document.hidden&&!wunsch()&&Q.datum!==R.heute()&&!st.zuege)start()});
+start();
+}</script></body></html>
